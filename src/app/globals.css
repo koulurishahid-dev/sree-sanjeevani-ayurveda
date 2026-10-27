@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-forest: #173D30;
+  --color-sage: #91A98B;
+  --color-ivory: #F8F5EC;
+  --color-gold: #D9B976;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #F8F5EC;
+  color: #123126;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* Custom Ayurveda card and aesthetic utilities */
+.ayurveda-pattern {
+  background-color: #173D30;
+  background-image: radial-gradient(rgba(217, 185, 118, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.ivory-pattern {
+  background-color: #F8F5EC;
+  background-image: radial-gradient(rgba(23, 61, 48, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: 2px solid #D9B976;
+  outline-offset: 2px;
+}
+
+/* Subtle smooth transitions */
+.transition-smooth {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Print Styles for Appointment Slips */
+@media print {
+  header, footer, .sticky-bar, .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}

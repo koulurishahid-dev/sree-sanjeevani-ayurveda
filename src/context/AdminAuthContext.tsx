@@ -1,0 +1,123 @@
+"use client";
+
+import React, { createContext, useContext, useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+
+interface AdminUserSession {
+  email: string;
+  role: string;
+  name: string;
+  loginTime: string;
+}
+
+interface AdminAuthContextType {
+  user: AdminUserSession | null;
+  loading: boolean;
+  login: (email: string, pass: string) => Promise<{ success: boolean; error?: string }>;
+  logout: () => Promise<void>;
+}
+
+const AdminAuthContext = createContext<AdminAuthContextType | undefined>(undefined);
+
+const ADMIN_STORAGE_KEY = "ssav_admin_session_v1";
+
+export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<AdminUserSession | null>(null);
+  const [loading, setLoading] = useState(true);
+  const router = useRouter();
+
+  useEffect(() => {
+    // Check local session
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem(ADMIN_STORAGE_KEY);
+        if (stored) {
+          setUser(JSON.parse(stored));
+        }
+      } catch (err) {
+        console.warn("Failed to read admin session:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+  }, []);
+
+  const login = async (email: string, pass: string) => {
+    // If Supabase is configured with Auth
+    if (isSupabaseConfigured && supabase) {
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email,
+          password: pass,
+        });
+        if (!error && data.user) {
+          const sessionUser: AdminUserSession = {
+            email: data.user.email || email,
+            role: "super_admin",
+            name: data.user.user_metadata?.full_name || "Clinic Administrator",
+            loginTime: new Date().toISOString(),
+          };
+          setUser(sessionUser);
+          localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(sessionUser));
+          return { success: true };
+        }
+      } catch (err) {
+        console.warn("Supabase Auth failed, checking demo fallback:", err);
+      }
+    }
+
+    // Default Demo Administrator Credentials for immediate testing
+    const demoEmail = process.env.ADMIN_DEMO_EMAIL || "admin@sreesanjeevani.com";
+    const demoPassword = process.env.ADMIN_DEMO_PASSWORD || "Ayurveda@Nellore2026";
+
+    if (
+      email.toLowerCase().trim() === demoEmail.toLowerCase() &&
+      pass === demoPassword
+    ) {
+      const sessionUser: AdminUserSession = {
+        email: demoEmail,
+        role: "clinic_manager",
+        name: "Dr. Jamal Khan & Reception",
+        loginTime: new Date().toISOString(),
+      };
+      setUser(sessionUser);
+      localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(sessionUser));
+      return { success: true };
+    }
+
+    return {
+      success: false,
+      error: "Invalid administrator credentials. Please check your email and password.",
+    };
+  };
+
+  const logout = async () => {
+    if (isSupabaseConfigured && supabase) {
+      try {
+        await supabase.auth.signOut();
+      } catch (err) {
+        console.warn("Supabase signOut error:", err);
+      }
+    }
+    setUser(null);
+    if (typeof window !== "undefined") {
+      localStorage.removeItem(ADMIN_STORAGE_KEY);
+    }
+    router.push("/admin/login");
+  };
+
+  return (
+    <AdminAuthContext.Provider value={{ user, loading, login, logout }}>
+      {children}
+    </AdminAuthContext.Provider>
+  );
+}
+
+export function useAdminAuth() {
+  const context = useContext(AdminAuthContext);
+  if (!context) {
+    throw new Error("useAdminAuth must be used within an AdminAuthProvider");
+  }
+  return context;
+}
