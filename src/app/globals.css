@@ -7,46 +7,35 @@
 :root {
   --color-forest: #064E3B;
   --color-emerald: #059669;
-  --color-light-green: #F0FDF4;
-  --color-white: #FFFFFF;
+  --color-mint: #6EE7B7;
+  --color-ivory: #FAF9F3;
+  --color-dark-green: #022C22;
 }
 
 html {
   scroll-behavior: smooth;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #FFFFFF;
+  background-color: #FAF9F3;
   color: #064E3B;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   letter-spacing: -0.015em;
+  color: #064E3B;
 }
 
-/* Attractive modern green & white patterns and gradients */
-.green-radial-pattern {
+/* Restrained subtle patterns for authentic Ayurvedic ambience */
+.ayurveda-subtle-pattern {
   background-color: #064E3B;
-  background-image: radial-gradient(rgba(52, 211, 153, 0.18) 1.5px, transparent 1.5px);
-  background-size: 28px 28px;
-}
-
-.white-mesh-pattern {
-  background-color: #FFFFFF;
-  background-image: radial-gradient(rgba(5, 150, 105, 0.05) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgba(110, 231, 183, 0.12) 1.5px, transparent 1.5px);
   background-size: 24px 24px;
 }
 
-/* Glassmorphic cards with green glow */
-.glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(16, 185, 129, 0.15);
-}
-
-.dark-glass-card {
-  background: rgba(6, 78, 59, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(52, 211, 153, 0.25);
+.ivory-subtle-pattern {
+  background-color: #FAF9F3;
+  background-image: radial-gradient(rgba(6, 78, 59, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* Accessible focus ring */
@@ -55,12 +44,17 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: 2px;
 }
 
-/* Smooth transitions */
-.transition-smooth {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* Print Styles */
+/* Print Styles for Slips */
 @media print {
   header, footer, .sticky-bar, .no-print {
     display: none !important;

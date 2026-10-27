@@ -15,7 +15,7 @@ export default function TermsPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs text-gold-300 hover:text-white mb-3"
+            className="inline-flex items-center gap-1.5 text-xs text-emerald-300 hover:text-white mb-3"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>

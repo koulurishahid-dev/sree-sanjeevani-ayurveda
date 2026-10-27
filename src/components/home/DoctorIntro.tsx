@@ -2,113 +2,169 @@
 
 import React from "react";
 import Link from "next/link";
-import { Award, ShieldCheck, HeartPulse, Stethoscope, ArrowRight, BookOpen } from "lucide-react";
+import Image from "next/image";
+import {
+  ShieldCheck,
+  Award,
+  HeartPulse,
+  Stethoscope,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  MapPin,
+  Clock,
+  Sparkles,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function DoctorIntro() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-20 bg-white border-b border-emerald-100 relative">
-      <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#10B981_0.8px,transparent_0.8px)] [background-size:20px_20px] pointer-events-none" />
+    <section className="py-16 sm:py-20 bg-white border-b border-ivory-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header: Clinical Trust & Ethics */}
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-forest-50 border border-emerald-200 px-3.5 py-1.5 rounded-full inline-block mb-3">
+            Physician Profile & Clinical Trust
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-extrabold font-heading text-forest-900">
+            Dedicated Ayurvedic Care by Dr. Jamal Khan
+          </h2>
+          <p className="text-sm sm:text-base text-forest-800 mt-2">
+            Providing authentic Kerala Panchakarma therapies and classical pulse examination in Nellore with genuine medical integrity.
+          </p>
+        </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Doctor Portrait / Clinical Graphic in Rich Green Card */}
-          <div className="lg:col-span-5 order-2 lg:order-1">
-            <div className="relative mx-auto max-w-sm lg:max-w-none">
-              <div className="relative rounded-3xl overflow-hidden bg-forest-900 p-1 shadow-2xl border-2 border-emerald-500/30">
-                <div className="bg-gradient-to-br from-forest-900 to-forest-950 rounded-[22px] p-8 text-center text-white space-y-6">
-                  {/* Physician Emblem */}
-                  <div className="w-28 h-28 mx-auto rounded-full bg-emerald-600/30 border-4 border-emerald-400 flex items-center justify-center text-emerald-300 shadow-xl">
-                    <HeartPulse className="w-14 h-14" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Doctor Portrait & Facility Representation Card */}
+          <div className="lg:col-span-5">
+            <div className="relative rounded-3xl overflow-hidden bg-forest-900 text-white shadow-xl border-2 border-emerald-600/30">
+              {/* Authentic Clinic Treatment Facility Photo */}
+              <div className="relative h-64 sm:h-72 w-full overflow-hidden">
+                <Image
+                  src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1000&q=80"
+                  alt="Authentic Kerala Panchakarma consultation and treatment facility in Nellore"
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/40 to-transparent" />
+                <div className="absolute top-3 left-3 bg-forest-900/90 text-mint-300 text-[11px] font-bold px-3 py-1 rounded-full border border-emerald-400/30">
+                  Ayurvedic Clinical Practice
+                </div>
+              </div>
+
+              {/* Physician Details */}
+              <div className="p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center font-bold text-xl border border-emerald-500 shadow-sm shrink-0">
+                    <HeartPulse className="w-6 h-6 text-mint-300" />
                   </div>
-
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 block mb-1">
-                      Ayurvedic Physician & Panchakarma Specialist
-                    </span>
-                    <h3 className="text-2xl font-bold font-heading text-white">
+                    <h3 className="text-xl font-bold font-heading text-white">
                       Dr. Jamal Khan
                     </h3>
-                    <p className="text-sm text-emerald-200 mt-1 font-semibold">
+                    <p className="text-xs text-mint-300 font-semibold">
                       B.A.M.S. (Bachelor of Ayurvedic Medicine & Surgery)
                     </p>
                   </div>
-
-                  {/* Medical Registration & Integrity Box */}
-                  <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 text-left space-y-2">
-                    <div className="flex items-start gap-2.5 text-xs text-emerald-100">
-                      <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
-                      <span>
-                        <strong className="text-white">Registration:</strong> Registered Ayurvedic Practitioner under AP State Medical Board / Medical Council.
-                      </span>
-                    </div>
-                    <div className="flex items-start gap-2.5 text-xs text-emerald-100">
-                      <Award className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
-                      <span>
-                        <strong className="text-white">Clinical Specialization:</strong> Classical Kerala Panchakarma Protocols & Musculoskeletal Care.
-                      </span>
-                    </div>
-                  </div>
-
-                  <Link
-                    href="/doctor"
-                    className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-forest-950 font-extrabold text-sm shadow-xl transition-all hover:scale-102"
-                  >
-                    <span>{t.doctorSection.viewFullProfile}</span>
-                    <ArrowRight className="w-4 h-4 text-emerald-600" />
-                  </Link>
                 </div>
+
+                <div className="space-y-2 text-xs text-emerald-100 bg-forest-950 p-4 rounded-2xl border border-forest-800">
+                  <div className="flex items-start gap-2">
+                    <ShieldCheck className="w-4 h-4 text-mint-300 shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-white">Medical Registration:</strong> Registered Ayurvedic Medical Practitioner under the Andhra Pradesh Medical Board.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Award className="w-4 h-4 text-mint-300 shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-white">Clinical Discipline:</strong> Classical Kerala Panchakarma, Nadi Pariksha, and Musculoskeletal Supportive Care.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <MapPin className="w-4 h-4 text-mint-300 shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-white">Clinic Location:</strong> Trunk Road, Opposite Children&apos;s Park, Nellore, AP.
+                    </span>
+                  </div>
+                </div>
+
+                <Link
+                  href="/doctor"
+                  className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-emerald transition-all"
+                >
+                  <span>View Full Doctor Biography</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Narrative & Principles on Crisp White */}
-          <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
+          {/* Right Column: Genuine Clinical Pillars & Care Ethos */}
+          <div className="lg:col-span-7 space-y-5">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-200 px-3.5 py-1.5 rounded-full inline-block">
-                {t.doctorSection.badge}
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-forest-50 px-3 py-1 rounded-full border border-emerald-200">
+                Ethical Healthcare Commitment
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-forest-950 mt-3">
-                {t.doctorSection.title}
-              </h2>
-              <p className="text-sm font-bold text-emerald-700 mt-1">
-                {t.doctorSection.qualifications}
-              </p>
+              <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-forest-900 mt-2">
+                Honest Diagnosis & Classical Treatment Philosophy
+              </h3>
             </div>
 
-            <p className="text-base text-forest-900 leading-relaxed font-normal">
-              {t.doctorSection.bio}
+            <p className="text-sm sm:text-base text-forest-800 leading-relaxed font-normal">
+              At Sree Sanjeevani Ayurvedha Vaidyalayam, Dr. Jamal Khan conducts detailed clinical evaluations focusing on root doshic imbalance (*Nidana*) rather than superficial symptom suppression. Consultations integrate *Nadi Pariksha* (Pulse Examination) with constitutional dietary and lifestyle counseling (*Pathya Ahara-Vihara*).
             </p>
 
-            {/* Guiding Principles: Clean White Cards with Green Highlights */}
-            <div className="space-y-3 pt-2">
-              <h4 className="text-sm font-bold uppercase tracking-wider text-forest-950 flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-emerald-600" />
-                <span>Clinical & Diagnostic Philosophy</span>
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {t.doctorSection.principles.map((principle, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-start gap-3 p-4 rounded-2xl bg-forest-50/70 border border-emerald-100 shadow-xs hover:border-emerald-300 hover:bg-white transition-all"
-                  >
-                    <div className="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-                      <span className="text-xs font-bold">{idx + 1}</span>
-                    </div>
-                    <span className="text-xs sm:text-sm text-forest-900 font-semibold leading-snug">
-                      {principle}
-                    </span>
-                  </div>
-                ))}
+            {/* Genuine Clinical Evidence Pillars */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div className="p-4 rounded-2xl bg-ivory-100 border border-ivory-200 space-y-1">
+                <div className="font-bold text-xs sm:text-sm text-forest-900 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Classical Pulse Examination</span>
+                </div>
+                <p className="text-xs text-forest-700 leading-relaxed">
+                  Careful examination of radial pulse indicators to assess constitutional Vata, Pitta, and Kapha variations.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-ivory-100 border border-ivory-200 space-y-1">
+                <div className="font-bold text-xs sm:text-sm text-forest-900 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Authentic Kerala Panchakarma</span>
+                </div>
+                <p className="text-xs text-forest-700 leading-relaxed">
+                  Therapies such as Shirodhara, Kizhi, and Kati Vasti administered following authentic Kerala methods.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-ivory-100 border border-ivory-200 space-y-1">
+                <div className="font-bold text-xs sm:text-sm text-forest-900 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Certified GMP Pharmacopeia</span>
+                </div>
+                <p className="text-xs text-forest-700 leading-relaxed">
+                  Herbal decoctions and medicated oils sourced from accredited, GMP-compliant Ayurvedic pharmacies.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-ivory-100 border border-ivory-200 space-y-1">
+                <div className="font-bold text-xs sm:text-sm text-forest-900 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Patient Safety & Hygiene</span>
+                </div>
+                <p className="text-xs text-forest-700 leading-relaxed">
+                  Therapy tables (*Droni*), linens, and brass vessels sanitized thoroughly after every patient session.
+                </p>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-xs text-forest-900 leading-relaxed flex items-start gap-3">
-              <Stethoscope className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+            {/* Ethical Clinical Standard Box */}
+            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-forest-900 flex items-start gap-3">
+              <Stethoscope className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
               <div>
-                <strong className="text-emerald-950">Ethical Clinical Standard:</strong> Dr. Jamal Khan does not prescribe commercialized or unsubstantiated panaceas. All treatment durations and Panchakarma sessions are individually decided following clinical examination of the patient&apos;s doshic constitution and health status.
+                <strong className="text-forest-950">Statutory Ethical Guarantee:</strong> We do not invent medical claims, success statistics, or guarantee miraculous cures. All clinical recommendations are made in accordance with the National Commission for Indian System of Medicine (NCISM) standards.
               </div>
             </div>
           </div>

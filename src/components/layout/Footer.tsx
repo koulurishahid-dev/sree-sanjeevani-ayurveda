@@ -65,6 +65,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/patient-info" className="text-emerald-100/80 hover:text-white hover:underline transition-colors">
+                  Patient Information & FAQ
+                </Link>
+              </li>
+              <li>
                 <Link href="/blog" className="text-emerald-100/80 hover:text-white hover:underline transition-colors">
                   Ayurvedic Health Blog
                 </Link>
