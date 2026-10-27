@@ -28,18 +28,20 @@ export default function VideosPage() {
     : videos.filter((v) => v.category === selectedCategory);
 
   return (
-    <div className="bg-ivory-50 min-h-screen pb-20">
+    <div className="bg-white min-h-screen pb-20">
       {/* Header */}
-      <section className="bg-forest-900 text-ivory-50 py-16 sm:py-20 border-b border-forest-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-16 sm:py-24 border-b border-forest-800 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-gold-400 bg-forest-800 px-3.5 py-1.5 rounded-full inline-block mb-3 border border-forest-700">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-4 py-1.5 rounded-full inline-block mb-3 border border-emerald-400/40">
               Visual Health Library • Nellore
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-ivory-50">
+            <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white">
               Videos & Ayurvedic Health Tips
             </h1>
-            <p className="text-base sm:text-lg text-ivory-200 mt-4 leading-relaxed">
+            <p className="text-base sm:text-lg text-emerald-100/90 mt-4 leading-relaxed">
               Educational visual guides, therapeutic demonstrations, and lifestyle advice from Dr. Jamal Khan.
             </p>
           </div>
@@ -47,17 +49,17 @@ export default function VideosPage() {
       </section>
 
       {/* Filter Tabs */}
-      <section className="py-6 bg-ivory-100 border-b border-ivory-300">
+      <section className="py-6 bg-forest-50/60 border-b border-emerald-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
                   selectedCategory === cat
-                    ? "bg-forest-600 text-ivory-50 shadow-sm"
-                    : "bg-white text-forest-800 border border-ivory-300 hover:bg-ivory-200"
+                    ? "bg-emerald-600 text-white shadow-emerald"
+                    : "bg-white text-forest-950 border border-emerald-200 hover:bg-forest-50"
                 }`}
               >
                 {cat}
@@ -71,7 +73,7 @@ export default function VideosPage() {
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {loading ? (
-            <div className="text-center py-16 text-forest-700">Loading videos...</div>
+            <div className="text-center py-16 text-forest-700 font-bold">Loading videos...</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {filtered.map((video) => {
@@ -80,11 +82,11 @@ export default function VideosPage() {
                 return (
                   <div
                     key={video.id}
-                    className="bg-white rounded-3xl overflow-hidden border border-ivory-300 shadow-card flex flex-col justify-between"
+                    className="bg-white rounded-3xl overflow-hidden border-2 border-emerald-100 shadow-card hover:shadow-card-hover hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
                       {/* Responsive iframe */}
-                      <div className="relative aspect-video w-full bg-forest-950">
+                      <div className="relative aspect-video w-full bg-forest-950 border-b border-emerald-100">
                         <iframe
                           src={`https://www.youtube-nocookie.com/embed/${video.youtube_id}`}
                           title={video.title}
@@ -96,30 +98,30 @@ export default function VideosPage() {
 
                       <div className="p-6 space-y-3">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-semibold text-forest-700 bg-sage-100 px-3 py-0.5 rounded-full">
+                          <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
                             {video.category}
                           </span>
                           {video.is_featured && (
-                            <span className="text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                              <Sparkles className="w-3 h-3" />
+                            <span className="text-[11px] font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                              <Sparkles className="w-3.5 h-3.5" />
                               <span>Featured</span>
                             </span>
                           )}
                         </div>
 
-                        <h3 className="text-lg sm:text-xl font-bold font-heading text-forest-900 leading-snug">
+                        <h3 className="text-lg sm:text-xl font-bold font-heading text-forest-950 leading-snug">
                           {title}
                         </h3>
 
-                        <p className="text-xs sm:text-sm text-forest-700 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-forest-800 leading-relaxed">
                           {video.description}
                         </p>
                       </div>
                     </div>
 
                     <div className="p-6 pt-0">
-                      <div className="pt-4 border-t border-ivory-200 text-xs text-sage-800 flex items-center gap-2">
-                        <VideoIcon className="w-4 h-4 text-forest-600" />
+                      <div className="pt-4 border-t border-emerald-100 text-xs text-emerald-800 font-semibold flex items-center gap-2">
+                        <VideoIcon className="w-4 h-4 text-emerald-600" />
                         <span>Sree Sanjeevani Ayurvedic Clinical Guidance Series</span>
                       </div>
                     </div>
@@ -130,8 +132,8 @@ export default function VideosPage() {
           )}
 
           {/* Educational Disclaimer */}
-          <div className="mt-12 p-5 rounded-2xl bg-sage-50 border border-sage-200 text-xs text-sage-900 flex items-start gap-3 max-w-3xl mx-auto">
-            <Info className="w-5 h-5 text-forest-600 shrink-0 mt-0.5" />
+          <div className="mt-12 p-5 rounded-2xl bg-forest-50 border border-emerald-200 text-xs text-forest-900 flex items-start gap-3 max-w-3xl mx-auto shadow-xs">
+            <Info className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <div>
               <strong>Educational Disclaimer:</strong> Video resources and demonstrations are shared purely for patient education and wellness understanding. They are not intended as medical prescriptions. Please consult Dr. Jamal Khan in person for clinical evaluation before undertaking home herbal regimens.
             </div>

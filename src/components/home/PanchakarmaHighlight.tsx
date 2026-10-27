@@ -9,64 +9,64 @@ export default function PanchakarmaHighlight() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-20 bg-forest-900 text-ivory-50 relative overflow-hidden border-b border-forest-800">
-      <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#D9B976_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
+    <section className="py-20 bg-forest-950 text-white relative overflow-hidden border-b border-forest-800">
+      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:28px_28px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-gold-400 bg-forest-800 border border-forest-700 px-3.5 py-1.5 rounded-full inline-block mb-3">
+          <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-forest-900 border border-emerald-500/40 px-4 py-1.5 rounded-full inline-block mb-3 shadow-inner">
             {t.panchakarmaSection.badge}
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold font-heading text-ivory-50">
+          <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-white">
             {t.panchakarmaSection.title}
           </h2>
-          <p className="text-base text-ivory-200 mt-3 leading-relaxed">
+          <p className="text-base text-emerald-100/90 mt-3 leading-relaxed">
             {t.panchakarmaSection.subtitle}
           </p>
         </div>
 
-        {/* 3 Steps Process */}
+        {/* 3 Steps: Radiant Green-accented Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
           {t.panchakarmaSection.steps.map((step, idx) => (
             <div
               key={idx}
-              className="relative bg-forest-800/80 rounded-3xl p-8 border border-forest-700 shadow-xl flex flex-col justify-between"
+              className="relative bg-forest-900/90 rounded-3xl p-8 border border-emerald-500/30 shadow-2xl flex flex-col justify-between hover:border-emerald-400 transition-all group"
             >
               <div className="space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-forest-700 text-gold-400 font-heading font-extrabold text-xl flex items-center justify-center border border-forest-600">
+                <div className="w-14 h-14 rounded-2xl bg-emerald-600/30 text-emerald-300 font-heading font-extrabold text-2xl flex items-center justify-center border-2 border-emerald-400/50 shadow-emerald group-hover:scale-105 transition-transform">
                   0{idx + 1}
                 </div>
-                <h3 className="text-xl font-bold font-heading text-gold-300">
+                <h3 className="text-xl font-bold font-heading text-white">
                   {step.name}
                 </h3>
-                <p className="text-sm text-ivory-200 leading-relaxed">
+                <p className="text-sm text-emerald-100/80 leading-relaxed">
                   {step.desc}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-forest-700/60 flex items-center gap-2 text-xs text-sage-300">
-                <Sparkles className="w-3.5 h-3.5 text-gold-400" />
+              <div className="mt-6 pt-4 border-t border-forest-800 flex items-center gap-2 text-xs text-emerald-300 font-medium">
+                <Sparkles className="w-4 h-4 text-emerald-400" />
                 <span>Supervised by Dr. Jamal Khan</span>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Safety & Protocol Callout */}
-        <div className="bg-forest-950/80 border border-gold-400/30 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
+        {/* Safety & Protocol Callout (Crisp White Card on Deep Green) */}
+        <div className="bg-white text-forest-950 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl border-2 border-emerald-100">
           <div className="space-y-2 text-center sm:text-left">
-            <h4 className="text-lg font-bold font-heading text-ivory-50 flex items-center justify-center sm:justify-start gap-2">
-              <HeartHandshake className="w-5 h-5 text-gold-400" />
+            <h4 className="text-lg font-bold font-heading text-forest-950 flex items-center justify-center sm:justify-start gap-2">
+              <HeartHandshake className="w-5 h-5 text-emerald-600" />
               <span>Prior Clinical Evaluation is Mandatory</span>
             </h4>
-            <p className="text-xs sm:text-sm text-ivory-200 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-forest-800 max-w-2xl leading-relaxed font-normal">
               Panchakarma is a potent medical procedure. Therapies are never performed without an initial in-person pulse examination (Nadi Pariksha) and assessment of digestive fire (Agni).
             </p>
           </div>
 
           <Link
             href="/services/kerala-panchakarma-chikitsa"
-            className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-500 hover:bg-gold-600 text-forest-950 font-bold text-sm shadow-md transition-colors"
+            className="shrink-0 inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-emerald transition-all hover:scale-105"
           >
             <span>Read Complete Protocol</span>
             <ArrowRight className="w-4 h-4" />

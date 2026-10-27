@@ -14,21 +14,21 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="py-20 bg-ivory-50 border-b border-ivory-300">
+    <section className="py-20 bg-forest-50/40 border-b border-emerald-100">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-forest-600 bg-sage-200 px-3 py-1 rounded-full inline-block mb-3">
+          <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-200 px-3.5 py-1.5 rounded-full inline-block mb-3">
             {t.faq.badge}
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold font-heading text-forest-900">
+          <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-forest-950">
             {t.faq.title}
           </h2>
-          <p className="text-sm sm:text-base text-forest-700 mt-2">
+          <p className="text-sm sm:text-base text-forest-800 mt-2">
             {t.faq.subtitle}
           </p>
         </div>
 
-        {/* Accordion List */}
+        {/* Accordion List: Crisp White Cards with Emerald Details */}
         <div className="space-y-4">
           {clinicFAQs.map((faq) => {
             const isOpen = openId === faq.id;
@@ -38,26 +38,26 @@ export default function FAQSection() {
             return (
               <div
                 key={faq.id}
-                className="bg-white rounded-2xl border border-ivory-300 shadow-sm overflow-hidden transition-colors"
+                className="bg-white rounded-3xl border border-emerald-100 shadow-card overflow-hidden transition-colors"
               >
                 <button
                   onClick={() => toggle(faq.id)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-semibold text-base sm:text-lg text-forest-900 hover:text-forest-600 transition-colors"
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-heading font-bold text-base sm:text-lg text-forest-950 hover:text-emerald-700 transition-colors"
                   aria-expanded={isOpen}
                 >
-                  <span className="flex items-center gap-3">
-                    <HelpCircle className="w-5 h-5 text-gold-500 shrink-0" />
+                  <span className="flex items-center gap-3.5">
+                    <HelpCircle className="w-5 h-5 text-emerald-600 shrink-0" />
                     <span>{question}</span>
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-forest-500 shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-forest-700" : ""
+                    className={`w-5 h-5 text-emerald-600 shrink-0 transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-emerald-800" : ""
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-sm text-forest-800 leading-relaxed border-t border-ivory-200 bg-ivory-50/50">
+                  <div className="px-6 pb-6 pt-1 text-sm text-forest-900 leading-relaxed border-t border-emerald-50 bg-forest-50/30">
                     <p>{answer}</p>
                   </div>
                 )}

@@ -45,7 +45,6 @@ export default function AppointmentForm() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [confirmedBooking, setConfirmedBooking] = useState<AppointmentRequest | null>(null);
 
-  // Set min date to today's date in YYYY-MM-DD
   const todayStr = new Date().toISOString().split("T")[0];
 
   useEffect(() => {
@@ -89,7 +88,6 @@ export default function AppointmentForm() {
     setServerError(null);
     setErrors({});
 
-    // Client-side schema validation
     const result = appointmentBookingSchema.safeParse(formData);
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
@@ -105,7 +103,6 @@ export default function AppointmentForm() {
     setLoading(true);
 
     try {
-      // Direct store submission with fallback resilience
       const res = await clinicStore.createAppointment({
         patient_name: formData.patient_name,
         phone: formData.phone,
@@ -134,7 +131,6 @@ export default function AppointmentForm() {
     window.print();
   };
 
-  // If appointment is confirmed, render the Confirmation Receipt Slip
   if (confirmedBooking) {
     const whatsappEnquiry = buildWhatsAppLink(
       "919440285678",
@@ -142,55 +138,55 @@ export default function AppointmentForm() {
     );
 
     return (
-      <div className="max-w-2xl mx-auto my-8 p-6 sm:p-10 bg-white rounded-3xl border border-ivory-300 shadow-xl print:m-0 print:p-0 print:border-none print:shadow-none animate-fadeIn">
-        <div className="text-center space-y-3 pb-6 border-b border-ivory-300">
-          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
+      <div className="max-w-2xl mx-auto my-8 p-6 sm:p-10 bg-white rounded-3xl border-2 border-emerald-100 shadow-2xl print:m-0 print:p-0 print:border-none print:shadow-none animate-fadeIn">
+        <div className="text-center space-y-3 pb-6 border-b border-emerald-100">
+          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center border-2 border-emerald-300">
             <CheckCircle2 className="w-10 h-10" />
           </div>
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 inline-block">
+          <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-200 inline-block">
             {t.appointment.successTitle}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold font-heading text-forest-900">
+          <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-forest-950">
             Appointment Request Registered
           </h2>
-          <p className="text-sm text-forest-700 max-w-md mx-auto">
+          <p className="text-sm text-forest-800 max-w-md mx-auto">
             {t.appointment.importantNotice}
           </p>
         </div>
 
-        {/* Receipt Details Box */}
-        <div className="my-6 p-6 rounded-2xl bg-ivory-50 border border-ivory-200 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-ivory-200">
-            <span className="text-xs text-sage-800 font-semibold uppercase tracking-wider">
+        {/* Receipt Details Box (Clean Green & White) */}
+        <div className="my-6 p-6 rounded-2xl bg-forest-50/60 border border-emerald-200 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-emerald-100">
+            <span className="text-xs text-forest-700 font-bold uppercase tracking-wider">
               {t.appointment.bookingRef}
             </span>
-            <span className="text-base font-extrabold font-mono text-forest-900 bg-gold-200/60 px-3 py-1 rounded-md border border-gold-400/40">
+            <span className="text-base font-extrabold font-mono text-emerald-900 bg-white px-3 py-1 rounded-lg border border-emerald-300 shadow-xs">
               {confirmedBooking.reference_no}
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
             <div>
-              <span className="text-forest-600 block text-xs">Patient Name:</span>
-              <span className="font-bold text-forest-900">{confirmedBooking.patient_name}</span>
+              <span className="text-forest-600 block text-xs font-medium">Patient Name:</span>
+              <span className="font-bold text-forest-950">{confirmedBooking.patient_name}</span>
             </div>
             <div>
-              <span className="text-forest-600 block text-xs">Contact Phone:</span>
-              <span className="font-bold text-forest-900">{confirmedBooking.phone}</span>
+              <span className="text-forest-600 block text-xs font-medium">Contact Phone:</span>
+              <span className="font-bold text-forest-950">{confirmedBooking.phone}</span>
             </div>
             <div>
-              <span className="text-forest-600 block text-xs">Consultation / Therapy:</span>
-              <span className="font-bold text-forest-900">{confirmedBooking.service_name}</span>
+              <span className="text-forest-600 block text-xs font-medium">Consultation / Therapy:</span>
+              <span className="font-bold text-forest-950">{confirmedBooking.service_name}</span>
             </div>
             <div>
-              <span className="text-forest-600 block text-xs">Appointment Date & Time:</span>
-              <span className="font-bold text-forest-900">
+              <span className="text-forest-600 block text-xs font-medium">Appointment Date & Time:</span>
+              <span className="font-bold text-forest-950">
                 {formatDate(confirmedBooking.requested_date)} • {confirmedBooking.requested_time_slot}
               </span>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-ivory-200 text-xs text-forest-700 space-y-1">
+          <div className="pt-3 border-t border-emerald-100 text-xs text-forest-800 space-y-1">
             <div>
               <strong>Clinic:</strong> Sree Sanjeevani Ayurvedha Vaidyalayam (Dr. Jamal Khan)
             </div>
@@ -199,7 +195,7 @@ export default function AppointmentForm() {
             </div>
             <div>
               <strong>Status:</strong>{" "}
-              <span className="capitalize font-semibold text-amber-700">
+              <span className="capitalize font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
                 {confirmedBooking.status} (Slot reserved pending clinic confirmation)
               </span>
             </div>
@@ -213,7 +209,7 @@ export default function AppointmentForm() {
               href={whatsappEnquiry}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition-colors shadow-md"
+              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all shadow-emerald"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Confirm via WhatsApp</span>
@@ -221,9 +217,9 @@ export default function AppointmentForm() {
 
             <button
               onClick={handlePrint}
-              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-forest-800 hover:bg-forest-900 text-white font-semibold text-sm transition-colors"
+              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-forest-900 hover:bg-forest-950 text-white font-bold text-sm transition-colors"
             >
-              <Printer className="w-4 h-4 text-gold-400" />
+              <Printer className="w-4 h-4 text-emerald-400" />
               <span>Print / Save Booking Slip</span>
             </button>
           </div>
@@ -243,7 +239,7 @@ export default function AppointmentForm() {
                 consent_obtained: false,
               });
             }}
-            className="w-full py-2.5 text-center text-xs text-forest-700 hover:text-forest-900 font-semibold"
+            className="w-full py-2.5 text-center text-xs text-emerald-700 hover:text-emerald-900 font-bold"
           >
             Book Another Consultation
           </button>
@@ -253,12 +249,12 @@ export default function AppointmentForm() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-ivory-300 shadow-xl">
+    <div className="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border-2 border-emerald-100 shadow-2xl">
       <div className="mb-8">
-        <span className="text-xs font-bold uppercase tracking-wider text-forest-600 bg-sage-200 px-3 py-1 rounded-full">
+        <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-200 px-3.5 py-1 rounded-full">
           {t.appointment.badge}
         </span>
-        <h2 className="text-2xl sm:text-3xl font-bold font-heading text-forest-900 mt-2">
+        <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-forest-950 mt-2">
           {t.appointment.formTitle}
         </h2>
         <p className="text-xs sm:text-sm text-forest-700 mt-1">
@@ -273,12 +269,12 @@ export default function AppointmentForm() {
         </div>
       )}
 
-      {/* Form */}
+      {/* Form with Clean Green & White Inputs */}
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Patient Name */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5 flex items-center gap-1.5">
-            <User className="w-3.5 h-3.5 text-forest-600" />
+          <label className="block text-xs font-bold uppercase tracking-wider text-forest-950 mb-1.5 flex items-center gap-1.5">
+            <User className="w-3.5 h-3.5 text-emerald-600" />
             <span>{t.appointment.nameLabel} *</span>
           </label>
           <input
@@ -287,8 +283,8 @@ export default function AppointmentForm() {
             placeholder="e.g. K. Venkata Raman"
             value={formData.patient_name}
             onChange={(e) => setFormData({ ...formData, patient_name: e.target.value })}
-            className={`w-full px-4 py-3 rounded-xl border text-sm text-forest-900 focus:ring-2 focus:ring-gold-400 focus:border-forest-600 transition-colors ${
-              errors.patient_name ? "border-rose-400 bg-rose-50/30" : "border-ivory-300 bg-ivory-50/50"
+            className={`w-full px-4 py-3 rounded-xl border text-sm text-forest-950 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 transition-colors ${
+              errors.patient_name ? "border-rose-400 bg-rose-50/30" : "border-emerald-200 bg-white"
             }`}
           />
           {errors.patient_name && (
@@ -299,8 +295,8 @@ export default function AppointmentForm() {
         {/* Contact Info (Phone & Email) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5 flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-forest-600" />
+            <label className="block text-xs font-bold uppercase tracking-wider text-forest-950 mb-1.5 flex items-center gap-1.5">
+              <Phone className="w-3.5 h-3.5 text-emerald-600" />
               <span>{t.appointment.phoneLabel} *</span>
             </label>
             <input
@@ -309,16 +305,16 @@ export default function AppointmentForm() {
               placeholder="e.g. 9848012345"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className={`w-full px-4 py-3 rounded-xl border text-sm text-forest-900 focus:ring-2 focus:ring-gold-400 focus:border-forest-600 transition-colors ${
-                errors.phone ? "border-rose-400 bg-rose-50/30" : "border-ivory-300 bg-ivory-50/50"
+              className={`w-full px-4 py-3 rounded-xl border text-sm text-forest-950 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 transition-colors ${
+                errors.phone ? "border-rose-400 bg-rose-50/30" : "border-emerald-200 bg-white"
               }`}
             />
             {errors.phone && <p className="text-xs text-rose-600 mt-1">{errors.phone}</p>}
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5 flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-forest-600" />
+            <label className="block text-xs font-bold uppercase tracking-wider text-forest-950 mb-1.5 flex items-center gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-emerald-600" />
               <span>{t.appointment.emailLabel}</span>
             </label>
             <input
@@ -326,8 +322,8 @@ export default function AppointmentForm() {
               placeholder="e.g. patient@gmail.com"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className={`w-full px-4 py-3 rounded-xl border text-sm text-forest-900 focus:ring-2 focus:ring-gold-400 focus:border-forest-600 transition-colors ${
-                errors.email ? "border-rose-400 bg-rose-50/30" : "border-ivory-300 bg-ivory-50/50"
+              className={`w-full px-4 py-3 rounded-xl border text-sm text-forest-950 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 transition-colors ${
+                errors.email ? "border-rose-400 bg-rose-50/30" : "border-emerald-200 bg-white"
               }`}
             />
             {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
@@ -336,15 +332,15 @@ export default function AppointmentForm() {
 
         {/* Service Selection */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5 flex items-center gap-1.5">
-            <FileText className="w-3.5 h-3.5 text-forest-600" />
+          <label className="block text-xs font-bold uppercase tracking-wider text-forest-950 mb-1.5 flex items-center gap-1.5">
+            <FileText className="w-3.5 h-3.5 text-emerald-600" />
             <span>{t.appointment.serviceLabel} *</span>
           </label>
           <select
             value={formData.service_id}
             onChange={handleServiceChange}
             required
-            className="w-full px-4 py-3 rounded-xl border border-ivory-300 bg-ivory-50/50 text-sm text-forest-900 focus:ring-2 focus:ring-gold-400 focus:border-forest-600 transition-colors"
+            className="w-full px-4 py-3 rounded-xl border border-emerald-200 bg-white text-sm text-forest-950 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 transition-colors"
           >
             <option value="">-- Choose Therapy / Consultation --</option>
             {services.map((s) => (
@@ -361,8 +357,8 @@ export default function AppointmentForm() {
         {/* Date and Time Slot */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-forest-600" />
+            <label className="block text-xs font-bold uppercase tracking-wider text-forest-950 mb-1.5 flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-emerald-600" />
               <span>{t.appointment.dateLabel} *</span>
             </label>
             <input
@@ -371,8 +367,8 @@ export default function AppointmentForm() {
               min={todayStr}
               value={formData.requested_date}
               onChange={(e) => setFormData({ ...formData, requested_date: e.target.value })}
-              className={`w-full px-4 py-3 rounded-xl border text-sm text-forest-900 focus:ring-2 focus:ring-gold-400 focus:border-forest-600 transition-colors ${
-                errors.requested_date ? "border-rose-400 bg-rose-50/30" : "border-ivory-300 bg-ivory-50/50"
+              className={`w-full px-4 py-3 rounded-xl border text-sm text-forest-950 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 transition-colors ${
+                errors.requested_date ? "border-rose-400 bg-rose-50/30" : "border-emerald-200 bg-white"
               }`}
             />
             {errors.requested_date && (
@@ -381,16 +377,16 @@ export default function AppointmentForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-forest-600" />
+            <label className="block text-xs font-bold uppercase tracking-wider text-forest-950 mb-1.5 flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-emerald-600" />
               <span>{t.appointment.timeLabel} *</span>
             </label>
             <select
               required
               value={formData.requested_time_slot}
               onChange={(e) => setFormData({ ...formData, requested_time_slot: e.target.value })}
-              className={`w-full px-4 py-3 rounded-xl border text-sm text-forest-900 focus:ring-2 focus:ring-gold-400 focus:border-forest-600 transition-colors ${
-                errors.requested_time_slot ? "border-rose-400 bg-rose-50/30" : "border-ivory-300 bg-ivory-50/50"
+              className={`w-full px-4 py-3 rounded-xl border text-sm text-forest-950 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 transition-colors ${
+                errors.requested_time_slot ? "border-rose-400 bg-rose-50/30" : "border-emerald-200 bg-white"
               }`}
             >
               <option value="">-- Select Time Slot --</option>
@@ -408,7 +404,7 @@ export default function AppointmentForm() {
 
         {/* Non-sensitive note */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">
+          <label className="block text-xs font-bold uppercase tracking-wider text-forest-950 mb-1.5">
             {t.appointment.messageLabel}
           </label>
           <textarea
@@ -416,24 +412,24 @@ export default function AppointmentForm() {
             placeholder={t.appointment.messagePlaceholder}
             value={formData.non_sensitive_message}
             onChange={(e) => setFormData({ ...formData, non_sensitive_message: e.target.value })}
-            className="w-full px-4 py-3 rounded-xl border border-ivory-300 bg-ivory-50/50 text-sm text-forest-900 focus:ring-2 focus:ring-gold-400 focus:border-forest-600 transition-colors"
+            className="w-full px-4 py-3 rounded-xl border border-emerald-200 bg-white text-sm text-forest-950 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600 transition-colors"
           />
-          <div className="text-[11px] text-sage-800 mt-1">
+          <div className="text-[11px] text-emerald-800 mt-1 font-medium">
             🔒 <strong>Healthcare Privacy:</strong> Do not enter lab test numbers, confidential scan records, or private history here. Please bring physical records to the consultation.
           </div>
         </div>
 
         {/* Consent Checkbox */}
-        <div className="p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
+        <div className="p-4 rounded-2xl bg-forest-50 border border-emerald-200">
           <label className="flex items-start gap-3 cursor-pointer">
             <input
               type="checkbox"
               required
               checked={formData.consent_obtained}
               onChange={(e) => setFormData({ ...formData, consent_obtained: e.target.checked })}
-              className="mt-1 w-4 h-4 rounded text-forest-600 focus:ring-gold-400 border-ivory-400 cursor-pointer"
+              className="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-emerald-300 cursor-pointer"
             />
-            <span className="text-xs text-forest-900 leading-relaxed">
+            <span className="text-xs text-forest-900 leading-relaxed font-medium">
               {t.appointment.consentLabel}
             </span>
           </label>
@@ -446,16 +442,16 @@ export default function AppointmentForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-4 rounded-full bg-forest-600 hover:bg-forest-700 text-ivory-50 font-bold text-base shadow-lg hover:shadow-xl transition-all duration-200 border border-gold-400/40 disabled:opacity-60 flex items-center justify-center gap-2"
+          className="w-full py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-emerald hover:shadow-lg transition-all duration-200 border-2 border-emerald-500 disabled:opacity-60 flex items-center justify-center gap-2"
         >
           {loading ? (
             <>
-              <div className="w-5 h-5 border-2 border-ivory-50 border-t-transparent rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
               <span>{t.appointment.submitting}</span>
             </>
           ) : (
             <>
-              <Calendar className="w-5 h-5 text-gold-400" />
+              <Calendar className="w-5 h-5 text-white" />
               <span>{t.appointment.submitButton}</span>
             </>
           )}
