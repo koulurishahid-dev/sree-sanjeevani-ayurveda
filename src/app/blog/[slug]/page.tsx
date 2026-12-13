@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { initialBlogPosts } from "@/data/blogData";
 import { Clock, User, ArrowLeft, Calendar, ShieldCheck, Share2, Tag } from "lucide-react";
@@ -80,8 +81,14 @@ export default function BlogPostDetailPage({ params }: Props) {
 
           {/* Author Badge */}
           <div className="flex items-center gap-3 pt-3 border-t border-forest-800 text-xs text-emerald-100">
-            <div className="w-10 h-10 rounded-full bg-emerald-600 border-2 border-white flex items-center justify-center font-bold text-white shadow-emerald">
-              JK
+            <div className="relative w-11 h-11 rounded-full border-2 border-turmeric-400 overflow-hidden bg-white shrink-0 shadow-emerald">
+              <Image
+                src="/images/dr-jamal-khan.png"
+                alt={post.author_name}
+                fill
+                sizes="44px"
+                className="object-cover object-top"
+              />
             </div>
             <div>
               <div className="font-bold text-white">{post.author_name}</div>

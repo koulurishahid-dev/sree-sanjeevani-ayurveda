@@ -41,13 +41,13 @@ export default function HeroSection() {
             <div className="animate-hero-image relative mx-auto max-w-xs sm:max-w-sm lg:max-w-none">
               <div className="relative aspect-[4/5] w-full rounded-t-full rounded-b-2xl overflow-hidden border-2 border-turmeric-400/40 shadow-2xl bg-forest-950">
                 <Image
-                  src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1000&q=80"
-                  alt="Authentic Kerala Ayurvedic therapy, herbal oils, and wellness care at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore"
+                  src="/images/dr-khaja-mastan.png"
+                  alt="Dr. Khaja Mastan, B.A.M.S., Authorized Clinic Physician at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore"
                   fill
                   sizes="(max-width: 768px) 90vw, (max-width: 1200px) 42vw, 460px"
                   placeholder="blur"
                   blurDataURL={BLUR_DATA_URL}
-                  className="object-cover"
+                  className="object-cover object-top"
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/20 to-transparent" />
