@@ -41,8 +41,8 @@ export default function HeroSection() {
             <div className="animate-hero-image relative mx-auto max-w-xs sm:max-w-sm lg:max-w-none">
               <div className="relative aspect-[4/5] w-full rounded-t-full rounded-b-2xl overflow-hidden border-2 border-turmeric-400/40 shadow-2xl bg-forest-950">
                 <Image
-                  src="/images/hero-clinic.svg"
-                  alt="Dr. Jamal Khan, B.A.M.S. at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore"
+                  src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1000&q=80"
+                  alt="Authentic Kerala Ayurvedic therapy, herbal oils, and wellness care at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore"
                   fill
                   sizes="(max-width: 768px) 90vw, (max-width: 1200px) 42vw, 460px"
                   placeholder="blur"
