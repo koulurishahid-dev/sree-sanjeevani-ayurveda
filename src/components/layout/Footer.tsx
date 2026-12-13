@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Phone, Mail, MapPin, Clock, ShieldCheck, HeartPulse, Lock, Instagram } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import BotanicalMotif from "@/components/ui/BotanicalMotif";
@@ -21,8 +22,14 @@ export default function Footer() {
           {/* Column 1: Clinic Overview */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xl border-2 border-emerald-400 shadow-emerald">
-                శ్రీ
+              <div className="w-12 h-12 rounded-2xl bg-white p-0.5 flex items-center justify-center border-2 border-turmeric-400/70 shadow-emerald shrink-0 overflow-hidden">
+                <Image
+                  src="/logo.png"
+                  alt="Sree Sanjeevani Ayurveda Vaidyalayam Logo"
+                  width={48}
+                  height={48}
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div>
                 <h3 className="font-heading font-bold text-lg text-white leading-tight">

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Phone, Calendar, Menu, X, Globe, Clock, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -95,8 +96,15 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-18 py-2">
             {/* Logo and Brand (Proper vertical alignment, zero clipping) */}
             <Link href="/" className="flex items-center gap-3 group shrink-0">
-              <div className="w-11 h-11 rounded-2xl bg-forest-900 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200 border border-emerald-600 shrink-0">
-                <span className="text-xl font-bold font-heading text-mint-300">శ్రీ</span>
+              <div className="w-12 h-12 rounded-2xl bg-white p-0.5 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200 border border-ivory-300 shrink-0 overflow-hidden">
+                <Image
+                  src="/logo.png"
+                  alt="Sree Sanjeevani Ayurveda Vaidyalayam Logo"
+                  width={48}
+                  height={48}
+                  className="w-full h-full object-contain"
+                  priority
+                />
               </div>
               <div className="flex flex-col justify-center min-w-0">
                 <span className="text-base sm:text-lg font-bold font-heading text-forest-900 leading-snug truncate">
