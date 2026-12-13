@@ -22,7 +22,7 @@ export const initialServices: Service[] = [
     price_starting: 1500,
     is_active: true,
     display_order: 1,
-    image_url: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80",
+    image_url: "/images/treatment-panchakarma.svg",
   },
   {
     id: "srv-2",
@@ -45,7 +45,7 @@ export const initialServices: Service[] = [
     price_starting: 1200,
     is_active: true,
     display_order: 2,
-    image_url: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1200&q=80",
+    image_url: "/images/treatment-shirodhara.svg",
   },
   {
     id: "srv-3",
@@ -68,7 +68,7 @@ export const initialServices: Service[] = [
     price_starting: 1000,
     is_active: true,
     display_order: 3,
-    image_url: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1200&q=80",
+    image_url: "/images/treatment-abhyanga.svg",
   },
   {
     id: "srv-4",
@@ -91,7 +91,7 @@ export const initialServices: Service[] = [
     price_starting: 1200,
     is_active: true,
     display_order: 4,
-    image_url: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+    image_url: "/images/treatment-kizhi.svg",
   },
   {
     id: "srv-5",
@@ -113,7 +113,7 @@ export const initialServices: Service[] = [
     price_starting: 900,
     is_active: true,
     display_order: 5,
-    image_url: "https://images.unsplash.com/photo-1512290900672-1f41d087799b?auto=format&fit=crop&w=1200&q=80",
+    image_url: "/images/treatment-kativasti.svg",
   },
   {
     id: "srv-6",
@@ -136,7 +136,7 @@ export const initialServices: Service[] = [
     price_starting: 500,
     is_active: true,
     display_order: 6,
-    image_url: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80",
+    image_url: "/images/treatment-consultation.svg",
   },
   {
     id: "srv-7",
@@ -158,7 +158,7 @@ export const initialServices: Service[] = [
     price_starting: 1800,
     is_active: true,
     display_order: 7,
-    image_url: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80",
+    image_url: "/images/treatment-panchakarma.svg",
   },
   {
     id: "srv-8",
@@ -180,7 +180,7 @@ export const initialServices: Service[] = [
     price_starting: 850,
     is_active: true,
     display_order: 8,
-    image_url: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1200&q=80",
+    image_url: "/images/treatment-abhyanga.svg",
   },
   {
     id: "srv-9",
@@ -202,7 +202,7 @@ export const initialServices: Service[] = [
     price_starting: 750,
     is_active: true,
     display_order: 9,
-    image_url: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1200&q=80",
+    image_url: "/images/treatment-shirodhara.svg",
   },
   {
     id: "srv-10",
@@ -224,7 +224,7 @@ export const initialServices: Service[] = [
     price_starting: 500,
     is_active: true,
     display_order: 10,
-    image_url: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80",
+    image_url: "/images/treatment-consultation.svg",
   },
   {
     id: "srv-11",
@@ -246,7 +246,7 @@ export const initialServices: Service[] = [
     price_starting: 500,
     is_active: true,
     display_order: 11,
-    image_url: "https://images.unsplash.com/photo-1512290900672-1f41d087799b?auto=format&fit=crop&w=1200&q=80",
+    image_url: "/images/treatment-kativasti.svg",
   },
   {
     id: "srv-12",
@@ -268,6 +268,6 @@ export const initialServices: Service[] = [
     price_starting: 600,
     is_active: true,
     display_order: 12,
-    image_url: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+    image_url: "/images/treatment-kizhi.svg",
   },
 ];

@@ -8,8 +8,11 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      maxWidth: {
+        site: "1200px",
+      },
       colors: {
-        // Deep herbal green primary (#2F5D3A)
+        // Deep herbal green primary (#2F5D3A) & darker (#1F4029)
         forest: {
           50: "#F4F8F5",
           100: "#E4EFE6",
@@ -18,97 +21,98 @@ const config: Config = {
           400: "#6EA67C",
           500: "#4A8559",
           DEFAULT: "#2F5D3A",
-          600: "#396E46",
-          700: "#346540",
-          800: "#2F5D3A",
+          600: "#356841",
+          700: "#2F5D3A",
+          800: "#274E31",
           900: "#2F5D3A",
-          950: "#1C3923",
+          950: "#1F4029",
         },
-        // Botanical green secondary (harmonized with #2F5D3A)
+        // Harmonized botanical green secondary
         emerald: {
           50: "#F4F8F5",
           100: "#E4EFE6",
           200: "#C8DFCD",
           300: "#9EC7A8",
           400: "#6EA67C",
-          DEFAULT: "#396E46",
-          500: "#4A8559",
+          DEFAULT: "#2F5D3A",
+          500: "#3C7449",
           600: "#2F5D3A",
-          700: "#264C2F",
-          800: "#1E3D26",
-          900: "#17301E",
-          950: "#0E1F13",
+          700: "#254B2E",
+          800: "#1F4029",
+          900: "#193321",
+          950: "#112417",
         },
-        // Soft botanical sage/mint accent
+        // Soft sage/mint accent
         mint: {
           50: "#F5FAF6",
           100: "#E6F3E9",
           200: "#CCE6D2",
-          300: "#A7D7B4",
-          DEFAULT: "#A7D7B4",
+          300: "#B8DFC2",
+          DEFAULT: "#B8DFC2",
           400: "#7EC291",
           500: "#54A76C",
           600: "#3E8753",
           700: "#2F6B41",
         },
-        // Turmeric gold accent (#E0A526)
+        // Turmeric gold accent (#D9A441)
         turmeric: {
-          50: "#FDF8E8",
-          100: "#FAEECC",
-          200: "#F5DB94",
-          300: "#EFC55B",
-          400: "#E8B338",
-          DEFAULT: "#E0A526",
-          500: "#E0A526",
-          600: "#C48A18",
-          700: "#9E6C13",
-          800: "#7E5412",
-          900: "#664411",
+          50: "#FCF7EA",
+          100: "#F7ECCB",
+          200: "#EFD896",
+          300: "#E5C05F",
+          400: "#DFB14D",
+          DEFAULT: "#D9A441",
+          500: "#D9A441",
+          600: "#BD8829",
+          700: "#96691E",
+          800: "#785319",
+          900: "#5E4114",
         },
-        // Earthy brown accent (#6B4A2B)
-        earth: {
-          50: "#F9F5F1",
-          100: "#EFE6DC",
-          200: "#DFCCB8",
-          300: "#C9AA8B",
-          400: "#B0865F",
-          500: "#8F6641",
-          DEFAULT: "#6B4A2B",
-          600: "#6B4A2B",
-          700: "#593D23",
-          800: "#48311C",
-          900: "#392716",
+        // Secondary accent: Terracotta (#B5603A)
+        terracotta: {
+          50: "#FBF3EF",
+          100: "#F6E3DA",
+          200: "#ECC4B2",
+          300: "#DF9E82",
+          400: "#CD7A57",
+          DEFAULT: "#B5603A",
+          500: "#B5603A",
+          600: "#9C4E2C",
+          700: "#7E3E23",
         },
-        // Warm cream background (#FAF6EC)
+        // Warm cream background (#FBF7EE) & alternate sections (#F3EBDB)
         ivory: {
           50: "#FFFFFF",
-          DEFAULT: "#FAF6EC",
-          100: "#FAF6EC",
-          200: "#F3EBD8",
-          300: "#E6DAC0",
-          400: "#D2C19E",
+          DEFAULT: "#FBF7EE",
+          100: "#FBF7EE",
+          200: "#F3EBDB",
+          300: "#E6DAC2",
+          400: "#D1C09E",
+        },
+        // Accessible neutral ink text (never pure black)
+        ink: {
+          heading: "#23301F",
+          body: "#4A5545",
         },
       },
       fontFamily: {
-        sans: ["Inter", "'Noto Sans Telugu'", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
-        heading: ["'Playfair Display'", "'Noto Sans Telugu'", "Georgia", "serif"],
+        sans: ["'Inter'", "'Noto Sans Telugu'", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        heading: ["'Cormorant Garamond'", "'Noto Serif Telugu'", "Georgia", "serif"],
       },
       boxShadow: {
-        card: "0 4px 20px -2px rgba(47, 93, 58, 0.06), 0 2px 6px -1px rgba(107, 74, 43, 0.03)",
-        "card-hover": "0 16px 32px -4px rgba(47, 93, 58, 0.12), 0 4px 12px -2px rgba(107, 74, 43, 0.05)",
-        emerald: "0 8px 24px -4px rgba(47, 93, 58, 0.25)",
-        turmeric: "0 8px 24px -4px rgba(224, 165, 38, 0.28)",
+        card: "0 8px 30px rgba(47, 93, 58, 0.08)",
+        "card-hover": "0 16px 36px rgba(47, 93, 58, 0.13)",
+        emerald: "0 8px 24px -4px rgba(47, 93, 58, 0.24)",
+        turmeric: "0 8px 24px -4px rgba(217, 164, 65, 0.28)",
       },
       borderRadius: {
+        card: "16px",
         "2xl": "1rem",
-        "3xl": "1.5rem",
-        "4xl": "2rem",
+        "3xl": "1.25rem",
       },
     },
   },
-  plugins: [
-    require("@tailwindcss/typography"),
-  ],
+  plugins: [require("@tailwindcss/typography")],
 };
 
 export default config;

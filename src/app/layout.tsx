@@ -5,13 +5,16 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import StickyContactBar from "@/components/layout/StickyContactBar";
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://sree-sanjeevani-ayurveda.vercel.app";
+
 export const metadata: Metadata = {
   title: {
     default: "Sree Sanjeevani Ayurvedha Vaidyalayam | Dr. Jamal Khan | Nellore",
     template: "%s | Sree Sanjeevani Ayurvedha Vaidyalayam",
   },
   description:
-    "Authentic Kerala Panchakarma Chikitsa, pulse diagnosis (Nadi Pariksha), and classical Ayurvedic therapies by Dr. Jamal Khan in Nellore, Andhra Pradesh.",
+    "Authentic Kerala Panchakarma, pulse diagnosis (Nadi Pariksha), and classical Ayurvedic therapies by Dr. Jamal Khan, B.A.M.S. in Nellore, Andhra Pradesh.",
   keywords: [
     "Ayurvedic clinic in Nellore",
     "Dr. Jamal Khan Nellore",
@@ -25,18 +28,37 @@ export const metadata: Metadata = {
   authors: [{ name: "Dr. Jamal Khan, B.A.M.S." }],
   creator: "Sree Sanjeevani Ayurvedha Vaidyalayam",
   publisher: "Sree Sanjeevani Ayurvedha Vaidyalayam",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   alternates: {
-    canonical: "/",
+    canonical: SITE_URL,
+  },
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
   },
   openGraph: {
-    title: "Sree Sanjeevani Ayurvedha Vaidyalayam - Classical Ayurveda & Panchakarma",
+    title: "Sree Sanjeevani Ayurvedha Vaidyalayam — Kerala Panchakarma in Nellore",
     description:
-      "Expert classical Ayurvedic healthcare, Panchakarma bio-purification, and joint care in Nellore under Dr. Jamal Khan.",
-    url: "/",
+      "Pulse-based diagnosis and classical Ayurvedic therapies by Dr. Jamal Khan, B.A.M.S. in Nellore, Andhra Pradesh.",
+    url: SITE_URL,
     siteName: "Sree Sanjeevani Ayurvedha Vaidyalayam",
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/images/og-cover.svg",
+        width: 1200,
+        height: 630,
+        alt: "Sree Sanjeevani Ayurvedha Vaidyalayam — Kerala Panchakarma in Nellore",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sree Sanjeevani Ayurvedha Vaidyalayam | Nellore",
+    description:
+      "Authentic Kerala Panchakarma and Nadi Pariksha by Dr. Jamal Khan, B.A.M.S.",
+    images: ["/images/og-cover.svg"],
   },
   robots: {
     index: true,
@@ -59,8 +81,13 @@ export default function RootLayout({
   // LocalBusiness Structured Data JSON-LD
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "MedicalClinic",
+    "@type": "MedicalBusiness",
     "name": "Sree Sanjeevani Ayurvedha Vaidyalayam",
+    "url": SITE_URL,
+    "image": `${SITE_URL}/images/og-cover.svg`,
+    "sameAs": [
+      "https://www.instagram.com/sreesanjveevaniayurveda/"
+    ],
     "medicalSpecialty": "Ayurvedic",
     "description": "Authentic Kerala Panchakarma Chikitsa and Classical Ayurvedic Medical Practice in Nellore, Andhra Pradesh.",
     "telephone": "+91-94402-85678",

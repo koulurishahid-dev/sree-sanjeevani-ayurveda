@@ -4,7 +4,7 @@ export const defaultClinicSettings: ClinicSettings = {
   clinic_name: "Sree Sanjeevani Ayurvedha Vaidyalayam",
   doctor_name: "Dr. Jamal Khan",
   doctor_qualifications: "B.A.M.S. (Bachelor of Ayurvedic Medicine & Surgery)",
-  doctor_registration: "Regd. Ayurvedic Practitioner | Andhra Pradesh Board / Medical Council",
+  doctor_registration: "Reg. No. [AP-AYU-XXXX] | Board of Indian Medicine, Andhra Pradesh",
   phone: "+91 94402 85678",
   whatsapp_number: "919440285678",
   email: "care@sreesanjeevani.in",

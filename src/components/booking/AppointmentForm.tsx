@@ -294,7 +294,7 @@ export default function AppointmentForm() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-ivory-300 shadow-xl">
+    <div id="appointment-form" className="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-ivory-300 shadow-xl">
       {/* Title & Process Indicator */}
       <div className="mb-6">
         <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-forest-50 border border-emerald-200 px-3.5 py-1 rounded-full">

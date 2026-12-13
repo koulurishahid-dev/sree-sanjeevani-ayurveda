@@ -1,47 +1,162 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Serif+Telugu:wght@600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --color-forest: #2F5D3A;
-  --color-turmeric: #E0A526;
-  --color-ivory: #FAF6EC;
-  --color-earth: #6B4A2B;
-  --color-dark-green: #1C3923;
+  --color-primary: #2F5D3A;
+  --color-primary-dark: #1F4029;
+  --color-accent-gold: #D9A441;
+  --color-accent-terracotta: #B5603A;
+  --color-bg-cream: #FBF7EE;
+  --color-bg-alt: #F3EBDB;
+  --color-surface: #FFFFFF;
+  --color-text-heading: #23301F;
+  --color-text-body: #4A5545;
+  --shadow-soft: 0 8px 30px rgba(47, 93, 58, 0.08);
+}
+
+/* Dark-mode-safe tokens (light theme remains default) */
+@media (prefers-color-scheme: dark) {
+  :root.dark-mode-enabled {
+    --color-bg-cream: #152219;
+    --color-bg-alt: #1C2E22;
+    --color-surface: #213628;
+    --color-text-heading: #F3EBDB;
+    --color-text-body: #D6DFD4;
+  }
 }
 
 html {
   scroll-behavior: smooth;
   font-family: 'Inter', 'Noto Sans Telugu', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #FAF6EC;
-  color: #2F5D3A;
+  font-size: 17px;
+  line-height: 1.7;
+  background-color: var(--color-bg-cream);
+  color: var(--color-text-body);
+}
+
+body {
+  background-color: var(--color-bg-cream);
+  color: var(--color-text-body);
+  font-size: 17px;
+  line-height: 1.7;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Playfair Display', 'Noto Sans Telugu', Georgia, serif;
-  letter-spacing: -0.015em;
-  color: #2F5D3A;
+  font-family: 'Cormorant Garamond', 'Noto Serif Telugu', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text-heading);
 }
 
-/* Restrained subtle patterns for authentic Ayurvedic ambience */
+h1 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.12;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.2;
+}
+
+/* Telugu typography comfort: generous line-height so ascenders/descenders never clip */
+:lang(te),
+.font-telugu {
+  line-height: 1.7;
+}
+
+/* Subtle leaf/mandala background pattern (4-6% opacity) */
 .ayurveda-subtle-pattern {
   background-color: #2F5D3A;
-  background-image: radial-gradient(rgba(224, 165, 38, 0.14) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgba(217, 164, 65, 0.08) 1.5px, transparent 1.5px);
   background-size: 24px 24px;
 }
 
 .ivory-subtle-pattern {
-  background-color: #FAF6EC;
-  background-image: radial-gradient(rgba(107, 74, 43, 0.05) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-color: #FBF7EE;
+  background-image: radial-gradient(rgba(47, 93, 58, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 /* Accessible focus ring */
 *:focus-visible {
-  outline: 2px solid #E0A526;
+  outline: 2px solid #D9A441;
   outline-offset: 2px;
+}
+
+/* Lightweight UI Animations (all <= 700ms, GPU-friendly) */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroImageScale {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes whatsappPulse {
+  0%, 86%, 100% {
+    box-shadow: 0 0 0 0 rgba(217, 164, 65, 0);
+  }
+  92% {
+    box-shadow: 0 0 0 8px rgba(217, 164, 65, 0.35);
+  }
+}
+
+@keyframes leafDrift {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+
+.animate-hero-fade {
+  animation: heroFadeUp 500ms ease-out both;
+}
+
+.animate-hero-image {
+  animation: heroImageScale 600ms ease-out both;
+}
+
+.animate-whatsapp-pulse {
+  animation: whatsappPulse 8s ease-out infinite;
+}
+
+.animate-leaf-drift {
+  animation: leafDrift 6s ease-in-out infinite;
+}
+
+.btn-lift {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, background-color 200ms ease-out;
+}
+.btn-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* Hide scrollbars cleanly for mobile horizontal snap carousels */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* Reduced motion support */
