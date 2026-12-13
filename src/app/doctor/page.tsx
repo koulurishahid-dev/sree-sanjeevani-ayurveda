@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Our Doctors | Dr. Mohammed Jamal Khan & Dr. Khaja Mastan, B.A.M.S. | Nellore",
+  title: "Dr. Khaja Mastan, B.A.M.S. | Authorized Physician — Dr. Mohammed Jamal Khan's Treatments | Nellore",
   description:
-    "Meet Dr. Mohammed Jamal Khan (D.A.G.P, P.C.H.P, D.A.U.M) and Dr. Khaja Mastan (B.A.M.S.) at Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore.",
+    "Dr. Khaja Mastan, B.A.M.S. is the authorized Ayurvedic physician at Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, practicing Dr. Mohammed Jamal Khan's classical Kerala Panchakarma treatments.",
 };
 
 export default function DoctorProfilePage() {
@@ -27,23 +27,54 @@ export default function DoctorProfilePage() {
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
             <span className="text-sm font-semibold text-turmeric-300 bg-forest-950/80 px-4 py-1.5 rounded-full border border-turmeric-400/40 inline-block">
-              Ayurvedic Physicians · Nellore
+              Authorized Physician &amp; Clinical Lineage · Nellore
             </span>
             <h1 className="font-heading font-semibold text-white">
-              Our Medical Team
+              Dr. Khaja Mastan, B.A.M.S.
             </h1>
             <p className="text-base sm:text-lg text-ivory-200/90">
-              Classical <em className="italic text-turmeric-300">Nadi Pariksha</em> (pulse examination) and authentic Kerala Panchakarma care under experienced physicians.
+              Authorized physician at Sree Sanjeevani Ayurvedha Vaidyalayam, delivering the classical Ayurvedic &amp; Kerala Panchakarma treatments of <strong className="text-turmeric-300">Dr. Mohammed Jamal Khan</strong>.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Doctor 1 */}
+            {/* Authorized Physician */}
+            <div className="bg-white text-ink-heading rounded-card overflow-hidden border-2 border-turmeric-400 shadow-card flex flex-col sm:flex-row">
+              <div className="relative w-full sm:w-48 aspect-[4/5] shrink-0 bg-ivory-100">
+                <Image
+                  src="/images/dr-khaja-mastan.png"
+                  alt="Dr. Khaja Mastan, B.A.M.S., Authorized Clinic Physician"
+                  fill
+                  sizes="(max-width: 640px) 92vw, 200px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="p-6 flex flex-col justify-between space-y-3">
+                <div>
+                  <span className="text-xs font-semibold text-ink-heading bg-turmeric-50 px-2.5 py-0.5 rounded-full border border-turmeric-300">
+                    Authorized Clinic Physician
+                  </span>
+                  <h2 className="text-2xl font-heading font-semibold text-ink-heading mt-2">
+                    Dr. Khaja Mastan
+                  </h2>
+                  <p className="text-sm font-semibold text-turmeric-700 mt-0.5">
+                    B.A.M.S. (Bachelor of Ayurvedic Medicine &amp; Surgery)
+                  </p>
+                </div>
+                <div className="text-sm text-ink-body space-y-1.5 pt-2 border-t border-ivory-200">
+                  <p>• Reg. No. [AP-AYU-XXXX] · Board of Indian Medicine, AP</p>
+                  <p>• Authorized Physician in Nellore Clinic</p>
+                  <p>• Practices Dr. Mohammed Jamal Khan&apos;s Classical Protocols</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Treatment Lineage / Mentor */}
             <div className="bg-white text-ink-heading rounded-card overflow-hidden border border-ivory-300 shadow-card flex flex-col sm:flex-row">
               <div className="relative w-full sm:w-48 aspect-[4/5] shrink-0 bg-ivory-100">
                 <Image
                   src="/images/dr-jamal-khan.png"
-                  alt="Dr. Mohammed Jamal Khan"
+                  alt="Dr. Mohammed Jamal Khan, Treatment Protocol & Clinical Lineage"
                   fill
                   sizes="(max-width: 640px) 92vw, 200px"
                   className="object-cover object-top"
@@ -52,7 +83,7 @@ export default function DoctorProfilePage() {
               <div className="p-6 flex flex-col justify-between space-y-3">
                 <div>
                   <span className="text-xs font-semibold text-forest-900 bg-ivory-100 px-2.5 py-0.5 rounded-full border border-ivory-300">
-                    Senior Ayurvedic Specialist
+                    Treatment Protocol &amp; Lineage
                   </span>
                   <h2 className="text-2xl font-heading font-semibold text-ink-heading mt-2">
                     Dr. Mohammed Jamal Khan
@@ -64,38 +95,7 @@ export default function DoctorProfilePage() {
                 <div className="text-sm text-ink-body space-y-1.5 pt-2 border-t border-ivory-200">
                   <p>• Rashtriya Vaidya Samman Awardee</p>
                   <p>• Parampara Ayurveda Vaidya Ratna Awardee</p>
-                  <p>• Specialist in Kerala Panchakarma &amp; Nadi Pariksha</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Doctor 2 */}
-            <div className="bg-white text-ink-heading rounded-card overflow-hidden border border-ivory-300 shadow-card flex flex-col sm:flex-row">
-              <div className="relative w-full sm:w-48 aspect-[4/5] shrink-0 bg-ivory-100">
-                <Image
-                  src="/images/dr-khaja-mastan.png"
-                  alt="Dr. Khaja Mastan, B.A.M.S."
-                  fill
-                  sizes="(max-width: 640px) 92vw, 200px"
-                  className="object-cover object-top"
-                />
-              </div>
-              <div className="p-6 flex flex-col justify-between space-y-3">
-                <div>
-                  <span className="text-xs font-semibold text-forest-900 bg-ivory-100 px-2.5 py-0.5 rounded-full border border-ivory-300">
-                    Ayurvedic Physician
-                  </span>
-                  <h2 className="text-2xl font-heading font-semibold text-ink-heading mt-2">
-                    Dr. Khaja Mastan
-                  </h2>
-                  <p className="text-sm font-semibold text-turmeric-700 mt-0.5">
-                    B.A.M.S. (Bachelor of Ayurvedic Medicine &amp; Surgery)
-                  </p>
-                </div>
-                <div className="text-sm text-ink-body space-y-1.5 pt-2 border-t border-ivory-200">
-                  <p>• Reg. No. [AP-AYU-XXXX] · Board of Indian Medicine, AP</p>
-                  <p>• Traditional Ayurvedic Physician</p>
-                  <p>• Panchakarma Supervision &amp; Constitutional Care</p>
+                  <p>• Classical Kerala Panchakarma &amp; Nadi Pariksha Specialist</p>
                 </div>
               </div>
             </div>

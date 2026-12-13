@@ -57,13 +57,13 @@ export default function HeroSection() {
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-xs text-forest-900 font-semibold uppercase tracking-wider">
-                        Chief Ayurvedic Physician
+                        Authorized Clinic Physician
                       </p>
                       <p className="text-base sm:text-lg font-semibold font-heading text-ink-heading truncate">
-                        Dr. Jamal Khan, B.A.M.S.
+                        Dr. Khaja Mastan, B.A.M.S.
                       </p>
                       <p className="text-sm text-ink-body truncate">
-                        Kerala Panchakarma · Nellore
+                        Practicing Dr. Mohammed Jamal Khan&apos;s Treatments
                       </p>
                     </div>
                     <div className="w-10 h-10 rounded-full bg-turmeric-50 border border-turmeric-300 flex items-center justify-center shrink-0">
@@ -103,7 +103,7 @@ export default function HeroSection() {
                 t.hero.subtitle
               ) : (
                 <>
-                  Pulse-based diagnosis (<em className="italic text-turmeric-300">Nadi Pariksha</em>) and classical Ayurvedic therapies by Dr. Jamal Khan, B.A.M.S.
+                  Authorized clinic led by Dr. Khaja Mastan, B.A.M.S., practicing Dr. Mohammed Jamal Khan&apos;s classical treatments and <em className="italic text-turmeric-300">Nadi Pariksha</em> (pulse examination).
                 </>
               )}
             </p>

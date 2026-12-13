@@ -15,22 +15,22 @@ import Reveal from "@/components/ui/Reveal";
 
 const doctors = [
   {
-    name: "Dr. Mohammed Jamal Khan",
-    credentials: "D.A.G.P, P.C.H.P, D.A.U.M",
-    role: "Senior Ayurvedic Specialist",
-    image: "/images/dr-jamal-khan.png",
-    alt: "Dr. Mohammed Jamal Khan, Senior Ayurvedic Specialist at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore",
-    highlight: "Rashtriya Vaidya Samman & Parampara Ayurveda Vaidya Ratna Awardee",
-    focus: "Kerala Panchakarma, Nadi Pariksha (pulse examination), Chronic Spine & Joint Care",
-  },
-  {
     name: "Dr. Khaja Mastan",
     credentials: "B.A.M.S. (Bachelor of Ayurvedic Medicine & Surgery)",
-    role: "Ayurvedic Physician",
+    role: "Authorized Clinic Physician",
     image: "/images/dr-khaja-mastan.png",
-    alt: "Dr. Khaja Mastan, B.A.M.S., Ayurvedic Physician at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore",
-    highlight: "Reg. No. [AP-AYU-XXXX] · Board of Indian Medicine, Andhra Pradesh",
-    focus: "Classical Ayurvedic Consultations, Panchakarma Supervision & Preventive Wellness",
+    alt: "Dr. Khaja Mastan, B.A.M.S., Authorized Clinic Physician at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore",
+    highlight: "Authorized Practitioner · Reg. No. [AP-AYU-XXXX], Board of Indian Medicine, AP",
+    focus: "Consultations & Panchakarma care practicing Dr. Mohammed Jamal Khan's classical treatment protocols",
+  },
+  {
+    name: "Dr. Mohammed Jamal Khan",
+    credentials: "D.A.G.P, P.C.H.P, D.A.U.M",
+    role: "Treatment Protocol & Clinical Lineage",
+    image: "/images/dr-jamal-khan.png",
+    alt: "Dr. Mohammed Jamal Khan, Senior Ayurvedic Specialist whose classical treatments are practiced at Sree Sanjeevani Ayurvedha Vaidyalayam",
+    highlight: "Rashtriya Vaidya Samman & Parampara Ayurveda Vaidya Ratna Awardee",
+    focus: "Founder of the classical Kerala Panchakarma, Nadi Pariksha (pulse examination) & herbal protocols followed at the clinic",
   },
 ];
 
@@ -41,22 +41,26 @@ export default function DoctorIntro() {
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-sm font-semibold text-forest-900 bg-white border border-ivory-300 px-3.5 py-1 rounded-full inline-block mb-3">
-              Our Physicians
+              Authorized Physician &amp; Clinical Lineage
             </span>
             <h2 className="font-heading font-semibold text-ink-heading">
-              Experienced Ayurvedic Care in Nellore
+              Dr. Khaja Mastan, B.A.M.S.
             </h2>
             <p className="text-base text-ink-body mt-2">
-              Guided by classical <em className="italic">Nadi Pariksha</em> (pulse examination) and authentic Kerala Panchakarma traditions.
+              Authorized physician in Nellore practicing the classical Ayurvedic &amp; Kerala Panchakarma treatments of <strong className="text-ink-heading">Dr. Mohammed Jamal Khan</strong>.
             </p>
           </div>
         </Reveal>
 
-        {/* Two Doctors Grid */}
+        {/* Two Doctors Grid: Authorized Physician + Treatment Lineage */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-10">
           {doctors.map((doc, idx) => (
             <Reveal key={doc.name} delayMs={idx * 80}>
-              <article className="bg-white rounded-card overflow-hidden border border-ivory-300 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col sm:flex-row h-full">
+              <article
+                className={`bg-white rounded-card overflow-hidden border shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col sm:flex-row h-full ${
+                  idx === 0 ? "border-turmeric-400 ring-1 ring-turmeric-300/40" : "border-ivory-300"
+                }`}
+              >
                 {/* 4:5 Portrait */}
                 <div className="relative w-full sm:w-48 md:w-52 aspect-[4/5] shrink-0 bg-ivory-100 overflow-hidden">
                   <Image
@@ -73,7 +77,13 @@ export default function DoctorIntro() {
                 {/* Details */}
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
-                    <span className="inline-block text-xs font-semibold text-forest-900 bg-ivory-100 border border-ivory-300 px-2.5 py-0.5 rounded-full">
+                    <span
+                      className={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full border ${
+                        idx === 0
+                          ? "bg-turmeric-50 text-ink-heading border-turmeric-300"
+                          : "bg-ivory-100 text-forest-900 border-ivory-300"
+                      }`}
+                    >
                       {doc.role}
                     </span>
                     <h3 className="text-2xl font-heading font-semibold text-ink-heading leading-snug">
@@ -152,7 +162,7 @@ export default function DoctorIntro() {
               href="/doctor"
               className="btn-lift shrink-0 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-forest-900 hover:bg-terracotta-500 text-white font-semibold text-sm"
             >
-              <span>Meet Our Doctors</span>
+              <span>Doctor &amp; Lineage Details</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
