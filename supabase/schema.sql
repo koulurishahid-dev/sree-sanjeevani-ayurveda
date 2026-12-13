@@ -69,6 +69,8 @@ CREATE TABLE IF NOT EXISTS appointment_requests (
     service_name VARCHAR(200),
     requested_date DATE NOT NULL,
     requested_time_slot VARCHAR(50) NOT NULL,
+    consultation_mode VARCHAR(20) DEFAULT 'in_clinic',
+    online_platform VARCHAR(30),
     non_sensitive_message TEXT,
     status appointment_status DEFAULT 'pending',
     admin_notes TEXT,

@@ -2,15 +2,20 @@
 
 import React from "react";
 import Link from "next/link";
-import { Phone, Mail, MapPin, Clock, ShieldCheck, HeartPulse, Lock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, ShieldCheck, HeartPulse, Lock, Instagram } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import BotanicalMotif from "@/components/ui/BotanicalMotif";
 
 export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-forest-950 text-white border-t border-forest-800 pt-16 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="relative overflow-hidden bg-forest-950 text-white border-t border-turmeric-500/20 pt-16 pb-12">
+      <BotanicalMotif
+        variant="leaf"
+        className="hidden lg:block absolute top-6 right-8 w-44 h-44 text-turmeric-400/10 pointer-events-none"
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Main Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-forest-800">
           {/* Column 1: Clinic Overview */}
@@ -145,8 +150,19 @@ export default function Footer() {
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
+                <Mail className="w-4 h-4 text-turmeric-400 shrink-0" />
                 <span>care@sreesanjeevani.in</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Instagram className="w-4 h-4 text-turmeric-400 shrink-0" />
+                <a
+                  href="https://www.instagram.com/sreesanjveevaniayurveda/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-turmeric-300 font-medium transition-colors"
+                >
+                  @sreesanjveevaniayurveda
+                </a>
               </div>
               <div className="flex items-start gap-2.5 pt-2 border-t border-forest-800">
                 <Clock className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />

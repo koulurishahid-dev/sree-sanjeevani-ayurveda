@@ -8,6 +8,8 @@ import {
   Testimonial,
   AuditEvent,
   AppointmentStatus,
+  ConsultationMode,
+  OnlinePlatform,
 } from "./types";
 import { initialServices } from "@/data/servicesData";
 import { defaultClinicSettings, defaultOpeningHours } from "@/data/clinicData";
@@ -131,6 +133,8 @@ export const clinicStore = {
     service_name?: string;
     requested_date: string;
     requested_time_slot: string;
+    consultation_mode?: ConsultationMode;
+    online_platform?: OnlinePlatform;
     non_sensitive_message?: string;
     consent_obtained: boolean;
   }): Promise<{ success: boolean; appointment?: AppointmentRequest; error?: string }> {
@@ -177,6 +181,8 @@ export const clinicStore = {
       service_name: input.service_name || "Classical Ayurvedic Consultation",
       requested_date: input.requested_date,
       requested_time_slot: input.requested_time_slot,
+      consultation_mode: input.consultation_mode || "in_clinic",
+      online_platform: input.consultation_mode === "online_video" ? (input.online_platform || "Google Meet") : undefined,
       non_sensitive_message: input.non_sensitive_message?.trim() || undefined,
       status: "pending",
       admin_notes: "",

@@ -48,7 +48,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#173D30",
+  themeColor: "#2F5D3A",
 };
 
 export default function RootLayout({
@@ -113,7 +113,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-ivory text-forest-900 selection:bg-mint-300 selection:text-forest-950">
+      <body className="min-h-screen flex flex-col bg-ivory text-forest-900 font-sans selection:bg-turmeric-200 selection:text-forest-950">
         <LanguageProvider>
           <Navbar />
           <main className="flex-1 pb-16 md:pb-0">{children}</main>

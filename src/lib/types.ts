@@ -1,4 +1,6 @@
 export type AppointmentStatus = 'pending' | 'confirmed' | 'rescheduled' | 'cancelled';
+export type ConsultationMode = 'in_clinic' | 'online_video';
+export type OnlinePlatform = 'Google Meet' | 'Zoom';
 
 export interface Service {
   id: string;
@@ -28,6 +30,8 @@ export interface AppointmentRequest {
   service_name?: string;
   requested_date: string; // YYYY-MM-DD
   requested_time_slot: string; // e.g. "09:30 AM - 10:00 AM"
+  consultation_mode?: ConsultationMode;
+  online_platform?: OnlinePlatform;
   non_sensitive_message?: string;
   status: AppointmentStatus;
   admin_notes?: string;

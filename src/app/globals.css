@@ -1,46 +1,46 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --color-forest: #064E3B;
-  --color-emerald: #059669;
-  --color-mint: #6EE7B7;
-  --color-ivory: #FAF9F3;
-  --color-dark-green: #022C22;
+  --color-forest: #2F5D3A;
+  --color-turmeric: #E0A526;
+  --color-ivory: #FAF6EC;
+  --color-earth: #6B4A2B;
+  --color-dark-green: #1C3923;
 }
 
 html {
   scroll-behavior: smooth;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #FAF9F3;
-  color: #064E3B;
+  font-family: 'Inter', 'Noto Sans Telugu', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #FAF6EC;
+  color: #2F5D3A;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Playfair Display', 'Noto Sans Telugu', Georgia, serif;
   letter-spacing: -0.015em;
-  color: #064E3B;
+  color: #2F5D3A;
 }
 
 /* Restrained subtle patterns for authentic Ayurvedic ambience */
 .ayurveda-subtle-pattern {
-  background-color: #064E3B;
-  background-image: radial-gradient(rgba(110, 231, 183, 0.12) 1.5px, transparent 1.5px);
+  background-color: #2F5D3A;
+  background-image: radial-gradient(rgba(224, 165, 38, 0.14) 1.5px, transparent 1.5px);
   background-size: 24px 24px;
 }
 
 .ivory-subtle-pattern {
-  background-color: #FAF9F3;
-  background-image: radial-gradient(rgba(6, 78, 59, 0.04) 1px, transparent 1px);
+  background-color: #FAF6EC;
+  background-image: radial-gradient(rgba(107, 74, 43, 0.05) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
 /* Accessible focus ring */
 *:focus-visible {
-  outline: 2px solid #059669;
+  outline: 2px solid #E0A526;
   outline-offset: 2px;
 }
 

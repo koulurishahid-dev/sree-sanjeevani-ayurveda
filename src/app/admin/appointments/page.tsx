@@ -253,6 +253,15 @@ export default function AdminAppointmentsPage() {
                         <div className="font-bold text-forest-950">
                           {apt.service_name}
                         </div>
+                        {apt.consultation_mode === "online_video" ? (
+                          <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-turmeric-100 text-earth-800 border border-turmeric-300 text-[10px] font-bold">
+                            Online • {apt.online_platform || "Google Meet"}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-forest-50 text-forest-700 border border-forest-200 text-[10px] font-semibold">
+                            In-Clinic
+                          </span>
+                        )}
                       </td>
 
                       {/* Date & Time */}

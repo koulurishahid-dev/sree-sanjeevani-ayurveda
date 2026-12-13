@@ -45,6 +45,14 @@ export const appointmentBookingSchema = z.object({
     .string()
     .min(1, "Please choose a time slot"),
 
+  consultation_mode: z
+    .enum(["in_clinic", "online_video"])
+    .default("in_clinic"),
+
+  online_platform: z
+    .enum(["Google Meet", "Zoom"])
+    .optional(),
+
   non_sensitive_message: z
     .string()
     .max(500, "Message cannot exceed 500 characters")

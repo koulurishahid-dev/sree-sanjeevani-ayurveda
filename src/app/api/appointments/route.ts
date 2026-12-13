@@ -27,6 +27,8 @@ export async function POST(request: NextRequest) {
       service_name,
       requested_date,
       requested_time_slot,
+      consultation_mode,
+      online_platform,
       non_sensitive_message,
       consent_obtained,
     } = validationResult.data;
@@ -40,6 +42,8 @@ export async function POST(request: NextRequest) {
       service_name,
       requested_date,
       requested_time_slot,
+      consultation_mode,
+      online_platform,
       non_sensitive_message,
       consent_obtained,
     });

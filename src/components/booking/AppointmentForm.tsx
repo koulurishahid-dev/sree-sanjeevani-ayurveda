@@ -16,9 +16,11 @@ import {
   MessageCircle,
   ExternalLink,
   Info,
+  Video,
+  MapPin,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { Service, AppointmentRequest } from "@/lib/types";
+import { Service, AppointmentRequest, ConsultationMode, OnlinePlatform } from "@/lib/types";
 import { clinicStore } from "@/lib/store";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { STANDARD_TIME_SLOTS, formatDate, buildWhatsAppLink } from "@/lib/utils";
@@ -38,6 +40,8 @@ export default function AppointmentForm() {
     service_name: "",
     requested_date: "",
     requested_time_slot: "",
+    consultation_mode: "in_clinic" as ConsultationMode,
+    online_platform: "Google Meet" as OnlinePlatform,
     non_sensitive_message: "",
     consent_obtained: false,
   });
@@ -113,6 +117,8 @@ export default function AppointmentForm() {
         service_name: formData.service_name,
         requested_date: formData.requested_date,
         requested_time_slot: formData.requested_time_slot,
+        consultation_mode: formData.consultation_mode,
+        online_platform: formData.consultation_mode === "online_video" ? formData.online_platform : undefined,
         non_sensitive_message: formData.non_sensitive_message,
         consent_obtained: formData.consent_obtained,
       });
@@ -134,16 +140,26 @@ export default function AppointmentForm() {
   };
 
   // Direct WhatsApp Booking Flow
+  const modeSummary =
+    formData.consultation_mode === "online_video"
+      ? `Online Video (${formData.online_platform})`
+      : "In-Clinic Visit (Nellore)";
+
   const quickWhatsAppBookingUrl = buildWhatsAppLink(
     "919440285678",
-    `Namaste Dr. Jamal Khan, I would like to book a consultation at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore.\nName: ${formData.patient_name || "[My Name]"}\nPhone: ${formData.phone || "[My Phone]"}\nConsultation: ${formData.service_name || "Ayurvedic Consultation"}\nDate: ${formData.requested_date || "[Preferred Date]"}\nTime: ${formData.requested_time_slot || "[Preferred Time]"}`
+    `Namaste Dr. Jamal Khan, I would like to book a consultation at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore.\nMode: ${modeSummary}\nName: ${formData.patient_name || "[My Name]"}\nPhone: ${formData.phone || "[My Phone]"}\nConsultation: ${formData.service_name || "Ayurvedic Consultation"}\nDate: ${formData.requested_date || "[Preferred Date]"}\nTime: ${formData.requested_time_slot || "[Preferred Time]"}`
   );
 
   // If Confirmed Booking Summary
   if (confirmedBooking) {
+    const confirmedModeText =
+      confirmedBooking.consultation_mode === "online_video"
+        ? `Online Video (${confirmedBooking.online_platform || "Google Meet"})`
+        : "In-Clinic Visit (Nellore)";
+
     const whatsappEnquiry = buildWhatsAppLink(
       "919440285678",
-      `Namaste Dr. Jamal Khan, I have submitted an appointment request at Sree Sanjeevani Ayurvedha Vaidyalayam.\nReference: ${confirmedBooking.reference_no}\nPatient: ${confirmedBooking.patient_name}\nDate: ${formatDate(confirmedBooking.requested_date)}\nSlot: ${confirmedBooking.requested_time_slot}\nService: ${confirmedBooking.service_name}`
+      `Namaste Dr. Jamal Khan, I have submitted an appointment request at Sree Sanjeevani Ayurvedha Vaidyalayam.\nReference: ${confirmedBooking.reference_no}\nMode: ${confirmedModeText}\nPatient: ${confirmedBooking.patient_name}\nDate: ${formatDate(confirmedBooking.requested_date)}\nSlot: ${confirmedBooking.requested_time_slot}\nService: ${confirmedBooking.service_name}`
     );
 
     return (
@@ -191,6 +207,24 @@ export default function AppointmentForm() {
               <span className="text-forest-600 block text-xs font-medium">Requested Slot:</span>
               <span className="font-bold text-forest-900">
                 {formatDate(confirmedBooking.requested_date)} • {confirmedBooking.requested_time_slot}
+              </span>
+            </div>
+            <div className="sm:col-span-2">
+              <span className="text-forest-600 block text-xs font-medium">Consultation Mode:</span>
+              <span className="inline-flex items-center gap-1.5 font-bold text-forest-900 mt-0.5">
+                {confirmedBooking.consultation_mode === "online_video" ? (
+                  <>
+                    <Video className="w-4 h-4 text-turmeric-600" />
+                    <span>
+                      Online Video Consultation ({confirmedBooking.online_platform || "Google Meet"}) — Meeting link will be shared via WhatsApp/Email upon confirmation
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <MapPin className="w-4 h-4 text-emerald-700" />
+                    <span>In-Clinic Visit (Trunk Road, Nellore)</span>
+                  </>
+                )}
               </span>
             </div>
           </div>
@@ -244,6 +278,8 @@ export default function AppointmentForm() {
                 service_name: services[0]?.title_en || "",
                 requested_date: "",
                 requested_time_slot: "",
+                consultation_mode: "in_clinic",
+                online_platform: "Google Meet",
                 non_sensitive_message: "",
                 consent_obtained: false,
               });
@@ -295,6 +331,87 @@ export default function AppointmentForm() {
 
       {/* Appointment Form */}
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+        {/* Consultation Mode Selector (In-Clinic vs Online Video) */}
+        <div>
+          <label className="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">
+            Consultation Mode *
+          </label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => setFormData({ ...formData, consultation_mode: "in_clinic" })}
+              className={`flex items-start gap-3 p-3.5 rounded-2xl border text-left transition-all ${
+                formData.consultation_mode === "in_clinic"
+                  ? "bg-forest-50 border-forest-900 ring-2 ring-forest-900/15"
+                  : "bg-ivory-100/60 border-ivory-300 hover:border-forest-400"
+              }`}
+            >
+              <MapPin
+                className={`w-5 h-5 shrink-0 mt-0.5 ${
+                  formData.consultation_mode === "in_clinic" ? "text-forest-900" : "text-earth-600"
+                }`}
+              />
+              <div>
+                <div className="text-sm font-bold text-forest-900">In-Clinic Visit</div>
+                <div className="text-[11px] text-forest-700">
+                  Trunk Road, Nellore • Nadi Pariksha &amp; Therapies
+                </div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setFormData({ ...formData, consultation_mode: "online_video" })}
+              className={`flex items-start gap-3 p-3.5 rounded-2xl border text-left transition-all ${
+                formData.consultation_mode === "online_video"
+                  ? "bg-turmeric-50 border-turmeric-600 ring-2 ring-turmeric-500/20"
+                  : "bg-ivory-100/60 border-ivory-300 hover:border-turmeric-500"
+              }`}
+            >
+              <Video
+                className={`w-5 h-5 shrink-0 mt-0.5 ${
+                  formData.consultation_mode === "online_video" ? "text-turmeric-700" : "text-earth-600"
+                }`}
+              />
+              <div>
+                <div className="text-sm font-bold text-forest-900">Online Video Consult</div>
+                <div className="text-[11px] text-forest-700">
+                  Google Meet / Zoom • Prakriti &amp; Diet Guidance
+                </div>
+              </div>
+            </button>
+          </div>
+
+          {formData.consultation_mode === "online_video" && (
+            <div className="mt-3 p-3.5 rounded-2xl bg-turmeric-50/70 border border-turmeric-300 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold text-forest-900">
+                  Preferred Video Platform:
+                </span>
+                <div className="flex items-center gap-2">
+                  {(["Google Meet", "Zoom"] as OnlinePlatform[]).map((platform) => (
+                    <button
+                      key={platform}
+                      type="button"
+                      onClick={() => setFormData({ ...formData, online_platform: platform })}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors ${
+                        formData.online_platform === platform
+                          ? "bg-forest-900 text-white border-forest-900"
+                          : "bg-white text-forest-900 border-ivory-300 hover:border-forest-500"
+                      }`}
+                    >
+                      {platform}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="text-[11px] text-earth-800 leading-relaxed">
+                <strong>How it works:</strong> After Dr. Jamal Khan&apos;s team confirms your slot, your private {formData.online_platform} link will be sent to your WhatsApp &amp; email.
+              </p>
+            </div>
+          )}
+        </div>
+
         {/* Patient Name */}
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5 flex items-center gap-1.5">
