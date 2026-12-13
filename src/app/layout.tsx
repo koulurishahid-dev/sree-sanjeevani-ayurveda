@@ -133,14 +133,14 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth overflow-x-hidden">
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-ivory text-forest-900 font-sans selection:bg-turmeric-200 selection:text-forest-950">
+      <body className="min-h-screen flex flex-col bg-ivory text-forest-900 font-sans overflow-x-hidden selection:bg-turmeric-200 selection:text-forest-950">
         <LanguageProvider>
           <Navbar />
           <main className="flex-1 pb-16 md:pb-0">{children}</main>

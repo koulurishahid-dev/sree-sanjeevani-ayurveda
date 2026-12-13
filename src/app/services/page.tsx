@@ -70,7 +70,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Filter and Search Bar: White & Emerald Theme */}
-      <section className="py-6 bg-forest-50/50 border-b border-emerald-100 sticky top-20 z-20 backdrop-blur-md shadow-xs">
+      <section className="py-4 sm:py-6 bg-ivory/95 border-b border-ivory-300 sticky top-[62px] sm:top-[70px] z-20 backdrop-blur-md shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             {/* Categories */}

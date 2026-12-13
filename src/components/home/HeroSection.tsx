@@ -38,7 +38,7 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Right Column on Desktop / First on Mobile: Arch-Framed 4:5 Portrait */}
           <div className="order-1 lg:order-2 lg:col-span-5">
-            <div className="animate-hero-image relative mx-auto max-w-xs sm:max-w-sm lg:max-w-none">
+            <div className="animate-hero-image relative mx-auto max-w-[260px] sm:max-w-sm lg:max-w-none">
               <div className="relative aspect-[4/5] w-full rounded-t-full rounded-b-2xl overflow-hidden border-2 border-turmeric-400/40 shadow-2xl bg-forest-950">
                 <Image
                   src="/images/dr-khaja-mastan.png"
@@ -97,7 +97,7 @@ export default function HeroSection() {
 
             <p
               style={{ animationDelay: "160ms" }}
-              className="animate-hero-fade text-base sm:text-lg text-ivory-200/95 leading-relaxed max-w-xl mx-auto lg:mx-0 line-clamp-2"
+              className="animate-hero-fade text-base sm:text-lg text-ivory-200/95 leading-relaxed max-w-xl mx-auto lg:mx-0"
             >
               {language === "te" ? (
                 t.hero.subtitle

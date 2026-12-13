@@ -79,15 +79,15 @@ export default function Navbar() {
           scrolled ? "max-h-0 py-0 opacity-0 border-b-0" : "max-h-20 py-2 px-4 opacity-100 border-b border-forest-900"
         }`}
       >
-        <div className="max-w-site mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs sm:text-sm">
-          <div className="flex items-center gap-2">
+        <div className="max-w-site mx-auto flex items-center justify-between gap-x-3 text-xs sm:text-sm">
+          <div className="hidden sm:flex items-center gap-2">
             <Clock className="w-3.5 h-3.5 text-turmeric-400 shrink-0" />
             <span className="font-medium text-ivory-200">
               <strong className="text-white">Hours:</strong> Mon–Sat 9 AM–1 PM &amp; 5–8:30 PM | Sun 9:30 AM–1 PM
             </span>
           </div>
 
-          <div className="flex items-center gap-4 font-medium ml-auto sm:ml-0">
+          <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-3 font-medium">
             <a
               href="tel:+919440285678"
               className="text-ivory-100 hover:text-turmeric-300 transition-colors flex items-center gap-1.5 rounded"
@@ -135,8 +135,8 @@ export default function Navbar() {
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between py-2.5 gap-3">
             {/* Logo and Brand */}
-            <Link href="/" className="flex items-center gap-3 group shrink-0">
-              <div className="w-12 h-12 rounded-2xl bg-white p-0.5 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200 border border-ivory-300 shrink-0 overflow-hidden">
+            <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white p-0.5 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200 border border-ivory-300 shrink-0 overflow-hidden">
                 <Image
                   src="/logo.png"
                   alt="Sree Sanjeevani Ayurveda Vaidyalayam Logo"
@@ -222,12 +222,12 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Menu Trigger */}
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="flex items-center gap-2 lg:hidden shrink-0">
               <Link
                 href="/book"
-                className="px-3.5 py-2 rounded-full bg-forest-900 hover:bg-terracotta-500 text-white text-sm font-semibold sm:hidden"
+                className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-full bg-forest-900 hover:bg-terracotta-500 text-white text-xs font-semibold sm:hidden"
               >
-                {t.nav.book}
+                Book
               </Link>
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
