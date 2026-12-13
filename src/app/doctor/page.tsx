@@ -14,80 +14,108 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Dr. Jamal Khan, B.A.M.S. | Ayurvedic Physician & Panchakarma Specialist Nellore",
+  title: "Our Doctors | Dr. Mohammed Jamal Khan & Dr. Khaja Mastan, B.A.M.S. | Nellore",
   description:
-    "Meet Dr. Jamal Khan, Chief Ayurvedic Physician at Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore. Specialist in Kerala Panchakarma Chikitsa and classical pulse examination.",
+    "Meet Dr. Mohammed Jamal Khan (D.A.G.P, P.C.H.P, D.A.U.M) and Dr. Khaja Mastan (B.A.M.S.) at Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore.",
 };
 
 export default function DoctorProfilePage() {
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-ivory min-h-screen">
       {/* Hero Header */}
       <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-16 sm:py-24 border-b border-forest-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
+            <span className="text-sm font-semibold text-turmeric-300 bg-forest-950/80 px-4 py-1.5 rounded-full border border-turmeric-400/40 inline-block">
+              Ayurvedic Physicians · Nellore
+            </span>
+            <h1 className="font-heading font-semibold text-white">
+              Our Medical Team
+            </h1>
+            <p className="text-base sm:text-lg text-ivory-200/90">
+              Classical <em className="italic text-turmeric-300">Nadi Pariksha</em> (pulse examination) and authentic Kerala Panchakarma care under experienced physicians.
+            </p>
+          </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Visual Icon / Portrait Representation */}
-            <div className="lg:col-span-4 flex justify-center">
-              <div className="relative">
-                <div className="w-52 h-52 sm:w-60 sm:h-60 rounded-full bg-forest-900 border-4 border-emerald-400 p-2 shadow-2xl flex items-center justify-center">
-                  <div className="w-full h-full rounded-full bg-forest-950 flex flex-col items-center justify-center text-center p-4">
-                    <HeartPulse className="w-16 h-16 text-emerald-300 mb-2" />
-                    <span className="text-xs uppercase font-bold text-emerald-200 tracking-wider">
-                      Chief Physician
-                    </span>
-                    <span className="text-xl font-extrabold font-heading text-white mt-1">
-                      Dr. Jamal Khan
-                    </span>
-                    <span className="text-xs text-emerald-300 font-bold">
-                      B.A.M.S.
-                    </span>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Doctor 1 */}
+            <div className="bg-white text-ink-heading rounded-card overflow-hidden border border-ivory-300 shadow-card flex flex-col sm:flex-row">
+              <div className="relative w-full sm:w-48 aspect-[4/5] shrink-0 bg-ivory-100">
+                <Image
+                  src="/images/dr-jamal-khan.png"
+                  alt="Dr. Mohammed Jamal Khan"
+                  fill
+                  sizes="(max-width: 640px) 92vw, 200px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="p-6 flex flex-col justify-between space-y-3">
+                <div>
+                  <span className="text-xs font-semibold text-forest-900 bg-ivory-100 px-2.5 py-0.5 rounded-full border border-ivory-300">
+                    Senior Ayurvedic Specialist
+                  </span>
+                  <h2 className="text-2xl font-heading font-semibold text-ink-heading mt-2">
+                    Dr. Mohammed Jamal Khan
+                  </h2>
+                  <p className="text-sm font-semibold text-turmeric-700 mt-0.5">
+                    D.A.G.P, P.C.H.P, D.A.U.M
+                  </p>
                 </div>
-                <div className="absolute -bottom-2 -right-2 bg-emerald-500 text-white px-3.5 py-1 rounded-full text-xs font-extrabold shadow-md border-2 border-white">
-                  Nellore, AP
+                <div className="text-sm text-ink-body space-y-1.5 pt-2 border-t border-ivory-200">
+                  <p>• Rashtriya Vaidya Samman Awardee</p>
+                  <p>• Parampara Ayurveda Vaidya Ratna Awardee</p>
+                  <p>• Specialist in Kerala Panchakarma &amp; Nadi Pariksha</p>
                 </div>
               </div>
             </div>
 
-            {/* Profile Info */}
-            <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-4 py-1.5 rounded-full border border-emerald-400/40 inline-block">
-                Ayurvedic Physician Profile
-              </span>
-              <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white">
-                Dr. Jamal Khan
-              </h1>
-              <p className="text-base sm:text-lg text-emerald-100 font-semibold">
-                B.A.M.S. (Bachelor of Ayurvedic Medicine & Surgery) • Specialist in Kerala Panchakarma Chikitsa
-              </p>
-
-              {/* Registration notice */}
-              <div className="inline-flex items-center gap-2 p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-xs text-emerald-100 text-left">
-                <ShieldCheck className="w-5 h-5 text-emerald-300 shrink-0" />
-                <span>
-                  <strong className="text-white">Professional Registration:</strong> Registered Ayurvedic Medical Practitioner under the Andhra Pradesh Board / Medical Council.
-                </span>
+            {/* Doctor 2 */}
+            <div className="bg-white text-ink-heading rounded-card overflow-hidden border border-ivory-300 shadow-card flex flex-col sm:flex-row">
+              <div className="relative w-full sm:w-48 aspect-[4/5] shrink-0 bg-ivory-100">
+                <Image
+                  src="/images/dr-khaja-mastan.png"
+                  alt="Dr. Khaja Mastan, B.A.M.S."
+                  fill
+                  sizes="(max-width: 640px) 92vw, 200px"
+                  className="object-cover object-top"
+                />
               </div>
-
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                <Link
-                  href="/book"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-emerald transition-all hover:scale-105"
-                >
-                  <Calendar className="w-4 h-4 text-emerald-200" />
-                  <span>Book Consultation with Dr. Khan</span>
-                </Link>
-                <a
-                  href="tel:+919440285678"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-emerald-50 text-forest-950 font-bold text-sm shadow-md transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-emerald-600" />
-                  <span>Call: +91 94402 85678</span>
-                </a>
+              <div className="p-6 flex flex-col justify-between space-y-3">
+                <div>
+                  <span className="text-xs font-semibold text-forest-900 bg-ivory-100 px-2.5 py-0.5 rounded-full border border-ivory-300">
+                    Ayurvedic Physician
+                  </span>
+                  <h2 className="text-2xl font-heading font-semibold text-ink-heading mt-2">
+                    Dr. Khaja Mastan
+                  </h2>
+                  <p className="text-sm font-semibold text-turmeric-700 mt-0.5">
+                    B.A.M.S. (Bachelor of Ayurvedic Medicine &amp; Surgery)
+                  </p>
+                </div>
+                <div className="text-sm text-ink-body space-y-1.5 pt-2 border-t border-ivory-200">
+                  <p>• Reg. No. [AP-AYU-XXXX] · Board of Indian Medicine, AP</p>
+                  <p>• Traditional Ayurvedic Physician</p>
+                  <p>• Panchakarma Supervision &amp; Constitutional Care</p>
+                </div>
               </div>
             </div>
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/book"
+              className="btn-lift inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-turmeric-500 hover:bg-terracotta-500 text-forest-950 hover:text-white font-semibold text-sm shadow-turmeric"
+            >
+              <Calendar className="w-4 h-4" />
+              <span>Book Consultation</span>
+            </Link>
+            <a
+              href="tel:+919440285678"
+              className="btn-lift inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-ink-heading font-semibold text-sm shadow-md"
+            >
+              <Phone className="w-4 h-4 text-forest-900" />
+              <span>Call: +91 94402 85678</span>
+            </a>
           </div>
         </div>
       </section>
