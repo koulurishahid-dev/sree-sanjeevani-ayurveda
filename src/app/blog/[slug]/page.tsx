@@ -83,7 +83,7 @@ export default function BlogPostDetailPage({ params }: Props) {
           <div className="flex items-center gap-3 pt-3 border-t border-forest-800 text-xs text-emerald-100">
             <div className="relative w-11 h-11 rounded-full border-2 border-turmeric-400 overflow-hidden bg-white shrink-0 shadow-emerald">
               <Image
-                src="/images/dr-jamal-khan.png"
+                src="/images/dr-khaja-mastan.png"
                 alt={post.author_name}
                 fill
                 sizes="44px"
@@ -141,7 +141,7 @@ export default function BlogPostDetailPage({ params }: Props) {
           <div className="p-5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-xs text-amber-950 leading-relaxed flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div>
-              <strong>Healthcare Educational Notice:</strong> The information contained in this article is formulated for general educational understanding of Ayurvedic science. It does not constitute individualized medical diagnosis or a treatment prescription. Always consult Dr. Jamal Khan or a registered medical professional for specific health concerns.
+              <strong>Healthcare Educational Notice:</strong> The information contained in this article is formulated for general educational understanding of Ayurvedic science. It does not constitute individualized medical diagnosis or a treatment prescription. Always consult Dr. Khaja Mastan or a registered medical professional for specific health concerns.
             </div>
           </div>
 
@@ -152,7 +152,7 @@ export default function BlogPostDetailPage({ params }: Props) {
                 Seek Personalized Guidance in Nellore
               </h4>
               <p className="text-xs text-forest-700">
-                Book an appointment with Dr. Jamal Khan for pulse assessment and consultation.
+                Book an appointment with Dr. Khaja Mastan for pulse assessment and consultation.
               </p>
             </div>
             <Link

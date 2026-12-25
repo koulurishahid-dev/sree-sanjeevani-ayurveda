@@ -108,7 +108,7 @@ export default function AdminSettingsPage() {
             </div>
 
             <div>
-              <label className="block font-bold text-forest-900 mb-1">WhatsApp Number (e.g. 919440285678)</label>
+              <label className="block font-bold text-forest-900 mb-1">WhatsApp Number (e.g. 917075649399)</label>
               <input
                 type="text"
                 value={settings.whatsapp_number}

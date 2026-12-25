@@ -26,8 +26,8 @@ export default function ContactPage() {
   });
 
   const whatsappGeneralUrl = buildWhatsAppLink(
-    "919440285678",
-    "Namaste Dr. Jamal Khan, I am reaching out through the website to inquire about clinic timings and consultation appointments in Nellore."
+    "917075649399",
+    "Namaste Dr. Khaja Mastan, I am reaching out through the website to inquire about clinic timings and consultation appointments in Nellore."
   );
 
   const handleInquirySubmit = (e: React.FormEvent) => {
@@ -41,7 +41,7 @@ export default function ContactPage() {
       <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-16 sm:py-24 border-b border-forest-800 relative overflow-hidden">
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-4 py-1.5 rounded-full inline-block mb-3 border border-emerald-400/40">
               Clinic Location & Reach • Nellore
@@ -58,7 +58,7 @@ export default function ContactPage() {
 
       {/* Main Grid: Clean Green & White Layout */}
       <section className="py-16 bg-forest-50/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left Column: Clinic Contact Details & Map */}
             <div className="lg:col-span-6 space-y-6">
@@ -68,10 +68,13 @@ export default function ContactPage() {
                     Physical Clinic Address
                   </span>
                   <h2 className="text-2xl font-bold font-heading text-forest-950 mt-1">
-                    Sree Sanjeevani Ayurvedha Vaidyalayam
+                    Sree Sanjeevani Ayurveda Vaidyasala
                   </h2>
+                  <p className="text-xs text-emerald-800 mt-0.5 font-medium">
+                    Also listed as Sree Sanjeevani Ayurveda Vaidyalayam · Est. 2008
+                  </p>
                   <p className="text-xs text-emerald-700 mt-1 font-bold">
-                    Dr. Jamal Khan • B.A.M.S.
+                    Dr. Khaja Mastan • B.A.M.S.
                   </p>
                 </div>
 
@@ -79,20 +82,21 @@ export default function ContactPage() {
                 <div className="p-4 rounded-2xl bg-forest-50 border border-emerald-200 flex items-start gap-3.5">
                   <MapPin className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
                   <div className="text-sm text-forest-950 leading-relaxed">
-                    <div className="font-bold">Nellore Clinic Landmark:</div>
-                    <div>Trunk Road, Opposite Children&apos;s Park, Near Old Bus Stand,</div>
-                    <div>Nellore, Andhra Pradesh 524001, India</div>
+                    <div className="font-bold">Nellore Clinic Landmark (Est. 2008):</div>
+                    <div>Door No. 15/02/12, James Garden (Zemsgarden), Beside Navata Transport,</div>
+                    <div>Opp. Ward Sachivalayam, Near Atmakur Bus Stand, Nellore Bazar,</div>
+                    <div>Ramamurthy Nagar, Nellore, Andhra Pradesh 524001, India</div>
                   </div>
                 </div>
 
                 {/* Direct buttons */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <a
-                    href="tel:+919440285678"
+                    href="tel:+917075649399"
                     className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-forest-950 hover:bg-forest-900 text-white font-bold text-sm transition-colors shadow-sm"
                   >
                     <Phone className="w-4 h-4 text-emerald-400" />
-                    <span>Call: +91 94402 85678</span>
+                    <span>Call: +91 70756 49399</span>
                   </a>
 
                   <a
@@ -117,19 +121,25 @@ export default function ContactPage() {
                     <Clock className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <div className="space-y-0.5 text-xs">
                       <div>
-                        <strong>Mon – Sat:</strong> 9:00 AM – 1:00 PM & 5:00 PM – 8:30 PM
+                        <strong>Google Maps:</strong> Open 24 Hours
                       </div>
                       <div>
-                        <strong>Sunday:</strong> 9:30 AM – 1:00 PM (Morning session only)
+                        <strong>OPD (Mon – Sat):</strong> 9:00 AM – 10:00 PM
+                      </div>
+                      <div>
+                        <strong>OPD (Sunday):</strong> 9:00 AM – 10:30 PM
+                      </div>
+                      <div className="text-emerald-800 pt-1">
+                        Call ahead to confirm doctor availability. On-site customer parking available; cash payments accepted.
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Google Maps link */}
-                <div className="pt-2">
+                {/* Google Maps & Justdial links */}
+                <div className="pt-2 space-y-2.5">
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Sree+Sanjeevani+Ayurvedha+Vaidyalayam+Nellore"
+                    href="https://www.google.com/maps/search/?api=1&query=Sree+Sanjeevani+Ayurveda+Vaidyalayam+Beside+Navata+Transport+James+Garden+Nellore"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between p-4 rounded-2xl border-2 border-emerald-200 text-forest-950 hover:bg-forest-50 transition-colors text-xs font-bold"
@@ -139,6 +149,15 @@ export default function ContactPage() {
                       <span>Open in Google Maps / GPS Navigation</span>
                     </div>
                     <ExternalLink className="w-4 h-4 text-emerald-600" />
+                  </a>
+                  <a
+                    href="https://www.justdial.com/Nellore/Sree-Sanjeevani-Ayurveda-Vaidyalayam-Beside-Navatha-Transport-Nellore-Bazar/9999PX861-X861-220415115613-L3C2_BZDET"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-4 rounded-2xl border-2 border-turmeric-300 bg-turmeric-50/50 text-forest-950 hover:bg-turmeric-50 transition-colors text-xs font-bold"
+                  >
+                    <span>⭐ View Verified Listing on Justdial (4.9/5 · 97+ Reviews)</span>
+                    <ExternalLink className="w-4 h-4 text-turmeric-700" />
                   </a>
                 </div>
               </div>

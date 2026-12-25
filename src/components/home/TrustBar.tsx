@@ -6,23 +6,23 @@ import { Stethoscope, Activity, Sparkles, Video } from "lucide-react";
 const trustItems = [
   {
     icon: Stethoscope,
-    title: "B.A.M.S. Physician",
-    subtitle: "Registered Ayurvedic Care",
+    title: "Established 2008",
+    subtitle: "Ayurvedic Hospital · Nellore",
   },
   {
     icon: Activity,
-    title: "Nadi Pariksha",
-    subtitle: "Pulse Examination",
+    title: "4.9★ Google & Justdial",
+    subtitle: "Chronic Pain & Joint Relief",
   },
   {
     icon: Sparkles,
     title: "Kerala Panchakarma",
-    subtitle: "Classical Therapies",
+    subtitle: "Ortho, Neuro & Detox Care",
   },
   {
     icon: Video,
-    title: "Online & In-clinic",
-    subtitle: "Nellore & Video Consult",
+    title: "Parking & Cash",
+    subtitle: "OPD 9 AM–10 PM · Call Ahead",
   },
 ];
 

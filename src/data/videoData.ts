@@ -26,7 +26,7 @@ export const initialVideoResources: VideoResource[] = [
     title: "Daily Joint Mobility & Ergonomics: Ayurvedic Physician's Advice",
     title_te: "కీళ్ల ఆరోగ్యం & సరైన భంగిమ: ఆయుర్వేద వైద్యుల సలహాలు",
     youtube_id: "kJQP7kiw5Fk",
-    description: "Practical guidance by Dr. Jamal Khan on managing cervical stiffness and lower back strain through simple herbal remedies and posture correction.",
+    description: "Practical guidance by Dr. Khaja Mastan on managing cervical stiffness and lower back strain through simple herbal remedies and posture correction.",
     category: "Spine & Joint Health",
     is_featured: false,
     display_order: 3,

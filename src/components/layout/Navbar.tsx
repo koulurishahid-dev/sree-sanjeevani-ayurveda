@@ -83,18 +83,18 @@ export default function Navbar() {
           <div className="hidden sm:flex items-center gap-2">
             <Clock className="w-3.5 h-3.5 text-turmeric-400 shrink-0" />
             <span className="font-medium text-ivory-200">
-              <strong className="text-white">Hours:</strong> Mon–Sat 9 AM–1 PM &amp; 5–8:30 PM | Sun 9:30 AM–1 PM
+              <strong className="text-white">OPD:</strong> Mon–Sat 9 AM–10 PM | Sun 9 AM–10:30 PM · Open 24 Hours on Google Maps
             </span>
           </div>
 
           <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-3 font-medium">
             <a
-              href="tel:+919440285678"
+              href="tel:+917075649399"
               className="text-ivory-100 hover:text-turmeric-300 transition-colors flex items-center gap-1.5 rounded"
-              aria-label="Call Sree Sanjeevani Ayurvedha Vaidyalayam at +91 94402 85678"
+              aria-label="Call Sree Sanjeevani Ayurvedha Vaidyalayam at +91 70756 49399"
             >
               <Phone className="w-3.5 h-3.5 text-turmeric-400" />
-              <span>+91 94402 85678</span>
+              <span>+91 70756 49399</span>
             </a>
 
             <div className="flex items-center gap-1 border-l border-forest-800 pl-3">
@@ -299,11 +299,11 @@ export default function Navbar() {
                 <span>{t.nav.book}</span>
               </Link>
               <a
-                href="tel:+919440285678"
+                href="tel:+917075649399"
                 className="flex items-center justify-center gap-2 w-full py-3 rounded-full border border-forest-900 text-forest-900 font-semibold text-sm hover:bg-ivory-100"
               >
                 <Phone className="w-4 h-4 text-forest-900" />
-                <span>Call Clinic: +91 94402 85678</span>
+                <span>Call Clinic: +91 70756 49399</span>
               </a>
             </div>
           </div>

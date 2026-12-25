@@ -10,11 +10,11 @@ export default function StickyContactBar() {
   const { t } = useLanguage();
   const [hidden, setHidden] = useState(false);
 
-  const phone = "+91 94402 85678";
-  const rawWhatsApp = "919440285678";
+  const phone = "+91 70756 49399";
+  const rawWhatsApp = "917075649399";
   const whatsappUrl = buildWhatsAppLink(
     rawWhatsApp,
-    "Namaste Dr. Jamal Khan, I would like to enquire about an Ayurvedic consultation at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore."
+    "Namaste Dr. Khaja Mastan, I would like to enquire about an Ayurvedic consultation at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore."
   );
 
   useEffect(() => {

@@ -10,14 +10,14 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   title: {
-    default: "Sree Sanjeevani Ayurvedha Vaidyalayam | Dr. Jamal Khan | Nellore",
+    default: "Sree Sanjeevani Ayurvedha Vaidyalayam | Dr. Khaja Mastan | Nellore",
     template: "%s | Sree Sanjeevani Ayurvedha Vaidyalayam",
   },
   description:
-    "Authentic Kerala Panchakarma, pulse diagnosis (Nadi Pariksha), and classical Ayurvedic therapies by Dr. Jamal Khan, B.A.M.S. in Nellore, Andhra Pradesh.",
+    "Authentic Kerala Panchakarma, pulse diagnosis (Nadi Pariksha), and classical Ayurvedic therapies by Dr. Khaja Mastan, B.A.M.S. in Nellore, Andhra Pradesh. Jamal Khan's treatments are also available.",
   keywords: [
     "Ayurvedic clinic in Nellore",
-    "Dr. Jamal Khan Nellore",
+    "Dr. Khaja Mastan Nellore",
     "Kerala Panchakarma Chikitsa Nellore",
     "Sree Sanjeevani Ayurvedha Vaidyalayam",
     "Shirodhara Nellore",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     "Nadi Pariksha Nellore",
     "Elakizhi Kati Vasti Nellore",
   ],
-  authors: [{ name: "Dr. Jamal Khan, B.A.M.S." }],
+  authors: [{ name: "Dr. Khaja Mastan, B.A.M.S." }],
   creator: "Sree Sanjeevani Ayurvedha Vaidyalayam",
   publisher: "Sree Sanjeevani Ayurvedha Vaidyalayam",
   metadataBase: new URL(SITE_URL),
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sree Sanjeevani Ayurvedha Vaidyalayam — Kerala Panchakarma in Nellore",
     description:
-      "Pulse-based diagnosis and classical Ayurvedic therapies by Dr. Jamal Khan, B.A.M.S. in Nellore, Andhra Pradesh.",
+      "Pulse-based diagnosis and classical Ayurvedic therapies by Dr. Khaja Mastan, B.A.M.S. in Nellore, Andhra Pradesh.",
     url: SITE_URL,
     siteName: "Sree Sanjeevani Ayurvedha Vaidyalayam",
     locale: "en_IN",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sree Sanjeevani Ayurvedha Vaidyalayam | Nellore",
     description:
-      "Authentic Kerala Panchakarma and Nadi Pariksha by Dr. Jamal Khan, B.A.M.S.",
+      "Authentic Kerala Panchakarma and Nadi Pariksha by Dr. Khaja Mastan, B.A.M.S.",
     images: ["/images/og-cover.svg"],
   },
   robots: {
@@ -82,23 +82,40 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
-    "name": "Sree Sanjeevani Ayurvedha Vaidyalayam",
+    "name": "Sree Sanjeevani Ayurveda Vaidyasala",
+    "alternateName": "Sree Sanjeevani Ayurveda Vaidyalayam",
     "url": SITE_URL,
     "image": `${SITE_URL}/images/og-cover.svg`,
+    "foundingDate": "2008",
+    "paymentAccepted": "Cash",
+    "amenityFeature": [
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "On-site customer parking",
+        "value": true
+      }
+    ],
     "sameAs": [
-      "https://www.instagram.com/sreesanjveevaniayurveda/"
+      "https://www.instagram.com/sreesanjveevaniayurveda/",
+      "https://www.justdial.com/Nellore/Sree-Sanjeevani-Ayurveda-Vaidyalayam-Beside-Navatha-Transport-Nellore-Bazar/9999PX861-X861-220415115613-L3C2_BZDET"
     ],
     "medicalSpecialty": "Ayurvedic",
-    "description": "Authentic Kerala Panchakarma Chikitsa and Classical Ayurvedic Medical Practice in Nellore, Andhra Pradesh.",
-    "telephone": "+91-94402-85678",
+    "description": "Established in 2008, Sree Sanjeevani Ayurveda Vaidyasala (also listed as Sree Sanjeevani Ayurveda Vaidyalayam) is an Ayurvedic hospital and Kerala Panchakarma treatment center in James Garden, Nellore, Andhra Pradesh.",
+    "telephone": "+91-70756-49399",
     "email": "care@sreesanjeevani.in",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Trunk Road, Opposite Children's Park",
+      "streetAddress": "Door No. 15/02/12, James Garden, Beside Navata Transport, Opp. Ward Sachivalayam, Near Atmakur Bus Stand, Nellore Bazar, Ramamurthy Nagar",
       "addressLocality": "Nellore",
       "addressRegion": "Andhra Pradesh",
       "postalCode": "524001",
       "addressCountry": "IN"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "97",
+      "bestRating": "5"
     },
     "geo": {
       "@type": "GeoCoordinates",
@@ -110,24 +127,18 @@ export default function RootLayout({
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
         "opens": "09:00",
-        "closes": "13:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "17:00",
-        "closes": "20:30"
+        "closes": "22:00"
       },
       {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Sunday"],
-        "opens": "09:30",
-        "closes": "13:00"
+        "opens": "09:00",
+        "closes": "22:30"
       }
     ],
     "physician": {
       "@type": "Physician",
-      "name": "Dr. Jamal Khan",
+      "name": "Dr. Khaja Mastan",
       "medicalSpecialty": "Ayurveda & Kerala Panchakarma"
     }
   };

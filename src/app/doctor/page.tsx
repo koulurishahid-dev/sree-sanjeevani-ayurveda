@@ -14,42 +14,42 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Dr. Khaja Mastan, B.A.M.S. | Authorized Physician — Dr. Mohammed Jamal Khan's Treatments | Nellore",
+  title: "Dr. Khaja Mastan, B.A.M.S. | Sree Sanjeevani Ayurvedha Vaidyalayam | Nellore",
   description:
-    "Dr. Khaja Mastan, B.A.M.S. is the authorized Ayurvedic physician at Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, practicing Dr. Mohammed Jamal Khan's classical Kerala Panchakarma treatments.",
+    "Dr. Khaja Mastan, B.A.M.S. is the authorized Ayurvedic physician at Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore. Jamal Khan's treatments are also available in this hospital.",
 };
 
 export default function DoctorProfilePage() {
   return (
     <div className="bg-ivory min-h-screen">
       {/* Hero Header */}
-      <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-16 sm:py-24 border-b border-forest-800 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-12 sm:py-16 border-b border-forest-800 relative overflow-hidden">
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
             <span className="text-sm font-semibold text-turmeric-300 bg-forest-950/80 px-4 py-1.5 rounded-full border border-turmeric-400/40 inline-block">
-              Authorized Physician &amp; Clinical Lineage · Nellore
+              Authorized Physician · Nellore
             </span>
             <h1 className="font-heading font-semibold text-white">
               Dr. Khaja Mastan, B.A.M.S.
             </h1>
             <p className="text-base sm:text-lg text-ivory-200/90">
-              Authorized physician at Sree Sanjeevani Ayurvedha Vaidyalayam, delivering the classical Ayurvedic &amp; Kerala Panchakarma treatments of <strong className="text-turmeric-300">Dr. Mohammed Jamal Khan</strong>.
+              Authorized physician at Sree Sanjeevani Ayurvedha Vaidyalayam, delivering classical Ayurvedic &amp; Kerala Panchakarma care. Jamal Khan&apos;s treatments are also available in this hospital.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="max-w-2xl mx-auto">
             {/* Authorized Physician */}
             <div className="bg-white text-ink-heading rounded-card overflow-hidden border-2 border-turmeric-400 shadow-card flex flex-col sm:flex-row">
-              <div className="relative w-full sm:w-48 aspect-[4/5] shrink-0 bg-ivory-100">
+              <div className="relative w-full sm:w-56 aspect-[4/5] shrink-0 bg-ivory-100">
                 <Image
                   src="/images/dr-khaja-mastan.png"
                   alt="Dr. Khaja Mastan, B.A.M.S., Authorized Clinic Physician"
                   fill
-                  sizes="(max-width: 640px) 92vw, 200px"
+                  sizes="(max-width: 640px) 92vw, 224px"
                   className="object-cover object-top"
                 />
               </div>
-              <div className="p-6 flex flex-col justify-between space-y-3">
+              <div className="p-6 sm:p-8 flex flex-col justify-between space-y-3">
                 <div>
                   <span className="text-xs font-semibold text-ink-heading bg-turmeric-50 px-2.5 py-0.5 rounded-full border border-turmeric-300">
                     Authorized Clinic Physician
@@ -64,38 +64,7 @@ export default function DoctorProfilePage() {
                 <div className="text-sm text-ink-body space-y-1.5 pt-2 border-t border-ivory-200">
                   <p>• Reg. No. [AP-AYU-XXXX] · Board of Indian Medicine, AP</p>
                   <p>• Authorized Physician in Nellore Clinic</p>
-                  <p>• Practices Dr. Mohammed Jamal Khan&apos;s Classical Protocols</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Treatment Lineage / Mentor */}
-            <div className="bg-white text-ink-heading rounded-card overflow-hidden border border-ivory-300 shadow-card flex flex-col sm:flex-row">
-              <div className="relative w-full sm:w-48 aspect-[4/5] shrink-0 bg-ivory-100">
-                <Image
-                  src="/images/dr-jamal-khan.png"
-                  alt="Dr. Mohammed Jamal Khan, Treatment Protocol & Clinical Lineage"
-                  fill
-                  sizes="(max-width: 640px) 92vw, 200px"
-                  className="object-cover object-top"
-                />
-              </div>
-              <div className="p-6 flex flex-col justify-between space-y-3">
-                <div>
-                  <span className="text-xs font-semibold text-forest-900 bg-ivory-100 px-2.5 py-0.5 rounded-full border border-ivory-300">
-                    Treatment Protocol &amp; Lineage
-                  </span>
-                  <h2 className="text-2xl font-heading font-semibold text-ink-heading mt-2">
-                    Dr. Mohammed Jamal Khan
-                  </h2>
-                  <p className="text-sm font-semibold text-turmeric-700 mt-0.5">
-                    D.A.G.P, P.C.H.P, D.A.U.M
-                  </p>
-                </div>
-                <div className="text-sm text-ink-body space-y-1.5 pt-2 border-t border-ivory-200">
-                  <p>• Rashtriya Vaidya Samman Awardee</p>
-                  <p>• Parampara Ayurveda Vaidya Ratna Awardee</p>
-                  <p>• Classical Kerala Panchakarma &amp; Nadi Pariksha Specialist</p>
+                  <p>• Jamal Khan&apos;s treatments are also available in this hospital</p>
                 </div>
               </div>
             </div>
@@ -110,11 +79,11 @@ export default function DoctorProfilePage() {
               <span>Book Consultation</span>
             </Link>
             <a
-              href="tel:+919440285678"
+              href="tel:+917075649399"
               className="btn-lift inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-ink-heading font-semibold text-sm shadow-md"
             >
               <Phone className="w-4 h-4 text-forest-900" />
-              <span>Call: +91 94402 85678</span>
+              <span>Call: +91 70756 49399</span>
             </a>
           </div>
         </div>
@@ -130,10 +99,10 @@ export default function DoctorProfilePage() {
               <span>Clinical Lineage & Specialization</span>
             </h2>
             <p className="text-sm sm:text-base text-forest-900 leading-relaxed font-normal">
-              Dr. Jamal Khan is an Ayurvedic doctor committed to practicing classical Ayurveda with scientific discipline and therapeutic rigor. Having completed his formal institutional B.A.M.S. education and clinical mentorship in the renowned traditions of Kerala Panchakarma, he has guided thousands of patients through systemic bio-cleansing, chronic pain rehabilitation, and constitutional health restoration.
+              Dr. Khaja Mastan is an Ayurvedic physician committed to practicing classical Ayurveda with scientific discipline and therapeutic rigor. Having completed formal institutional B.A.M.S. education and clinical training in the traditions of Kerala Panchakarma, the clinic guides patients through systemic bio-cleansing, chronic pain rehabilitation, and constitutional health restoration.
             </p>
             <p className="text-sm sm:text-base text-forest-900 leading-relaxed font-normal">
-              At Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, Dr. Khan maintains that true Ayurvedic healing demands time, precision, and adherence to foundational principles:
+              At Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, we maintain that true Ayurvedic healing demands time, precision, and adherence to foundational principles (Jamal Khan&apos;s treatments are also available in this hospital):
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
@@ -182,7 +151,7 @@ export default function DoctorProfilePage() {
               <span>Ethical Statement & Medical Integrity</span>
             </h3>
             <p className="text-xs sm:text-sm text-forest-900 leading-relaxed">
-              Dr. Jamal Khan and the management of Sree Sanjeevani Ayurvedha Vaidyalayam strictly uphold the statutory and ethical regulations of the National Commission for Indian System of Medicine (NCISM) and Andhra Pradesh Ayurvedic Medical practice guidelines. We do not promote exaggerated claims, panaceas, or instantaneous cures. Every consultation is conducted with clinical humility and transparency.
+              Dr. Khaja Mastan and the management of Sree Sanjeevani Ayurvedha Vaidyalayam strictly uphold the statutory and ethical regulations of the National Commission for Indian System of Medicine (NCISM) and Andhra Pradesh Ayurvedic Medical practice guidelines. We do not promote exaggerated claims, panaceas, or instantaneous cures. Every consultation is conducted with clinical humility and transparency.
             </p>
           </div>
 
@@ -193,10 +162,10 @@ export default function DoctorProfilePage() {
                 Consultation Timings in Nellore
               </h3>
               <p className="text-xs sm:text-sm text-forest-800 mt-1">
-                Monday to Saturday: 9:00 AM – 1:00 PM & 5:00 PM – 8:30 PM | Sunday: 9:30 AM – 1:00 PM
+                OPD: Mon – Sat 9:00 AM – 10:00 PM | Sun 9:00 AM – 10:30 PM (Open 24 Hours on Google Maps · Call ahead to confirm)
               </p>
               <p className="text-xs text-emerald-800 font-bold mt-1">
-                Opposite Children&apos;s Park, Trunk Road, Nellore, AP
+                15/02/12, James Garden, Beside Navata Transport, Near Atmakur Bus Stand, Nellore Bazar, AP 524001
               </p>
             </div>
             <Link

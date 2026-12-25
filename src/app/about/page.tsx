@@ -13,10 +13,10 @@ export default function AboutPage() {
   return (
     <div className="bg-white min-h-screen">
       {/* Hero Banner: Deep Forest Green with Crisp White & Emerald */}
-      <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-16 sm:py-24 border-b border-forest-800 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-12 sm:py-16 border-b border-forest-800 relative overflow-hidden">
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950/80 px-4 py-1.5 rounded-full inline-block mb-3 border border-emerald-400/40">
               Heritage of Healing • Nellore
@@ -25,7 +25,7 @@ export default function AboutPage() {
               Sree Sanjeevani Ayurvedha Vaidyalayam
             </h1>
             <p className="text-base sm:text-lg text-emerald-100/90 mt-4 leading-relaxed">
-              Rooted in the timeless wisdom of classical Ayurveda, our clinic in Nellore, Andhra Pradesh delivers authentic Kerala Panchakarma Chikitsa under the clinical direction of Dr. Jamal Khan.
+              Rooted in the timeless wisdom of classical Ayurveda, our clinic in Nellore, Andhra Pradesh delivers authentic Kerala Panchakarma Chikitsa under the clinical direction of Dr. Khaja Mastan, B.A.M.S. Jamal Khan&apos;s treatments are also available in this hospital.
             </p>
           </div>
         </div>
@@ -33,7 +33,7 @@ export default function AboutPage() {
 
       {/* Philosophy & Narrative Section on Pure White */}
       <section className="py-16 sm:py-20 border-b border-emerald-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Narrative text */}
             <div className="lg:col-span-7 space-y-6">
@@ -51,7 +51,7 @@ export default function AboutPage() {
               </p>
 
               <p className="text-sm sm:text-base text-forest-900 leading-relaxed font-normal">
-                Every consultation begins with comprehensive *Ashtavidha Pariksha* (Eight-fold clinical examination), with primary emphasis on *Nadi Pariksha* (Pulse Diagnosis). By identifying constitutional doshic vitiations (*Vata, Pitta, Kapha*), Dr. Jamal Khan crafts personalized treatment regimens blending authentic Panchakarma therapies, therapeutic herbal decoctions (*Kashayams*), and dietary discipline (*Pathya Ahara*).
+                Every consultation begins with comprehensive *Ashtavidha Pariksha* (Eight-fold clinical examination), with primary emphasis on *Nadi Pariksha* (Pulse Diagnosis). By identifying constitutional doshic vitiations (*Vata, Pitta, Kapha*), Dr. Khaja Mastan crafts personalized treatment regimens blending authentic Panchakarma therapies, therapeutic herbal decoctions (*Kashayams*), and dietary discipline (*Pathya Ahara*).
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -100,7 +100,7 @@ export default function AboutPage() {
 
       {/* Pillars of Integrity */}
       <section className="py-16 bg-forest-50/30 border-b border-emerald-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-forest-950">
               Our Clinical Standards & Patient Safety
@@ -143,7 +143,7 @@ export default function AboutPage() {
                 Direct Physician Oversight
               </h3>
               <p className="text-xs sm:text-sm text-forest-800 leading-relaxed">
-                All Panchakarma regimens are monitored at every phase by Dr. Jamal Khan, ensuring precise temperature, oil selection, and post-care diet.
+                All Panchakarma regimens are monitored at every phase by Dr. Khaja Mastan, ensuring precise temperature, oil selection, and post-care diet.
               </p>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function AboutPage() {
               href="/doctor"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-emerald-50 text-forest-900 border-2 border-emerald-200 font-bold text-sm transition-colors"
             >
-              <span>Learn About Dr. Jamal Khan</span>
+              <span>Learn About Dr. Khaja Mastan</span>
             </Link>
           </div>
         </div>

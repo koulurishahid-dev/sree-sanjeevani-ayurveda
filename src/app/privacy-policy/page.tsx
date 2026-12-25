@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
               <span>1. Overview and Commitment to Patient Privacy</span>
             </h2>
             <p>
-              At <strong>Sree Sanjeevani Ayurvedha Vaidyalayam</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the Clinic&rdquo;), located in Nellore, Andhra Pradesh, under the medical direction of <strong>Dr. Jamal Khan</strong>, we respect the fundamental right to privacy of every individual who visits our website or seeks Ayurvedic consultation.
+              At <strong>Sree Sanjeevani Ayurvedha Vaidyalayam</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the Clinic&rdquo;), located in Nellore, Andhra Pradesh, under the medical direction of <strong>Dr. Khaja Mastan</strong>, we respect the fundamental right to privacy of every individual who visits our website or seeks Ayurvedic consultation.
             </p>
             <p>
               This Privacy Policy explains the specific data we collect, why we collect it, how it is secured, and your rights concerning your personal information in accordance with applicable Indian legislation, including the Information Technology Act, 2000 and the Digital Personal Data Protection Act (DPDPA), 2023.
@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
               <strong>We do NOT ask for, require, or accept sensitive personal health records, diagnostic scan documents, or confidential medical histories via public web forms or open WhatsApp chats.</strong>
             </p>
             <p>
-              All confidential medical histories, previous prescriptions, and lab tests must be brought in physical format directly to your face-to-face consultation with Dr. Jamal Khan. In-clinic consultations are protected by classical physician-patient confidentiality.
+              All confidential medical histories, previous prescriptions, and lab tests must be brought in physical format directly to your face-to-face consultation with Dr. Khaja Mastan. In-clinic consultations are protected by classical physician-patient confidentiality.
             </p>
           </div>
 
@@ -97,7 +97,7 @@ export default function PrivacyPolicyPage() {
               5. Data Security and Retention
             </h2>
             <p>
-              All appointment records are stored within secure database environments utilizing Row Level Security (RLS) policies and industry-standard encryption protocols. Administrative access is restricted solely to authorized clinic reception staff and Dr. Jamal Khan with multi-factor authentication.
+              All appointment records are stored within secure database environments utilizing Row Level Security (RLS) policies and industry-standard encryption protocols. Administrative access is restricted solely to authorized clinic reception staff and Dr. Khaja Mastan with multi-factor authentication.
             </p>
             <p>
               Appointment booking requests are retained only for the duration necessary to satisfy operational follow-up and statutory clinical audit requirements, following which digital identifiers are securely purged or anonymized.
@@ -115,8 +115,8 @@ export default function PrivacyPolicyPage() {
             <div className="p-4 rounded-xl bg-ivory-100 text-xs space-y-1">
               <div><strong>Clinic Data Officer:</strong> Sree Sanjeevani Ayurvedha Vaidyalayam</div>
               <div><strong>Email:</strong> care@sreesanjeevani.in</div>
-              <div><strong>Phone:</strong> +91 94402 85678</div>
-              <div><strong>Address:</strong> Trunk Road, Opp. Children&apos;s Park, Nellore, Andhra Pradesh 524001</div>
+              <div><strong>Phone:</strong> +91 70756 49399</div>
+              <div><strong>Address:</strong> Door No. 15/02/12, James Garden, Beside Navata Transport, Opp. Ward Sachivalayam, Near Atmakur Bus Stand, Nellore Bazar, Nellore, Andhra Pradesh 524001</div>
             </div>
           </div>
         </div>

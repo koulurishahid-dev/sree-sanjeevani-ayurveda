@@ -44,7 +44,7 @@ export default function HealthTipsVideoPreview() {
               Ayurvedic Guidance &amp; Health Tips
             </h2>
             <p className="text-base text-ink-body mt-2">
-              Classical lifestyle principles and therapeutic demonstrations from Dr. Jamal Khan.
+              Classical lifestyle principles and therapeutic demonstrations from Dr. Khaja Mastan.
             </p>
           </div>
         </Reveal>

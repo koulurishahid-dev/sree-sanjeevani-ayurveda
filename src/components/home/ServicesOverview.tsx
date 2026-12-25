@@ -27,6 +27,29 @@ const categoryIcons: Record<string, React.ElementType> = {
   "Clinical Consultation": Stethoscope,
 };
 
+const coreSpecialties = [
+  {
+    icon: Leaf,
+    title: "Panchakarma & Detox",
+    description: "Traditional Kerala Panchakarma therapies and full-body detoxification programs.",
+  },
+  {
+    icon: Activity,
+    title: "Orthopedic & Spine Care",
+    description: "Treatments for spondylitis, arthritis, knee pain, and spine misalignment.",
+  },
+  {
+    icon: Stethoscope,
+    title: "Neurological & Chronic Conditions",
+    description: "Management for paralysis, high blood pressure, diabetes, ulcers, and cholesterol.",
+  },
+  {
+    icon: Sparkles,
+    title: "Women's Health & Pediatrics",
+    description: "Specialized therapies for infertility, menstrual issues, and pediatric wellness programs such as Swarnamrutha Prashana.",
+  },
+];
+
 export default function ServicesOverview() {
   const { language, t } = useLanguage();
   const [services, setServices] = useState<Service[]>([]);
@@ -69,6 +92,31 @@ export default function ServicesOverview() {
               <span>{t.servicesSection.viewAll}</span>
               <ArrowRight className="w-4 h-4 text-turmeric-600" />
             </Link>
+          </div>
+        </Reveal>
+
+        {/* Core Treatments & Specialties */}
+        <Reveal>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+            {coreSpecialties.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="bg-white rounded-card border border-ivory-300 shadow-xs p-5 space-y-2 hover:border-turmeric-400 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-full bg-ivory-100 border border-turmeric-300/60 flex items-center justify-center">
+                    <Icon className="w-5 h-5 text-forest-900" strokeWidth={1.75} />
+                  </div>
+                  <h3 className="text-base font-heading font-semibold text-ink-heading">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-ink-body leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </Reveal>
 

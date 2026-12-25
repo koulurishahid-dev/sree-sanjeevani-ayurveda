@@ -44,15 +44,15 @@ export default function ServiceDetailPage({ params }: Props) {
   }
 
   const whatsappInquiry = buildWhatsAppLink(
-    "919440285678",
-    `Namaste Dr. Jamal Khan, I am interested in knowing more about ${service.title_en} at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore.`
+    "917075649399",
+    `Namaste Dr. Khaja Mastan, I am interested in knowing more about ${service.title_en} at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore.`
   );
 
   return (
     <div className="bg-white min-h-screen pb-20">
       {/* Breadcrumb & Navigation */}
       <div className="bg-forest-50/70 border-b border-emerald-100 py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <Link
             href="/services"
             className="inline-flex items-center gap-2 text-xs font-bold text-emerald-800 hover:text-emerald-950 transition-colors"
@@ -70,7 +70,7 @@ export default function ServiceDetailPage({ params }: Props) {
       <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-14 sm:py-20 border-b border-forest-800 relative overflow-hidden">
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-4 py-1.5 rounded-full border border-emerald-400/40 inline-block">
@@ -100,7 +100,7 @@ export default function ServiceDetailPage({ params }: Props) {
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  <span>Supervised by Dr. Jamal Khan</span>
+                  <span>Supervised by Dr. Khaja Mastan</span>
                 </div>
               </div>
             </div>
@@ -139,7 +139,7 @@ export default function ServiceDetailPage({ params }: Props) {
 
       {/* Main Body Content */}
       <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left Column: Description & Indications */}
             <div className="lg:col-span-8 space-y-10">
@@ -224,7 +224,7 @@ export default function ServiceDetailPage({ params }: Props) {
               <div className="p-5 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-start gap-3 text-xs text-amber-950">
                 <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong>Medical Disclaimer:</strong> Individual results vary according to age, chronicity, and constitution (*Prakriti*). Not suitable during acute fever, infectious states, or without personal clinical pulse evaluation by Dr. Jamal Khan.
+                  <strong>Medical Disclaimer:</strong> Individual results vary according to age, chronicity, and constitution (*Prakriti*). Not suitable during acute fever, infectious states, or without personal clinical pulse evaluation by Dr. Khaja Mastan.
                 </div>
               </div>
             </div>
@@ -238,13 +238,13 @@ export default function ServiceDetailPage({ params }: Props) {
                 </h4>
                 <div className="text-xs text-forest-800 space-y-2">
                   <div>
-                    <strong className="text-forest-950">Physician:</strong> Dr. Jamal Khan (B.A.M.S.)
+                    <strong className="text-forest-950">Physician:</strong> Dr. Khaja Mastan (B.A.M.S.)
                   </div>
                   <div>
-                    <strong className="text-forest-950">Location:</strong> Trunk Road, Opp. Children&apos;s Park, Nellore, AP
+                    <strong className="text-forest-950">Location:</strong> Beside Navata Transport, James Garden, Ramamurthy Nagar, Nellore, AP 524001
                   </div>
                   <div>
-                    <strong className="text-forest-950">Timings:</strong> 9:00 AM – 1:00 PM & 5:00 PM – 8:30 PM
+                    <strong className="text-forest-950">Timings:</strong> Mon–Sat 9:00 AM – 10:00 PM | Sun 9:00 AM – 10:30 PM
                   </div>
                   <div>
                     <strong className="text-forest-950">Consultation Note:</strong> Prior booking recommended.

@@ -8,8 +8,8 @@ export const initialServices: Service[] = [
     title_te: "కేరళ పంచకర్మ చికిత్స",
     summary_en: "Authentic five-fold Ayurvedic bio-cleansing protocol tailored to individual prakriti (constitution) and doshic imbalances.",
     summary_te: "శరీర విష పదార్థాలను శుద్ధి చేసి సహజ ఆరోగ్యాన్ని పునరుద్ధరించే ప్రామాణిక కేరళ పంచకర్మ విధానం.",
-    description_en: "Panchakarma is the crowning jewel of classical Ayurvedic medicine. At Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, under the direct medical guidance of Dr. Jamal Khan, treatments adhere faithfully to traditional Kerala methods. The protocol comprises Purvakarma (preparatory oleation and fomentation), Pradhanakarma (the core purification procedures tailored to clinical needs), and Paschatkarma (gradual dietary reintegration and lifestyle advice). Each procedure is conducted with patient safety and individual constitution as the foremost priority.",
-    description_te: "పంచకర్మ ఆయుర్వేదంలో అత్యంత ప్రాముఖ్యమైన శోధన చికిత్స. నెల్లూరులోని శ్రీ సంజీవని ఆయుర్వేద వైద్యాలయంలో డాక్టర్ జమాల ఖాన్ గారి పర్యవేక్షణలో సాంప్రదాయ కేరళ పద్ధతులలో శరీర అంతర్గత శుద్ధి మరియు పునరుజ్జీవన చికిత్సలు అందించబడతాయి.",
+    description_en: "Panchakarma is the crowning jewel of classical Ayurvedic medicine. At Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, under the direct medical guidance of Dr. Khaja Mastan, treatments adhere faithfully to traditional Kerala methods. The protocol comprises Purvakarma (preparatory oleation and fomentation), Pradhanakarma (the core purification procedures tailored to clinical needs), and Paschatkarma (gradual dietary reintegration and lifestyle advice). Each procedure is conducted with patient safety and individual constitution as the foremost priority.",
+    description_te: "పంచకర్మ ఆయుర్వేదంలో అత్యంత ప్రాముఖ్యమైన శోధన చికిత్స. నెల్లూరులోని శ్రీ సంజీవని ఆయుర్వేద వైద్యాలయంలో డాక్టర్ ఖాజా మస్తాన్ గారి పర్యవేక్షణలో సాంప్రదాయ కేరళ పద్ధతులలో శరీర అంతర్గత శుద్ధి మరియు పునరుజ్జీవన చికిత్సలు అందించబడతాయి.",
     indications: [
       "Chronic joint stiffness and muscular pain",
       "Metabolic sluggishness and sluggish digestion",
@@ -122,7 +122,7 @@ export const initialServices: Service[] = [
     title_te: "చర్మ సంరక్షణ & జీవనశైలి వ్యాధుల సంప్రదింపులు",
     summary_en: "Individualized classical Ayurvedic protocols for chronic skin conditions, digestive complaints, and metabolic wellness.",
     summary_te: "దీర్ఘకాలిక చర్మ సమస్యలు మరియు జీర్ణక్రియ సంబంధిత సమస్యలకు సమగ్ర ఆయుర్వేద సంప్రదింపు.",
-    description_en: "Ayurveda perceives skin ailments (Kushtha) and metabolic imbalances as manifest reflections of internal gut toxicity (Ama) and blood impurities (Rakta Dushti). During this consultation, Dr. Jamal Khan conducts detailed doshic diagnosis, dietary assessment (Ahara), and daily lifestyle evaluation (Vihara) to prescribe tailored internal herbal decoctions, external lepam (medicinal pastes), and gut-restorative regimens.",
+    description_en: "Ayurveda perceives skin ailments (Kushtha) and metabolic imbalances as manifest reflections of internal gut toxicity (Ama) and blood impurities (Rakta Dushti). During this consultation, Dr. Khaja Mastan conducts detailed doshic diagnosis, dietary assessment (Ahara), and daily lifestyle evaluation (Vihara) to prescribe tailored internal herbal decoctions, external lepam (medicinal pastes), and gut-restorative regimens.",
     description_te: "చర్మ సమస్యలు మరియు దీర్ఘకాలిక జీర్ణ సమస్యలకు మూల కారణాన్ని గుర్తించి, శరీరానికి సరిపడే పత్యం మరియు ప్రామాణిక మూలికా ఔషధాలను సూచించే సమగ్ర సంప్రదింపుల విధానం.",
     indications: [
       "Psoriasis, eczema and dermatitis supportive care",
@@ -211,7 +211,7 @@ export const initialServices: Service[] = [
     title_te: "మహిళల ఆరోగ్యం, గర్భధారణ & ప్రసవానంతర సంరక్షణ",
     summary_en: "Gentle, traditional Ayurvedic guidance for menstrual balance, fertility support, pregnancy wellness, and Sutika post-natal recovery.",
     summary_te: "రుతుక్రమ సమస్యలు, సంతాన సాఫల్య సహాయం మరియు ప్రసవానంతర సంరక్షణ కోసం ఆయుర్వేద సేవలు.",
-    description_en: "Rooted in classical Stri Roga and Prasuti Tantra, Dr. Jamal Khan offers personalized Ayurvedic consultations for hormonal balance, irregular or painful menstruation, PCOS/fibroid support, and traditional post-natal care (Sutika Paricharya) including restorative herbal tonics and Abhyanga.",
+    description_en: "Rooted in classical Stri Roga and Prasuti Tantra, Dr. Khaja Mastan offers personalized Ayurvedic consultations for hormonal balance, irregular or painful menstruation, PCOS/fibroid support, and traditional post-natal care (Sutika Paricharya) including restorative herbal tonics and Abhyanga.",
     description_te: "మహిళల హార్మోన్ సమతుల్యత, పిసిఓఎస్ సహాయం మరియు ప్రసవానంతర శారీరక బలాన్ని పెంచే సంప్రదాయ ఆయుర్వేద సంరక్షణ.",
     indications: [
       "Irregular or painful menstruation (Dysmenorrhea)",

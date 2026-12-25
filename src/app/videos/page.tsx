@@ -33,7 +33,7 @@ export default function VideosPage() {
       <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-16 sm:py-24 border-b border-forest-800 relative overflow-hidden">
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-4 py-1.5 rounded-full inline-block mb-3 border border-emerald-400/40">
               Visual Health Library • Nellore
@@ -42,7 +42,7 @@ export default function VideosPage() {
               Videos & Ayurvedic Health Tips
             </h1>
             <p className="text-base sm:text-lg text-emerald-100/90 mt-4 leading-relaxed">
-              Educational visual guides, therapeutic demonstrations, and lifestyle advice from Dr. Jamal Khan.
+              Educational visual guides, therapeutic demonstrations, and lifestyle advice from Dr. Khaja Mastan.
             </p>
           </div>
         </div>
@@ -50,7 +50,7 @@ export default function VideosPage() {
 
       {/* Filter Tabs */}
       <section className="py-6 bg-forest-50/60 border-b border-emerald-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
             {categories.map((cat) => (
               <button
@@ -71,7 +71,7 @@ export default function VideosPage() {
 
       {/* Video Grid */}
       <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           {loading ? (
             <div className="text-center py-16 text-forest-700 font-bold">Loading videos...</div>
           ) : (
@@ -135,7 +135,7 @@ export default function VideosPage() {
           <div className="mt-12 p-5 rounded-2xl bg-forest-50 border border-emerald-200 text-xs text-forest-900 flex items-start gap-3 max-w-3xl mx-auto shadow-xs">
             <Info className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <div>
-              <strong>Educational Disclaimer:</strong> Video resources and demonstrations are shared purely for patient education and wellness understanding. They are not intended as medical prescriptions. Please consult Dr. Jamal Khan in person for clinical evaluation before undertaking home herbal regimens.
+              <strong>Educational Disclaimer:</strong> Video resources and demonstrations are shared purely for patient education and wellness understanding. They are not intended as medical prescriptions. Please consult Dr. Khaja Mastan in person for clinical evaluation before undertaking home herbal regimens.
             </div>
           </div>
         </div>

@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/utils";
 export const metadata = {
   title: "Ayurvedic Health Education Blog | Sree Sanjeevani Ayurvedha Vaidyalayam Nellore",
   description:
-    "Educational guides and articles on classical Ayurvedic medicine, Kerala Panchakarma, Dinacharya daily routines, and spine care by Dr. Jamal Khan in Nellore.",
+    "Educational guides and articles on classical Ayurvedic medicine, Kerala Panchakarma, Dinacharya daily routines, and spine care by Dr. Khaja Mastan in Nellore.",
 };
 
 export default function BlogListingPage() {
@@ -17,7 +17,7 @@ export default function BlogListingPage() {
       <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-16 sm:py-24 border-b border-forest-800 relative overflow-hidden">
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-4 py-1.5 rounded-full inline-block mb-3 border border-emerald-400/40">
               Ayurvedic Health Education • Nellore
@@ -26,7 +26,7 @@ export default function BlogListingPage() {
               Health Articles & Classical Insights
             </h1>
             <p className="text-base sm:text-lg text-emerald-100/90 mt-4 leading-relaxed">
-              Timeless Ayurvedic wisdom, clinical explanations of Panchakarma, and practical lifestyle rituals written by Dr. Jamal Khan.
+              Timeless Ayurvedic wisdom, clinical explanations of Panchakarma, and practical lifestyle rituals written by Dr. Khaja Mastan.
             </p>
           </div>
         </div>
@@ -34,7 +34,7 @@ export default function BlogListingPage() {
 
       {/* Articles Grid: Clean White Cards with Emerald Details */}
       <section className="py-16 bg-forest-50/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {initialBlogPosts.map((post) => (
               <article

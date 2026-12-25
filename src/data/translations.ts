@@ -2,8 +2,8 @@ export const translations = {
   en: {
     clinicName: "Sree Sanjeevani Ayurvedha Vaidyalayam",
     clinicTagline: "Classical Kerala Panchakarma Chikitsa & Ayurvedic Care",
-    doctorName: "Dr. Jamal Khan",
-    doctorSpecialty: "Chief Ayurvedic Physician & Kerala Panchakarma Specialist",
+    doctorName: "Dr. Khaja Mastan",
+    doctorSpecialty: "Authorized Ayurvedic Physician & Kerala Panchakarma Care",
     doctorDegree: "B.A.M.S. | Ayurvedic Physician",
     location: "Nellore, Andhra Pradesh",
     nav: {
@@ -22,7 +22,7 @@ export const translations = {
     hero: {
       badge: "Authentic Kerala Panchakarma in Nellore",
       title: "Authentic Kerala Panchakarma in Nellore",
-      subtitle: "Pulse-based diagnosis and classical Ayurvedic therapies by Dr. Jamal Khan, B.A.M.S.",
+      subtitle: "Pulse-based diagnosis and classical Ayurvedic therapies by Dr. Khaja Mastan, B.A.M.S. Jamal Khan's treatments are also available in this hospital.",
       bookButton: "Book Consultation",
       servicesButton: "Explore Treatments",
       callNow: "Call Clinic",
@@ -47,10 +47,10 @@ export const translations = {
     },
     doctorSection: {
       badge: "Physician Profile",
-      title: "Meet Dr. Jamal Khan",
+      title: "Meet Dr. Khaja Mastan",
       qualifications: "B.A.M.S. (Bachelor of Ayurvedic Medicine & Surgery)",
       registrationNotice: "Registered Ayurvedic Medical Practitioner with Andhra Pradesh Medical Board",
-      bio: "Dr. Jamal Khan is a dedicated Ayurvedic physician specializing in authentic Kerala Panchakarma Chikitsa. With a classical lineage of clinical training, Dr. Khan emphasizes accurate Nadi Pariksha (Pulse Assessment), personalized dosha balancing, and treating the root cause of chronic musculoskeletal, metabolic, and lifestyle conditions rather than merely suppressing symptoms.",
+      bio: "Dr. Khaja Mastan is a dedicated Ayurvedic physician providing authentic Kerala Panchakarma Chikitsa in Nellore. The clinic emphasizes accurate Nadi Pariksha (Pulse Assessment), personalized dosha balancing, and classical care for chronic musculoskeletal, metabolic, and lifestyle conditions. Jamal Khan's treatments are also available in this hospital.",
       principles: [
         "Classical Ayurvedic Diagnostics (Nadi, Mutra, Mala, Jihwa Pariksha)",
         "Authentic Kerala Panchakarma execution without commercial dilution",
@@ -105,8 +105,8 @@ export const translations = {
   te: {
     clinicName: "శ్రీ సంజీవని ఆయుర్వేద వైద్యాలయం",
     clinicTagline: "ప్రామాణిక కేరళ పంచకర్మ చికిత్స & ఆయుర్వేద సంరక్షణ",
-    doctorName: "డాక్టర్ జమాల ఖాన్",
-    doctorSpecialty: "చీఫ్ ఆయుర్వేద వైద్యులు & కేరళ పంచకర్మ నిపుణులు",
+    doctorName: "డాక్టర్ ఖాజా మస్తాన్",
+    doctorSpecialty: "అధీకృత ఆయుర్వేద వైద్యులు & కేరళ పంచకర్మ చికిత్స",
     doctorDegree: "B.A.M.S. | రిజిస్టర్డ్ ఆయుర్వేద వైద్యులు",
     location: "నెల్లూరు, ఆంధ్రప్రదేశ్",
     nav: {
@@ -125,7 +125,7 @@ export const translations = {
     hero: {
       badge: "నెల్లూరులో ప్రామాణిక కేరళ పంచకర్మ చికిత్స",
       title: "నెల్లూరులో ప్రామాణిక కేరళ పంచకర్మ",
-      subtitle: "డాక్టర్ మహమ్మద్ జమాల్‌ఖాన్ గారి శాస్త్రీయ ఆయుర్వేద చికిత్సలను అందిస్తున్న అధీకృత వైద్యులు డాక్టర్ ఖాజా మస్తాన్ (B.A.M.S.).",
+      subtitle: "డాక్టర్ ఖాజా మస్తాన్ (B.A.M.S.) ఆధ్వర్యంలో శాస్త్రీయ ఆయుర్వేద & కేరళ పంచకర్మ చికిత్సలు. జమాల్ ఖాన్ చికిత్సలు కూడా ఈ ఆసుపత్రిలో అందుబాటులో ఉన్నాయి.",
       bookButton: "అపాయింట్‌మెంట్ బుక్ చేయండి",
       servicesButton: "చికిత్సలను చూడండి",
       callNow: "కాల్ చేయండి",
@@ -150,10 +150,10 @@ export const translations = {
     },
     doctorSection: {
       badge: "వైద్యుల వివరాలు",
-      title: "డాక్టర్ జమాల ఖాన్ గారి గురించి",
+      title: "డాక్టర్ ఖాజా మస్తాన్ గారి గురించి",
       qualifications: "B.A.M.S. (బ్యాచిలర్ ఆఫ్ ఆయుర్వేదిక్ మెడిసిన్ అండ్ సర్జరీ)",
       registrationNotice: "ఆంధ్రప్రదేశ్ ఆయుర్వేద వైద్య మండలిలో నమోదైన ప్రాక్టీషనర్",
-      bio: "డాక్టర్ జమాల ఖాన్ గారు ప్రామాణిక కేరళ పంచకర్మ చికిత్సలలో అనుభవజ్ఞులైన ఆయుర్వేద నిపుణులు. నాడీ పరీక్ష ద్వారా రోగి శరీర తత్వాన్ని గుర్తించి, కీళ్ల నొప్పులు, వెన్ను సమస్యలు మరియు దీర్ఘకాలిక సమస్యలకు శాస్త్రీయ చికిత్సలు అందిస్తారు.",
+      bio: "డాక్టర్ ఖాజా మస్తాన్ గారు నెల్లూరులో ప్రామాణిక కేరళ పంచకర్మ చికిత్సలను అందిస్తున్నారు. నాడీ పరీక్ష ద్వారా రోగి శరీర తత్వాన్ని గుర్తించి, కీళ్ల నొప్పులు, వెన్ను సమస్యలు మరియు దీర్ఘకాలిక సమస్యలకు శాస్త్రీయ చికిత్సలు అందిస్తారు. జమాల్ ఖాన్ చికిత్సలు కూడా ఈ ఆసుపత్రిలో అందుబాటులో ఉన్నాయి.",
       principles: [
         "శాస్త్రీయ ఆయుర్వేద నిర్ధారణ (నాడీ, మూత్ర, మల, జిహ్వ పరీక్షలు)",
         "కేరళ పంచకర్మ చికిత్సల ప్రామాణిక అమలు",

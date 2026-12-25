@@ -40,7 +40,7 @@ The body's digestive fire (*Agni*) is tender following bio-purification. A gradu
 > **Important Medical Clarification:** Panchakarma is an individualized clinical protocol. It is never advised during high fever, acute infectious states, or pregnancy without specific medical evaluation. Always consult an experienced Ayurvedic physician.
     `,
     category: "Panchakarma Science",
-    author_name: "Dr. Jamal Khan",
+    author_name: "Dr. Khaja Mastan",
     author_title: "Chief Ayurvedic Physician, Sree Sanjeevani Ayurvedha Vaidyalayam",
     read_time: "6 min read",
     tags: ["Panchakarma", "Detoxification", "Ayurvedic Medicine", "Wellness", "Kerala Therapy"],
@@ -78,7 +78,7 @@ Modern chronobiology has increasingly confirmed what Ayurvedic sages documented 
 Ayurveda asserts that your digestive fire (*Jatharagni*) mirrors the external sun. Your largest meal should be consumed at midday (12:00 PM – 1:30 PM) when solar intensity is peaked. Dinners should remain light and completed at least 2 to 3 hours before sleep.
     `,
     category: "Preventive Health",
-    author_name: "Dr. Jamal Khan",
+    author_name: "Dr. Khaja Mastan",
     author_title: "Chief Ayurvedic Physician, Sree Sanjeevani Ayurvedha Vaidyalayam",
     read_time: "5 min read",
     tags: ["Dinacharya", "Daily Habits", "Lifestyle", "Digestion", "Circadian Rhythm"],
@@ -115,7 +115,7 @@ Unlike mere symptomatic pain suppression, classical Ayurvedic treatment aims to 
 *Patients experiencing severe radiating numbness, loss of bowel/bladder control, or acute trauma must seek immediate emergency neurological evaluation.*
     `,
     category: "Pain Management",
-    author_name: "Dr. Jamal Khan",
+    author_name: "Dr. Khaja Mastan",
     author_title: "Chief Ayurvedic Physician, Sree Sanjeevani Ayurvedha Vaidyalayam",
     read_time: "7 min read",
     tags: ["Joint Care", "Spine Health", "Kizhi", "Kati Vasti", "Arthritis"],
@@ -156,7 +156,7 @@ When food is not broken down properly due to weak Agni, a sticky, toxic intermed
 - **Buttermilk (*Takra*) Infusion:** Fresh churned spiced buttermilk with cumin, curry leaves, and ginger after lunch acts as an exceptional Ayurvedic probiotic for gut microbiome resilience.
     `,
     category: "Gut Health & Nutrition",
-    author_name: "Dr. Jamal Khan",
+    author_name: "Dr. Khaja Mastan",
     author_title: "Chief Ayurvedic Physician, Sree Sanjeevani Ayurvedha Vaidyalayam",
     read_time: "5 min read",
     tags: ["Gut Health", "Agni", "Digestion", "Ayurvedic Diet", "Ama Detox"],

@@ -74,7 +74,7 @@ export default function AdminArticlesPage() {
             Health Education & Videos CMS
           </h2>
           <p className="text-xs text-forest-600 mt-1">
-            Manage educational articles written by Dr. Jamal Khan and YouTube health demonstrations.
+            Manage educational articles written by Dr. Khaja Mastan and YouTube health demonstrations.
           </p>
         </div>
 

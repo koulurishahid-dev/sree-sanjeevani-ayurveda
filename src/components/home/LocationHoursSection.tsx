@@ -30,21 +30,16 @@ export default function LocationHoursSection() {
 
       const todaySchedule = hoursData.find((h) => h.day_of_week === currentDay);
       if (todaySchedule && !todaySchedule.is_closed) {
-        const isMorning = currentTotalMin >= 9 * 60 && currentTotalMin < 13 * 60;
-        const isEvening =
-          todaySchedule.evening_open &&
-          currentTotalMin >= 17 * 60 &&
-          currentTotalMin < 20 * 60 + 30;
-
-        setIsOpenNow(Boolean(isMorning || isEvening));
+        const closeMin = currentDay === 0 ? 22 * 60 + 30 : 22 * 60;
+        setIsOpenNow(currentTotalMin >= 9 * 60 && currentTotalMin < closeMin);
       }
     }
     load();
   }, []);
 
   const whatsappUrl = buildWhatsAppLink(
-    settings?.whatsapp_number || "919440285678",
-    "Hello Dr. Jamal Khan, I am inquiring about clinic directions and consultation timings in Nellore."
+    settings?.whatsapp_number || "917075649399",
+    "Hello Dr. Khaja Mastan, I am inquiring about clinic directions and consultation timings in Nellore."
   );
 
   return (
@@ -61,11 +56,14 @@ export default function LocationHoursSection() {
               <h2 className="font-heading font-semibold text-ink-heading">
                 Opening Hours in Nellore
               </h2>
+              <p className="text-sm text-ink-body mt-1">
+                Listed as <strong className="text-ink-heading">Open 24 Hours</strong> on Google Maps · Please call ahead to confirm doctor availability.
+              </p>
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 {isOpenNow ? (
                   <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold bg-forest-50 text-forest-900 border border-forest-300">
                     <span className="w-2.5 h-2.5 rounded-full bg-forest-900 animate-pulse" />
-                    <span>Open now · Walk-ins &amp; Appointments</span>
+                    <span>OPD Open now · Call ahead to confirm</span>
                   </span>
                 ) : (
                   <Link
@@ -73,7 +71,7 @@ export default function LocationHoursSection() {
                     className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold bg-turmeric-50 text-ink-heading border border-turmeric-300 hover:bg-turmeric-100 transition-colors"
                   >
                     <span className="w-2.5 h-2.5 rounded-full bg-turmeric-600" />
-                    <span>Closed now · Opens tomorrow 9:00 AM · Book a slot</span>
+                    <span>OPD Closed · Opens 9:00 AM · Book a slot</span>
                   </Link>
                 )}
               </div>
@@ -81,34 +79,22 @@ export default function LocationHoursSection() {
 
             <div className="bg-white rounded-card border border-ivory-300 shadow-card overflow-hidden">
               <div className="divide-y divide-ivory-200">
-                {hours.map((item) => (
-                  <div
-                    key={item.id}
-                    className="p-4 sm:px-6 flex items-center justify-between text-sm hover:bg-ivory-100/60 transition-colors"
-                  >
-                    <span className="font-semibold text-ink-heading w-28">
-                      {item.day_name}
-                    </span>
-                    <div className="text-right text-ink-body font-medium">
-                      {item.is_closed ? (
-                        <span className="text-terracotta-600 font-semibold">Closed</span>
-                      ) : (
-                        <div>
-                          <span>{item.morning_open} – {item.morning_close}</span>
-                          {item.evening_open ? (
-                            <span className="text-forest-900 block text-sm">
-                              &amp; {item.evening_open} – {item.evening_close}
-                            </span>
-                          ) : (
-                            <span className="text-turmeric-700 block text-sm">
-                              (Morning Only)
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ))}
+                <div className="p-4 sm:px-6 flex items-center justify-between text-sm hover:bg-ivory-100/60 transition-colors">
+                  <span className="font-semibold text-ink-heading">Monday – Saturday</span>
+                  <span className="text-right text-ink-body font-medium">9:00 AM – 10:00 PM (OPD)</span>
+                </div>
+                <div className="p-4 sm:px-6 flex items-center justify-between text-sm hover:bg-ivory-100/60 transition-colors">
+                  <span className="font-semibold text-ink-heading">Sunday</span>
+                  <span className="text-right text-ink-body font-medium">9:00 AM – 10:30 PM (OPD)</span>
+                </div>
+                <div className="p-4 sm:px-6 flex items-center justify-between text-sm bg-ivory-100/60">
+                  <span className="font-semibold text-ink-heading">Google Maps Listing</span>
+                  <span className="text-right text-forest-900 font-semibold">Open 24 Hours</span>
+                </div>
+                <div className="p-4 sm:px-6 flex items-center justify-between text-sm bg-ivory-100/40">
+                  <span className="font-semibold text-ink-heading">Amenities &amp; Payment</span>
+                  <span className="text-right text-ink-body font-medium">On-site parking · Cash accepted</span>
+                </div>
               </div>
             </div>
           </Reveal>
@@ -121,26 +107,30 @@ export default function LocationHoursSection() {
                   Location &amp; Contact
                 </span>
                 <h3 className="text-2xl font-heading font-semibold text-ink-heading mt-1">
-                  Sree Sanjeevani Ayurvedha Vaidyalayam
+                  Sree Sanjeevani Ayurveda Vaidyasala
                 </h3>
+                <p className="text-xs text-ink-body mt-0.5">
+                  Also listed as Sree Sanjeevani Ayurveda Vaidyalayam · Est. 2008
+                </p>
               </div>
 
               <div className="flex items-start gap-3 p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
                 <MapPin className="w-5 h-5 text-forest-900 shrink-0 mt-1" />
                 <div className="text-sm sm:text-base text-ink-body leading-relaxed">
-                  <div className="font-semibold text-ink-heading">Nellore Clinic</div>
-                  <div>Trunk Road, Opposite Children&apos;s Park, Near Old Bus Stand,</div>
-                  <div>Nellore, Andhra Pradesh 524001, India</div>
+                  <div className="font-semibold text-ink-heading">James Garden, Nellore</div>
+                  <div>Door No. 15/02/12, Beside Navata Transport, Opposite Ward Sachivalayam,</div>
+                  <div>Near Atmakur Bus Stand, Ramamurthy Nagar,</div>
+                  <div>Nellore, Andhra Pradesh 524001</div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <a
-                  href="tel:+919440285678"
+                  href="tel:+917075649399"
                   className="btn-lift min-h-[48px] flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-forest-900 hover:bg-forest-950 text-white font-semibold text-sm"
                 >
                   <Phone className="w-4 h-4 text-turmeric-400" />
-                  <span>+91 94402 85678</span>
+                  <span>+91 70756 49399</span>
                 </a>
 
                 <a
@@ -155,7 +145,7 @@ export default function LocationHoursSection() {
               </div>
 
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Nellore+Trunk+Road+Andhra+Pradesh"
+                href="https://www.google.com/maps/search/?api=1&query=Sree+Sanjeevani+Ayurveda+Vaidyalayam+Beside+Navata+Transport+James+Garden+Nellore"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between p-4 rounded-2xl border border-ivory-300 text-ink-heading hover:bg-ivory-100 transition-colors text-sm font-semibold"
@@ -165,6 +155,18 @@ export default function LocationHoursSection() {
                   <span>Get Google Maps Directions</span>
                 </span>
                 <ExternalLink className="w-4 h-4 text-forest-900" />
+              </a>
+
+              <a
+                href="https://www.justdial.com/Nellore/Sree-Sanjeevani-Ayurveda-Vaidyalayam-Beside-Navatha-Transport-Nellore-Bazar/9999PX861-X861-220415115613-L3C2_BZDET"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-4 rounded-2xl border border-turmeric-300 bg-turmeric-50/60 text-ink-heading hover:bg-turmeric-50 transition-colors text-sm font-semibold"
+              >
+                <span className="flex items-center gap-2.5">
+                  <span>⭐ 4.9/5 Rated on Justdial (97+ Reviews)</span>
+                </span>
+                <ExternalLink className="w-4 h-4 text-turmeric-700" />
               </a>
 
               <div className="pt-2 border-t border-ivory-200">

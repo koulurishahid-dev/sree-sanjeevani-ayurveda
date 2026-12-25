@@ -41,7 +41,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-sm text-ivory-200/90 leading-relaxed">
-              Authentic Kerala Panchakarma and classical Ayurvedic care in Nellore under Dr. Jamal Khan, B.A.M.S.
+              Authentic Kerala Panchakarma and classical Ayurvedic care in Nellore under Dr. Khaja Mastan, B.A.M.S. Jamal Khan&apos;s treatments are also available in this hospital.
             </p>
             <div className="pt-1 text-sm text-ivory-200 space-y-1.5">
               <div className="flex items-center gap-2">
@@ -68,7 +68,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/doctor" className="text-ivory-200/85 hover:text-white hover:underline transition-colors">
-                  Meet Dr. Jamal Khan
+                  Meet Dr. Khaja Mastan
                 </Link>
               </li>
               <li>
@@ -142,13 +142,13 @@ export default function Footer() {
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-turmeric-400 shrink-0 mt-1" />
                 <span className="leading-relaxed">
-                  Opp. Children&apos;s Park, Trunk Road, Nellore, AP 524001
+                  15/02/12, James Garden, Beside Navata Transport, Near Atmakur Bus Stand, Nellore Bazar, AP 524001
                 </span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-turmeric-400 shrink-0" />
-                <a href="tel:+919440285678" className="hover:text-turmeric-300 font-semibold">
-                  +91 94402 85678
+                <a href="tel:+917075649399" className="hover:text-turmeric-300 font-semibold">
+                  +91 70756 49399
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
@@ -171,8 +171,10 @@ export default function Footer() {
               <div className="flex items-start gap-2.5 pt-2 border-t border-forest-900">
                 <Clock className="w-4 h-4 text-turmeric-400 shrink-0 mt-1" />
                 <div className="text-sm space-y-0.5">
-                  <div>Mon – Sat: 9 AM–1 PM &amp; 5–8:30 PM</div>
-                  <div>Sunday: 9:30 AM – 1:00 PM</div>
+                  <div>Mon – Sat: 9:00 AM – 10:00 PM</div>
+                  <div>Sunday: 9:00 AM – 10:30 PM</div>
+                  <div className="text-turmeric-300/90 text-xs">Open 24 Hours on Google Maps</div>
+                  <div className="text-ivory-200/75 text-xs">On-site parking · Cash accepted</div>
                 </div>
               </div>
             </div>

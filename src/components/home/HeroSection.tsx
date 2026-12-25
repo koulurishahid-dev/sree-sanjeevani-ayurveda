@@ -18,12 +18,12 @@ import BotanicalMotif from "@/components/ui/BotanicalMotif";
 export default function HeroSection() {
   const { language, t } = useLanguage();
   const whatsappUrl = buildWhatsAppLink(
-    "919440285678",
-    "Namaste Dr. Jamal Khan, I would like to book an appointment for an Ayurvedic consultation at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore."
+    "917075649399",
+    "Namaste Dr. Khaja Mastan, I would like to book an appointment for an Ayurvedic consultation at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore."
   );
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-forest-900 to-forest-950 text-white py-12 sm:py-16 lg:py-24 border-b border-forest-900">
+    <section className="relative overflow-hidden bg-gradient-to-b from-forest-900 to-forest-950 text-white py-8 sm:py-10 lg:py-12 border-b border-forest-900">
       {/* Subtle 5% opacity leaf & mandala motifs (desktop only for calm drift) */}
       <BotanicalMotif
         variant="mandala"
@@ -35,16 +35,16 @@ export default function HeroSection() {
       />
 
       <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Right Column on Desktop / First on Mobile: Arch-Framed 4:5 Portrait */}
-          <div className="order-1 lg:order-2 lg:col-span-5">
-            <div className="animate-hero-image relative mx-auto max-w-[260px] sm:max-w-sm lg:max-w-none">
-              <div className="relative aspect-[4/5] w-full rounded-t-full rounded-b-2xl overflow-hidden border-2 border-turmeric-400/40 shadow-2xl bg-forest-950">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          {/* Right Column on Desktop / First on Mobile: Arch-Framed Portrait */}
+          <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="animate-hero-image relative w-full max-w-[240px] sm:max-w-[290px] lg:max-w-[340px]">
+              <div className="relative aspect-[4/4.6] w-full rounded-t-full rounded-b-2xl overflow-hidden border-2 border-turmeric-400/40 shadow-2xl bg-forest-950">
                 <Image
                   src="/images/dr-khaja-mastan.png"
                   alt="Dr. Khaja Mastan, B.A.M.S., Authorized Clinic Physician at Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore"
                   fill
-                  sizes="(max-width: 768px) 90vw, (max-width: 1200px) 42vw, 460px"
+                  sizes="(max-width: 768px) 90vw, (max-width: 1200px) 340px, 360px"
                   placeholder="blur"
                   blurDataURL={BLUR_DATA_URL}
                   className="object-cover object-top"
@@ -53,21 +53,21 @@ export default function HeroSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/20 to-transparent" />
 
                 {/* Compact Doctor Overlay */}
-                <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-ivory-300 shadow-card">
-                  <div className="flex items-center justify-between gap-3">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-white/95 backdrop-blur-md p-3 sm:p-3.5 rounded-2xl border border-ivory-300 shadow-card">
+                  <div className="flex items-center justify-between gap-2.5">
                     <div className="min-w-0">
-                      <p className="text-xs text-forest-900 font-semibold uppercase tracking-wider">
+                      <p className="text-[11px] text-forest-900 font-semibold uppercase tracking-wider">
                         Authorized Clinic Physician
                       </p>
-                      <p className="text-base sm:text-lg font-semibold font-heading text-ink-heading truncate">
+                      <p className="text-sm sm:text-base font-semibold font-heading text-ink-heading truncate">
                         Dr. Khaja Mastan, B.A.M.S.
                       </p>
-                      <p className="text-sm text-ink-body truncate">
-                        Practicing Dr. Mohammed Jamal Khan&apos;s Treatments
+                      <p className="text-xs text-ink-body truncate">
+                        Jamal Khan&apos;s treatments also available
                       </p>
                     </div>
-                    <div className="w-10 h-10 rounded-full bg-turmeric-50 border border-turmeric-300 flex items-center justify-center shrink-0">
-                      <ShieldCheck className="w-5 h-5 text-forest-900" />
+                    <div className="w-9 h-9 rounded-full bg-turmeric-50 border border-turmeric-300 flex items-center justify-center shrink-0">
+                      <ShieldCheck className="w-4 h-4 text-forest-900" />
                     </div>
                   </div>
                 </div>
@@ -75,10 +75,10 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Left Column on Desktop / Second on Mobile: Headline, 2-Line Subcopy, 2 CTAs */}
+          {/* Left Column on Desktop / Second on Mobile: Headline, Subcopy, CTAs */}
           <div
             lang={language === "te" ? "te" : "en"}
-            className="order-2 lg:order-1 lg:col-span-7 space-y-5 text-center lg:text-left"
+            className="order-2 lg:order-1 lg:col-span-7 space-y-4 text-center lg:text-left"
           >
             <div
               style={{ animationDelay: "0ms" }}
@@ -103,7 +103,7 @@ export default function HeroSection() {
                 t.hero.subtitle
               ) : (
                 <>
-                  Authorized clinic led by Dr. Khaja Mastan, B.A.M.S., practicing Dr. Mohammed Jamal Khan&apos;s classical treatments and <em className="italic text-turmeric-300">Nadi Pariksha</em> (pulse examination).
+                  Authorized clinic led by Dr. Khaja Mastan, B.A.M.S., specializing in classical Kerala Panchakarma and <em className="italic text-turmeric-300">Nadi Pariksha</em> (pulse examination). Jamal Khan&apos;s treatments are also available in this hospital.
                 </>
               )}
             </p>
@@ -147,7 +147,7 @@ export default function HeroSection() {
 
               <span className="inline-flex items-center gap-1.5 text-ivory-200/85">
                 <MapPin className="w-4 h-4 text-turmeric-400 shrink-0" />
-                <span>Trunk Road, Opp. Children&apos;s Park, Nellore</span>
+                <span>Beside Navata Transport, James Garden, Nellore Bazar</span>
               </span>
             </div>
           </div>

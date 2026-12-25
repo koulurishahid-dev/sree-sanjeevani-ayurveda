@@ -78,7 +78,7 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
       const sessionUser: AdminUserSession = {
         email: demoEmail,
         role: "clinic_manager",
-        name: "Dr. Jamal Khan & Reception",
+        name: "Dr. Khaja Mastan & Reception",
         loginTime: new Date().toISOString(),
       };
       setUser(sessionUser);

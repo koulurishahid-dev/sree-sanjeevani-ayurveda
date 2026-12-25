@@ -35,8 +35,17 @@ export default function VerifiedFeedbackSection() {
               Verified Patient Feedback
             </h2>
             <p className="text-base text-ink-body mt-2">
-              Experiences shared by patients who visited our Nellore clinic.
+              Patients frequently highlight relief from chronic pain, paralysis, and joint mobility issues.
             </p>
+            <a
+              href="https://www.justdial.com/Nellore/Sree-Sanjeevani-Ayurveda-Vaidyalayam-Beside-Navatha-Transport-Nellore-Bazar/9999PX861-X861-220415115613-L3C2_BZDET"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-turmeric-300 text-sm font-semibold text-ink-heading hover:bg-turmeric-50 transition-colors shadow-xs"
+            >
+              <Star className="w-4 h-4 fill-turmeric-500 text-turmeric-500" />
+              <span>4.9 / 5 Rating on Google &amp; Justdial</span>
+            </a>
           </div>
         </Reveal>
 

@@ -6,9 +6,10 @@ const phoneRegex = /^(\+91[\-\s]?)?[0]?(91)?[6789]\d{9}$/;
 export const appointmentBookingSchema = z.object({
   patient_name: z
     .string()
+    .trim()
     .min(2, "Please enter your full name (at least 2 characters)")
     .max(100, "Name cannot exceed 100 characters")
-    .regex(/^[a-zA-Z\s\.]+$/, "Please enter a valid name containing letters only"),
+    .regex(/^[a-zA-Z\s.'-]+$/, "Please enter a valid name containing letters only"),
 
   phone: z
     .string()
@@ -32,8 +33,11 @@ export const appointmentBookingSchema = z.object({
 
   requested_date: z
     .string()
+    .min(1, "Please select an appointment date")
     .refine((dateStr) => {
-      const selected = new Date(dateStr);
+      const [y, m, d] = dateStr.split("-").map(Number);
+      if (!y || !m || !d) return false;
+      const selected = new Date(y, m - 1, d);
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       return selected >= today;

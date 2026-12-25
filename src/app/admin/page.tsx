@@ -71,7 +71,7 @@ export default function AdminDashboardPage() {
             Clinical Operations Dashboard
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-white mt-1">
-            Welcome, Dr. Jamal Khan & Reception Desk
+            Welcome, Dr. Khaja Mastan & Reception Desk
           </h2>
           <p className="text-xs sm:text-sm text-emerald-100/90 mt-1">
             Real-time appointment schedule, capacity monitor, and content management for Nellore Clinic.
