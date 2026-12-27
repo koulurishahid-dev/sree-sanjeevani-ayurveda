@@ -1,470 +1,506 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
+import Link from "next/link";
 import {
+  Phone,
+  Plus,
+  CheckCircle2,
+  UserCheck,
+  UserX,
+  XCircle,
+  Search,
+  Settings,
+  X,
   Calendar,
   Clock,
-  Search,
-  Filter,
-  CheckCircle2,
-  XCircle,
-  CalendarDays,
-  FileText,
-  Phone,
-  Mail,
-  User,
-  MessageCircle,
-  Printer,
-  Edit3,
-  X,
-  AlertCircle,
-  ChevronDown,
 } from "lucide-react";
-import { AppointmentRequest, AppointmentStatus } from "@/lib/types";
+import {
+  AppointmentRequest,
+  AppointmentStatus,
+  BookingSource,
+  ClinicHoliday,
+  ClinicOpeningHours,
+  ProblemChip,
+} from "@/lib/types";
 import { clinicStore } from "@/lib/store";
-import { formatDate, formatCurrency, buildWhatsAppLink, STANDARD_TIME_SLOTS } from "@/lib/utils";
+import { formatDate, toLocalDateString, getTimeSlotsForDate } from "@/lib/utils";
+
+const PROBLEM_OPTIONS: ProblemChip[] = [
+  "Back pain",
+  "Knee pain",
+  "Paralysis",
+  "Stress/Sleep",
+  "Other",
+];
+
+const STATUS_STYLE: Record<string, string> = {
+  booked: "bg-forest-50 text-forest-900 border-forest-200",
+  pending: "bg-turmeric-50 text-ink-heading border-turmeric-300",
+  confirmed: "bg-forest-50 text-forest-900 border-forest-200",
+  rescheduled: "bg-turmeric-50 text-ink-heading border-turmeric-300",
+  arrived: "bg-sky-50 text-sky-900 border-sky-200",
+  completed: "bg-emerald-100 text-emerald-900 border-emerald-300",
+  no_show: "bg-amber-50 text-amber-900 border-amber-300",
+  cancelled: "bg-rose-50 text-rose-800 border-rose-200",
+};
 
 export default function AdminAppointmentsPage() {
+  const todayStr = useMemo(() => toLocalDateString(new Date()), []);
+  const tomorrowStr = useMemo(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return toLocalDateString(d);
+  }, []);
+
   const [appointments, setAppointments] = useState<AppointmentRequest[]>([]);
-  const [filtered, setFiltered] = useState<AppointmentRequest[]>([]);
-  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [openingHours, setOpeningHours] = useState<ClinicOpeningHours[]>([]);
+  const [holidays, setHolidays] = useState<ClinicHoliday[]>([]);
+
+  const [dayTab, setDayTab] = useState<"today" | "tomorrow" | "all">("today");
   const [searchQuery, setSearchQuery] = useState("");
-  const [dateFilter, setDateFilter] = useState("");
-  const [selectedAppointment, setSelectedAppointment] = useState<AppointmentRequest | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
 
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalAction, setModalAction] = useState<"confirm" | "reschedule" | "cancel" | "notes">("confirm");
-  const [adminNotes, setAdminNotes] = useState("");
-  const [rescheduleDate, setRescheduleDate] = useState("");
-  const [rescheduleSlot, setRescheduleSlot] = useState("");
-  const [loadingAction, setLoadingAction] = useState(false);
+  // 3-tap Walk-in / Phone booking modal
+  const [quickOpen, setQuickOpen] = useState(false);
+  const [quickDate, setQuickDate] = useState(todayStr);
+  const [quickSlot, setQuickSlot] = useState("");
+  const [quickName, setQuickName] = useState("");
+  const [quickPhone, setQuickPhone] = useState("");
+  const [quickProblem, setQuickProblem] = useState<ProblemChip | undefined>(undefined);
+  const [quickSource, setQuickSource] = useState<BookingSource>("walk_in");
+  const [quickError, setQuickError] = useState<string | null>(null);
+  const [quickSaving, setQuickSaving] = useState(false);
 
-  const loadAppointments = async () => {
-    const data = await clinicStore.getAppointments();
-    setAppointments(data);
-  };
-
-  useEffect(() => {
-    loadAppointments();
+  const loadAll = useCallback(async () => {
+    const [apts, hrs, hols] = await Promise.all([
+      clinicStore.getAppointments(),
+      clinicStore.getOpeningHours(),
+      clinicStore.getHolidays(),
+    ]);
+    setAppointments(apts);
+    setOpeningHours(hrs);
+    setHolidays(hols);
   }, []);
 
   useEffect(() => {
-    let result = appointments;
-
-    if (statusFilter !== "all") {
-      result = result.filter((a) => a.status === statusFilter);
+    loadAll();
+    const onSync = () => loadAll();
+    window.addEventListener("storage", onSync);
+    window.addEventListener("ssav_booking_sync", onSync);
+    let ch: BroadcastChannel | null = null;
+    if ("BroadcastChannel" in window) {
+      ch = new BroadcastChannel("ssav_booking_sync");
+      ch.onmessage = () => loadAll();
     }
+    return () => {
+      window.removeEventListener("storage", onSync);
+      window.removeEventListener("ssav_booking_sync", onSync);
+      ch?.close();
+    };
+  }, [loadAll]);
 
-    if (dateFilter) {
-      result = result.filter((a) => a.requested_date === dateFilter);
-    }
+  const filteredList = useMemo(() => {
+    let list = appointments;
+    if (dayTab === "today") list = list.filter((a) => a.requested_date === todayStr);
+    else if (dayTab === "tomorrow") list = list.filter((a) => a.requested_date === tomorrowStr);
 
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
-      result = result.filter(
+      list = list.filter(
         (a) =>
-          a.reference_no.toLowerCase().includes(q) ||
           a.patient_name.toLowerCase().includes(q) ||
           a.phone.includes(q) ||
-          (a.service_name && a.service_name.toLowerCase().includes(q))
+          a.reference_no.toLowerCase().includes(q) ||
+          (a.problem_chip && a.problem_chip.toLowerCase().includes(q))
       );
     }
 
-    setFiltered(result);
-  }, [appointments, statusFilter, dateFilter, searchQuery]);
+    return [...list].sort((a, b) => {
+      if (a.requested_date !== b.requested_date) {
+        return a.requested_date.localeCompare(b.requested_date);
+      }
+      return a.requested_time_slot.localeCompare(b.requested_time_slot);
+    });
+  }, [appointments, dayTab, searchQuery, todayStr, tomorrowStr]);
 
-  const openActionModal = (
-    apt: AppointmentRequest,
-    action: "confirm" | "reschedule" | "cancel" | "notes"
-  ) => {
-    setSelectedAppointment(apt);
-    setModalAction(action);
-    setAdminNotes(apt.admin_notes || "");
-    setRescheduleDate(apt.requested_date);
-    setRescheduleSlot(apt.requested_time_slot);
-    setModalOpen(true);
-  };
+  const todayStats = useMemo(() => {
+    const todays = appointments.filter((a) => a.requested_date === todayStr);
+    return {
+      total: todays.filter((a) => a.status !== "cancelled").length,
+      arrived: todays.filter((a) => a.status === "arrived").length,
+      completed: todays.filter((a) => a.status === "completed").length,
+      noShow: todays.filter((a) => a.status === "no_show").length,
+    };
+  }, [appointments, todayStr]);
 
-  const handleExecuteAction = async () => {
-    if (!selectedAppointment) return;
-    setLoadingAction(true);
-
-    let newStatus: AppointmentStatus = selectedAppointment.status;
-    let rDate: string | undefined = undefined;
-    let rSlot: string | undefined = undefined;
-
-    if (modalAction === "confirm") {
-      newStatus = "confirmed";
-    } else if (modalAction === "cancel") {
-      newStatus = "cancelled";
-    } else if (modalAction === "reschedule") {
-      newStatus = "rescheduled";
-      rDate = rescheduleDate;
-      rSlot = rescheduleSlot;
-    }
-
-    await clinicStore.updateAppointmentStatus(
-      selectedAppointment.id,
-      newStatus,
-      adminNotes,
-      rDate,
-      rSlot
+  const quickFreeSlots = useMemo(() => {
+    if (holidays.some((h) => h.holiday_date === quickDate)) return [];
+    const [y, m, d] = quickDate.split("-").map(Number);
+    const dow = y && m && d ? new Date(y, m - 1, d).getDay() : 1;
+    const schedule = openingHours.find((h) => h.day_of_week === dow) || null;
+    const slots = getTimeSlotsForDate(quickDate, schedule);
+    return slots.filter(
+      (s) =>
+        !appointments.some(
+          (a) =>
+            a.requested_date === quickDate &&
+            a.requested_time_slot === s.label &&
+            a.status !== "cancelled"
+        )
     );
+  }, [quickDate, appointments, openingHours, holidays]);
 
-    setLoadingAction(false);
-    setModalOpen(false);
-    loadAppointments();
+  useEffect(() => {
+    if (quickOpen && quickFreeSlots.length > 0 && !quickFreeSlots.some((s) => s.label === quickSlot)) {
+      setQuickSlot(quickFreeSlots[0].label);
+    }
+  }, [quickOpen, quickFreeSlots, quickSlot]);
+
+  const setStatus = async (id: string, status: AppointmentStatus) => {
+    setBusyId(id);
+    await clinicStore.updateAppointmentStatus(id, status);
+    await loadAll();
+    setBusyId(null);
   };
 
-  const statuses = [
-    { id: "all", label: "All Requests", count: appointments.length },
-    { id: "pending", label: "Pending", count: appointments.filter((a) => a.status === "pending").length },
-    { id: "confirmed", label: "Confirmed", count: appointments.filter((a) => a.status === "confirmed").length },
-    { id: "rescheduled", label: "Rescheduled", count: appointments.filter((a) => a.status === "rescheduled").length },
-    { id: "cancelled", label: "Cancelled", count: appointments.filter((a) => a.status === "cancelled").length },
-  ];
+  const handleQuickAdd = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setQuickError(null);
+    if (!quickSlot) {
+      setQuickError("No free slot selected.");
+      return;
+    }
+    if (quickName.trim().length < 2 || quickPhone.replace(/\D/g, "").length < 10) {
+      setQuickError("Enter patient name and 10-digit mobile number.");
+      return;
+    }
+    setQuickSaving(true);
+    const res = await clinicStore.createAppointment({
+      patient_name: quickName.trim(),
+      phone: quickPhone.trim(),
+      requested_date: quickDate,
+      requested_time_slot: quickSlot,
+      service_id: "consultation",
+      service_name: quickProblem || "Ayurvedic Consultation",
+      problem_chip: quickProblem,
+      source: quickSource,
+      consultation_mode: "in_clinic",
+      consent_obtained: true,
+    });
+    setQuickSaving(false);
+    if (!res.success) {
+      setQuickError(res.error || "Could not add booking.");
+      return;
+    }
+    setQuickOpen(false);
+    setQuickName("");
+    setQuickPhone("");
+    setQuickProblem(undefined);
+    await loadAll();
+  };
 
   return (
     <div className="space-y-6">
-      {/* Title */}
+      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-extrabold font-heading text-forest-950">
-            Appointments & Slot Management
+          <h2 className="text-2xl font-bold font-heading text-ink-heading">
+            Today&apos;s Appointments
           </h2>
-          <p className="text-xs text-forest-700 mt-1">
-            Review patient requests, prevent double-bookings, reschedule slots, and notify patients.
+          <p className="text-xs text-ink-body mt-0.5">
+            Live connected dashboard · One-tap status updates · Cancelled slots reopen automatically
           </p>
         </div>
-
-        <button
-          onClick={() => window.print()}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-emerald-200 text-forest-900 text-xs font-bold hover:bg-forest-50 transition-colors shadow-xs self-start sm:self-auto"
-        >
-          <Printer className="w-4 h-4 text-emerald-600" />
-          <span>Print Schedule</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              setQuickDate(dayTab === "tomorrow" ? tomorrowStr : todayStr);
+              setQuickError(null);
+              setQuickOpen(true);
+            }}
+            className="min-h-[44px] px-4 rounded-full bg-forest-900 hover:bg-forest-950 text-white font-semibold text-sm inline-flex items-center gap-2 shadow-emerald"
+          >
+            <Plus className="w-4 h-4 text-turmeric-400" />
+            <span>Add Walk-in / Phone</span>
+          </button>
+          <Link
+            href="/admin/settings"
+            className="min-h-[44px] px-4 rounded-full bg-white hover:bg-ivory-100 text-ink-heading border border-ivory-300 font-semibold text-sm inline-flex items-center gap-2"
+          >
+            <Settings className="w-4 h-4 text-forest-900" />
+            <span>Hours &amp; Holidays</span>
+          </Link>
+        </div>
       </div>
 
-      {/* Filter Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-        {statuses.map((s) => (
-          <button
-            key={s.id}
-            onClick={() => setStatusFilter(s.id)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 ${
-              statusFilter === s.id
-                ? "bg-emerald-600 text-white shadow-emerald"
-                : "bg-white text-forest-900 border border-emerald-100 hover:bg-forest-50"
-            }`}
-          >
-            <span>{s.label}</span>
-            <span
-              className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
-                statusFilter === s.id ? "bg-emerald-700 text-white" : "bg-emerald-50 text-emerald-900"
+      {/* Today Quick Stats */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="bg-white rounded-card border border-ivory-300 p-4">
+          <div className="text-xs text-ink-body font-medium">Today Active</div>
+          <div className="text-2xl font-bold text-ink-heading mt-0.5">{todayStats.total}</div>
+        </div>
+        <div className="bg-white rounded-card border border-ivory-300 p-4">
+          <div className="text-xs text-sky-800 font-medium">Arrived</div>
+          <div className="text-2xl font-bold text-sky-900 mt-0.5">{todayStats.arrived}</div>
+        </div>
+        <div className="bg-white rounded-card border border-ivory-300 p-4">
+          <div className="text-xs text-emerald-800 font-medium">Completed</div>
+          <div className="text-2xl font-bold text-emerald-900 mt-0.5">{todayStats.completed}</div>
+        </div>
+        <div className="bg-white rounded-card border border-ivory-300 p-4">
+          <div className="text-xs text-amber-800 font-medium">No-show</div>
+          <div className="text-2xl font-bold text-amber-900 mt-0.5">{todayStats.noShow}</div>
+        </div>
+      </div>
+
+      {/* Day Tabs & Search */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="inline-flex rounded-full bg-white border border-ivory-300 p-1 text-sm font-semibold">
+          {(["today", "tomorrow", "all"] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setDayTab(tab)}
+              className={`px-4 py-1.5 rounded-full capitalize transition-colors ${
+                dayTab === tab ? "bg-forest-900 text-white" : "text-ink-body hover:text-ink-heading"
               }`}
             >
-              {s.count}
-            </span>
-          </button>
-        ))}
-      </div>
+              {tab}
+            </button>
+          ))}
+        </div>
 
-      {/* Search and Date Filter Row */}
-      <div className="bg-white p-4 rounded-2xl border border-emerald-100 shadow-card grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-        <div className="sm:col-span-8 relative">
-          <Search className="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <div className="relative w-full sm:w-72">
+          <Search className="w-4 h-4 text-ink-body absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Search by Reference (SSAV-...), Patient Name, or Phone..."
+            placeholder="Search name, phone, ID..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-emerald-200 bg-white text-forest-950 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="w-full min-h-[42px] pl-10 pr-3 rounded-full border border-ivory-300 bg-white text-sm text-ink-heading focus:ring-2 focus:ring-forest-500"
           />
-        </div>
-
-        <div className="sm:col-span-4 flex items-center gap-2">
-          <input
-            type="date"
-            value={dateFilter}
-            onChange={(e) => setDateFilter(e.target.value)}
-            className="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 bg-white text-forest-950 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          />
-          {dateFilter && (
-            <button
-              onClick={() => setDateFilter("")}
-              className="text-xs text-rose-600 font-bold px-2 whitespace-nowrap"
-            >
-              Clear
-            </button>
-          )}
         </div>
       </div>
 
-      {/* Appointments List / Table */}
-      <div className="bg-white rounded-3xl border-2 border-emerald-100 shadow-card overflow-hidden">
-        {filtered.length === 0 ? (
-          <div className="text-center py-16 text-forest-700 text-xs font-bold">
-            No appointment records found matching the current filters.
+      {/* Appointment List */}
+      <div className="space-y-3">
+        {filteredList.length === 0 ? (
+          <div className="bg-white rounded-card border border-ivory-300 p-10 text-center text-sm text-ink-body">
+            No appointments found for this view. Tap <strong>Add Walk-in / Phone</strong> to add one in 3 taps.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-forest-950">
-              <thead className="bg-forest-50/70 border-b border-emerald-100 uppercase tracking-wider text-[11px] text-forest-900 font-bold">
-                <tr>
-                  <th className="px-5 py-4">Reference & Patient</th>
-                  <th className="px-4 py-4">Service</th>
-                  <th className="px-4 py-4">Date & Slot</th>
-                  <th className="px-4 py-4">Status</th>
-                  <th className="px-4 py-4">Notes / Patient Message</th>
-                  <th className="px-5 py-4 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-emerald-50">
-                {filtered.map((apt) => {
-                  const whatsappUrl = buildWhatsAppLink(
-                    apt.phone,
-                    `Namaste ${apt.patient_name}, this is Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore regarding appointment ref #${apt.reference_no} for ${apt.service_name} on ${formatDate(apt.requested_date)} at ${apt.requested_time_slot}.`
-                  );
+          filteredList.map((apt) => {
+            const busy = busyId === apt.id;
+            const statusClass = STATUS_STYLE[apt.status] || STATUS_STYLE.booked;
+            return (
+              <div
+                key={apt.id}
+                className="bg-white rounded-card border border-ivory-300 p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 min-w-0">
+                  <div className="shrink-0 sm:w-40">
+                    <div className="text-sm font-bold text-forest-900 flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>{apt.requested_time_slot.replace(" - ", "–")}</span>
+                    </div>
+                    {dayTab === "all" && (
+                      <div className="text-xs text-ink-body flex items-center gap-1 mt-0.5">
+                        <Calendar className="w-3 h-3" />
+                        {formatDate(apt.requested_date)}
+                      </div>
+                    )}
+                    <div className="text-[11px] font-mono text-ink-body mt-0.5">
+                      {apt.reference_no}
+                    </div>
+                  </div>
 
-                  return (
-                    <tr key={apt.id} className="hover:bg-forest-50/40 transition-colors">
-                      {/* Patient info */}
-                      <td className="px-5 py-4 align-top">
-                        <div className="font-bold text-sm text-forest-950">
-                          {apt.patient_name}
-                        </div>
-                        <div className="font-mono text-[11px] text-emerald-800 font-bold">
-                          #{apt.reference_no}
-                        </div>
-                        <div className="text-forest-700 mt-1 flex items-center gap-1 font-medium">
-                          <Phone className="w-3 h-3 text-emerald-600" />
-                          <span>{apt.phone}</span>
-                        </div>
-                        {apt.email && (
-                          <div className="text-forest-600 text-[10px] truncate max-w-[150px]">
-                            {apt.email}
-                          </div>
-                        )}
-                      </td>
-
-                      {/* Service */}
-                      <td className="px-4 py-4 align-top">
-                        <div className="font-bold text-forest-950">
-                          {apt.service_name}
-                        </div>
-                        {apt.consultation_mode === "online_video" ? (
-                          <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-turmeric-100 text-earth-800 border border-turmeric-300 text-[10px] font-bold">
-                            Online • {apt.online_platform || "Google Meet"}
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-forest-50 text-forest-700 border border-forest-200 text-[10px] font-semibold">
-                            In-Clinic
-                          </span>
-                        )}
-                      </td>
-
-                      {/* Date & Time */}
-                      <td className="px-4 py-4 align-top whitespace-nowrap">
-                        <div className="font-bold text-forest-950">
-                          {formatDate(apt.requested_date)}
-                        </div>
-                        <div className="text-emerald-800 font-semibold">
-                          {apt.requested_time_slot}
-                        </div>
-                      </td>
-
-                      {/* Status */}
-                      <td className="px-4 py-4 align-top">
-                        <span
-                          className={`inline-block px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase ${
-                            apt.status === "confirmed"
-                              ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
-                              : apt.status === "pending"
-                              ? "bg-amber-100 text-amber-900 border border-amber-300"
-                              : apt.status === "rescheduled"
-                              ? "bg-blue-100 text-blue-900 border border-blue-300"
-                              : "bg-rose-100 text-rose-900 border border-rose-300"
-                          }`}
-                        >
-                          {apt.status}
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-base font-semibold text-ink-heading truncate">
+                        {apt.patient_name}
+                      </span>
+                      <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border capitalize ${statusClass}`}>
+                        {apt.status.replace("_", " ")}
+                      </span>
+                      {apt.source && apt.source !== "online" && (
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-ivory-100 border border-ivory-300 text-ink-body capitalize">
+                          {apt.source.replace("_", "-")}
                         </span>
-                      </td>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-body">
+                      <span className="font-medium text-ink-heading">{apt.phone}</span>
+                      <span>{apt.problem_chip || apt.service_name || "Consultation"}</span>
+                    </div>
+                  </div>
+                </div>
 
-                      {/* Message / Notes */}
-                      <td className="px-4 py-4 align-top max-w-xs">
-                        {apt.non_sensitive_message && (
-                          <div className="text-forest-800 italic text-[11px] bg-forest-50 p-2 rounded-xl border border-emerald-100 mb-1">
-                            &ldquo;{apt.non_sensitive_message}&rdquo;
-                          </div>
-                        )}
-                        {apt.admin_notes ? (
-                          <div className="text-forest-950 text-[11px] font-medium bg-emerald-50 p-1.5 rounded-lg border border-emerald-200">
-                            <strong>Admin Note:</strong> {apt.admin_notes}
-                          </div>
-                        ) : (
-                          <button
-                            onClick={() => openActionModal(apt, "notes")}
-                            className="text-[11px] text-emerald-700 hover:text-emerald-900 font-bold underline"
-                          >
-                            + Add note
-                          </button>
-                        )}
-                      </td>
-
-                      {/* Actions */}
-                      <td className="px-5 py-4 align-top text-right">
-                        <div className="flex items-center justify-end gap-1.5">
-                          {/* WhatsApp shortcut */}
-                          <a
-                            href={whatsappUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition-colors"
-                            title="Chat with Patient"
-                          >
-                            <MessageCircle className="w-3.5 h-3.5" />
-                          </a>
-
-                          {/* Confirm */}
-                          {apt.status !== "confirmed" && (
-                            <button
-                              onClick={() => openActionModal(apt, "confirm")}
-                              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-xs transition-colors"
-                            >
-                              Confirm
-                            </button>
-                          )}
-
-                          {/* Reschedule */}
-                          <button
-                            onClick={() => openActionModal(apt, "reschedule")}
-                            className="px-2.5 py-1 rounded-lg bg-forest-50 hover:bg-forest-100 text-forest-950 border border-emerald-200 font-bold text-[11px] transition-colors"
-                          >
-                            Reschedule
-                          </button>
-
-                          {/* Cancel */}
-                          {apt.status !== "cancelled" && (
-                            <button
-                              onClick={() => openActionModal(apt, "cancel")}
-                              className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] transition-colors"
-                            >
-                              Cancel
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                {/* One-Tap Staff Actions */}
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => setStatus(apt.id, "arrived")}
+                    className="min-h-[38px] px-3 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-semibold inline-flex items-center gap-1"
+                  >
+                    <UserCheck className="w-3.5 h-3.5" />
+                    <span>Arrived</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => setStatus(apt.id, "completed")}
+                    className="min-h-[38px] px-3 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-semibold inline-flex items-center gap-1"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Completed</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => setStatus(apt.id, "no_show")}
+                    className="min-h-[38px] px-3 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold inline-flex items-center gap-1"
+                  >
+                    <UserX className="w-3.5 h-3.5" />
+                    <span>No-show</span>
+                  </button>
+                  <a
+                    href={`tel:${apt.phone.replace(/\s+/g, "")}`}
+                    className="min-h-[38px] px-3 rounded-full bg-forest-900 hover:bg-forest-950 text-white text-xs font-semibold inline-flex items-center gap-1"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-turmeric-400" />
+                    <span>Call</span>
+                  </a>
+                  {apt.status !== "cancelled" && (
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => setStatus(apt.id, "cancelled")}
+                      className="min-h-[38px] px-2.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-semibold inline-flex items-center gap-1"
+                      title="Cancel and reopen slot"
+                    >
+                      <XCircle className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })
         )}
       </div>
 
-      {/* Action / Reschedule Modal */}
-      {modalOpen && selectedAppointment && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-emerald-100 shadow-2xl space-y-5 animate-fadeIn">
-            <div className="flex items-center justify-between pb-3 border-b border-emerald-100">
-              <h3 className="text-lg font-extrabold font-heading text-forest-950 capitalize">
-                {modalAction === "confirm"
-                  ? "Confirm Appointment Slot"
-                  : modalAction === "reschedule"
-                  ? "Reschedule Appointment"
-                  : modalAction === "cancel"
-                  ? "Cancel Appointment"
-                  : "Update Administrative Notes"}
+      {/* 3-Tap Walk-In / Phone Booking Modal */}
+      {quickOpen && (
+        <div className="fixed inset-0 z-50 bg-forest-950/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-card border border-ivory-300 shadow-2xl w-full max-w-md p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-ivory-200">
+              <h3 className="text-xl font-heading font-semibold text-ink-heading">
+                Add Walk-in / Phone Booking
               </h3>
               <button
-                onClick={() => setModalOpen(false)}
-                className="p-1 rounded-lg hover:bg-forest-50 text-forest-700"
+                type="button"
+                onClick={() => setQuickOpen(false)}
+                className="p-1.5 rounded-full hover:bg-ivory-100 text-ink-body"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="text-xs text-forest-800 space-y-1">
-              <div>
-                <strong>Patient:</strong> {selectedAppointment.patient_name} ({selectedAppointment.phone})
-              </div>
-              <div>
-                <strong>Service:</strong> {selectedAppointment.service_name}
-              </div>
-              <div>
-                <strong>Reference:</strong> {selectedAppointment.reference_no}
-              </div>
-            </div>
-
-            {/* Reschedule Fields */}
-            {modalAction === "reschedule" && (
-              <div className="space-y-3 pt-2">
-                <div>
-                  <label className="block text-xs font-bold text-forest-950 mb-1">
-                    New Appointment Date:
-                  </label>
-                  <input
-                    type="date"
-                    min={new Date().toISOString().split("T")[0]}
-                    value={rescheduleDate}
-                    onChange={(e) => setRescheduleDate(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 bg-white"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-forest-950 mb-1">
-                    New Time Slot:
-                  </label>
-                  <select
-                    value={rescheduleSlot}
-                    onChange={(e) => setRescheduleSlot(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 bg-white"
-                  >
-                    {STANDARD_TIME_SLOTS.map((slot) => (
-                      <option key={slot} value={slot}>
-                        {slot}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+            {quickError && (
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900">
+                {quickError}
               </div>
             )}
 
-            {/* Admin Notes */}
-            <div>
-              <label className="block text-xs font-bold text-forest-950 mb-1">
-                Admin Notes (Internal / Patient advice record):
-              </label>
-              <textarea
-                rows={3}
-                placeholder="e.g. Confirmed with patient over phone. Advised to arrive 10 min early."
-                value={adminNotes}
-                onChange={(e) => setAdminNotes(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 bg-white text-forest-950"
-              />
-            </div>
+            <form onSubmit={handleQuickAdd} className="space-y-3.5">
+              <div className="grid grid-cols-2 gap-2">
+                {(["walk_in", "phone"] as BookingSource[]).map((src) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setQuickSource(src)}
+                    className={`min-h-[40px] rounded-xl border text-xs font-semibold capitalize ${
+                      quickSource === src
+                        ? "bg-forest-900 text-white border-forest-900"
+                        : "bg-ivory-100 text-ink-heading border-ivory-300"
+                    }`}
+                  >
+                    {src.replace("_", "-")}
+                  </button>
+                ))}
+              </div>
 
-            {/* Actions */}
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-emerald-100">
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="date"
+                  min={todayStr}
+                  value={quickDate}
+                  onChange={(e) => e.target.value && setQuickDate(e.target.value)}
+                  className="min-h-[42px] px-3 rounded-xl border border-ivory-300 bg-ivory-100/50 text-sm text-ink-heading"
+                />
+                <select
+                  value={quickSlot}
+                  onChange={(e) => setQuickSlot(e.target.value)}
+                  className="min-h-[42px] px-2 rounded-xl border border-ivory-300 bg-ivory-100/50 text-xs font-semibold text-ink-heading"
+                >
+                  {quickFreeSlots.length === 0 ? (
+                    <option value="">No free slots</option>
+                  ) : (
+                    quickFreeSlots.map((s) => (
+                      <option key={s.label} value={s.label}>
+                        {s.label}
+                      </option>
+                    ))
+                  )}
+                </select>
+              </div>
+
+              <input
+                type="text"
+                required
+                placeholder="Patient name *"
+                value={quickName}
+                onChange={(e) => setQuickName(e.target.value)}
+                className="w-full min-h-[44px] px-3.5 rounded-xl border border-ivory-300 bg-ivory-100/50 text-sm text-ink-heading"
+              />
+
+              <input
+                type="tel"
+                required
+                inputMode="numeric"
+                placeholder="10-digit mobile *"
+                value={quickPhone}
+                onChange={(e) => setQuickPhone(e.target.value)}
+                className="w-full min-h-[44px] px-3.5 rounded-xl border border-ivory-300 bg-ivory-100/50 text-sm text-ink-heading"
+              />
+
+              <div className="flex flex-wrap gap-1.5">
+                {PROBLEM_OPTIONS.map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => setQuickProblem(quickProblem === p ? undefined : p)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border ${
+                      quickProblem === p
+                        ? "bg-turmeric-500 text-forest-950 border-turmeric-600 font-semibold"
+                        : "bg-white text-ink-body border-ivory-300"
+                    }`}
+                  >
+                    {p}
+                  </button>
+                ))}
+              </div>
+
               <button
-                type="button"
-                onClick={() => setModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-900 text-xs font-bold"
+                type="submit"
+                disabled={quickSaving || !quickSlot}
+                className="w-full min-h-[48px] rounded-full bg-forest-900 hover:bg-forest-950 text-white font-semibold text-sm disabled:opacity-50"
               >
-                Close
+                {quickSaving ? "Saving..." : "Save Booking"}
               </button>
-              <button
-                type="button"
-                disabled={loadingAction}
-                onClick={handleExecuteAction}
-                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-emerald"
-              >
-                {loadingAction ? "Updating..." : "Save & Update"}
-              </button>
-            </div>
+            </form>
           </div>
         </div>
       )}

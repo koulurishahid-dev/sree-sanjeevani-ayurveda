@@ -26,7 +26,7 @@ export default function DoctorIntro() {
               Dr. Khaja Mastan, B.A.M.S.
             </h2>
             <p className="text-base text-ink-body mt-2">
-              Authorized physician in Nellore providing classical Ayurvedic &amp; Kerala Panchakarma care. <span className="text-ink-heading font-medium">Jamal Khan&apos;s treatments are also available in this hospital.</span>
+              Authorized physician in Nellore providing classical Ayurvedic &amp; Keraliya Panchakarma care. <span className="text-ink-heading font-medium">Jamal Khan&apos;s treatments are also available in this hospital.</span>
             </p>
           </div>
         </Reveal>
@@ -69,7 +69,7 @@ export default function DoctorIntro() {
                   </div>
                   <div className="flex items-start gap-2">
                     <Award className="w-4 h-4 text-turmeric-600 shrink-0 mt-1" />
-                    <span>Consultations, Nadi Pariksha &amp; Kerala Panchakarma care. Jamal Khan&apos;s treatments are also available in this hospital.</span>
+                    <span>Consultations, Nadi Pariksha &amp; Keraliya Panchakarma care. Jamal Khan&apos;s treatments are also available in this hospital.</span>
                   </div>
                 </div>
               </div>
@@ -93,7 +93,7 @@ export default function DoctorIntro() {
             <div className="p-5 rounded-card bg-white border border-ivory-300 shadow-xs space-y-1.5">
               <div className="font-semibold text-base text-ink-heading flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-turmeric-600 shrink-0" />
-                <span>Kerala Panchakarma</span>
+                <span>Keraliya Panchakarma</span>
               </div>
               <p className="text-sm text-ink-body line-clamp-2">
                 Shirodhara, Kizhi, and Kati Vasti performed following classical methods.

@@ -4,11 +4,11 @@ export const initialServices: Service[] = [
   {
     id: "srv-1",
     slug: "kerala-panchakarma-chikitsa",
-    title_en: "Kerala Panchakarma Chikitsa",
+    title_en: "Keraliya Panchakarma Chikitsa",
     title_te: "కేరళ పంచకర్మ చికిత్స",
     summary_en: "Authentic five-fold Ayurvedic bio-cleansing protocol tailored to individual prakriti (constitution) and doshic imbalances.",
     summary_te: "శరీర విష పదార్థాలను శుద్ధి చేసి సహజ ఆరోగ్యాన్ని పునరుద్ధరించే ప్రామాణిక కేరళ పంచకర్మ విధానం.",
-    description_en: "Panchakarma is the crowning jewel of classical Ayurvedic medicine. At Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, under the direct medical guidance of Dr. Khaja Mastan, treatments adhere faithfully to traditional Kerala methods. The protocol comprises Purvakarma (preparatory oleation and fomentation), Pradhanakarma (the core purification procedures tailored to clinical needs), and Paschatkarma (gradual dietary reintegration and lifestyle advice). Each procedure is conducted with patient safety and individual constitution as the foremost priority.",
+    description_en: "Panchakarma is the crowning jewel of classical Ayurvedic medicine. At Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, under the direct medical guidance of Dr. Khaja Mastan, treatments adhere faithfully to traditional Keraliya methods. The protocol comprises Purvakarma (preparatory oleation and fomentation), Pradhanakarma (the core purification procedures tailored to clinical needs), and Paschatkarma (gradual dietary reintegration and lifestyle advice). Each procedure is conducted with patient safety and individual constitution as the foremost priority.",
     description_te: "పంచకర్మ ఆయుర్వేదంలో అత్యంత ప్రాముఖ్యమైన శోధన చికిత్స. నెల్లూరులోని శ్రీ సంజీవని ఆయుర్వేద వైద్యాలయంలో డాక్టర్ ఖాజా మస్తాన్ గారి పర్యవేక్షణలో సాంప్రదాయ కేరళ పద్ధతులలో శరీర అంతర్గత శుద్ధి మరియు పునరుజ్జీవన చికిత్సలు అందించబడతాయి.",
     indications: [
       "Chronic joint stiffness and muscular pain",
@@ -77,7 +77,7 @@ export const initialServices: Service[] = [
     title_te: "కిళి చికిత్స (మూలికా పొట్లాల కాపడం)",
     summary_en: "Application of warm poultices packed with medicinal leaves and therapeutic powders fried in herbal oils.",
     summary_te: "వేడి మూలికా పొట్లాలతో కీళ్ల నొప్పులు మరియు వెన్నునొప్పి నివారణ చికిత్స.",
-    description_en: "Kizhi is a celebrated Kerala specialty where fresh medicinal leaves (Elakizhi) or crushed herbal powders (Podikizhi) are bound into cotton potlis, dipped in warm medicated oils, and rhythmically applied to the afflicted body areas. The simultaneous heat and herbal penetration alleviate deep inflammation, dissolve swelling, and relieve intense nerve and muscular discomfort.",
+    description_en: "Kizhi is a celebrated Keraliya specialty where fresh medicinal leaves (Elakizhi) or crushed herbal powders (Podikizhi) are bound into cotton potlis, dipped in warm medicated oils, and rhythmically applied to the afflicted body areas. The simultaneous heat and herbal penetration alleviate deep inflammation, dissolve swelling, and relieve intense nerve and muscular discomfort.",
     description_te: "ఆయుర్వేద ఆకులు మరియు చూర్ణాలను ప్రత్యేక వస్త్రంలో కట్టి, వేడి నూనెలో ముంచి శరీర నొప్పులు ఉన్న చోట కాపడం పెట్టే విధానం. మెడ, నడుము మరియు కీళ్ల నొప్పులకు తక్షణ ఉపశమనం ఇస్తుంది.",
     indications: [
       "Lumbar & cervical spondylosis",
@@ -143,9 +143,9 @@ export const initialServices: Service[] = [
     slug: "njavara-kizhi-and-pizhichil",
     title_en: "Njavara Kizhi & Pizhichil (Neuro & Rasayana Care)",
     title_te: "నవర కిళి & పిళిచిల్ (నాడీ మరియు పునరుజ్జీవన చికిత్స)",
-    summary_en: "Classical Kerala nourishing therapies using medicated rice boluses and warm oil streams to support neurological and muscular strength.",
+    summary_en: "Classical Keraliya nourishing therapies using medicated rice boluses and warm oil streams to support neurological and muscular strength.",
     summary_te: "నాడీ బలహీనత, కండరాల బలోపేతం మరియు శారీరక పునరుత్తేజం కోసం సాంప్రదాయ కేరళ చికిత్సలు.",
-    description_en: "Njavara Kizhi (Shashtika Shali Pinda Swedana) uses boluses of medicinal Njavara rice cooked in milk and Bala decoction, while Pizhichil combines continuous warm oil bath with gentle rhythmic massage. Together, these classical Kerala therapies nourish depleted tissues (Dhatus), support post-paralysis and neurological recovery, and promote overall Rasayana rejuvenation.",
+    description_en: "Njavara Kizhi (Shashtika Shali Pinda Swedana) uses boluses of medicinal Njavara rice cooked in milk and Bala decoction, while Pizhichil combines continuous warm oil bath with gentle rhythmic massage. Together, these classical Keraliya therapies nourish depleted tissues (Dhatus), support post-paralysis and neurological recovery, and promote overall Rasayana rejuvenation.",
     description_te: "ఔషధ పాలతో ఉడికించిన నవర బియ్యపు పొట్లాలు మరియు గోరువెచ్చని తైల ధారతో చేసే ఈ చికిత్సలు నాడీ వ్యవస్థకు బలాన్నిచ్చి కండరాల పటుత్వాన్ని పెంచుతాయి.",
     indications: [
       "Neurological weakness and post-paralysis supportive rehabilitation",

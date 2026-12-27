@@ -25,11 +25,27 @@ export const appointmentBookingSchema = z.object({
 
   service_id: z
     .string()
-    .min(1, "Please select an Ayurvedic consultation or therapy"),
+    .optional()
+    .default("consultation"),
 
   service_name: z
     .string()
     .optional(),
+
+  problem_chip: z
+    .enum(["Back pain", "Knee pain", "Paralysis", "Stress/Sleep", "Other"])
+    .optional(),
+
+  source: z
+    .enum(["online", "walk_in", "phone"])
+    .optional()
+    .default("online"),
+
+  honeypot: z
+    .string()
+    .max(0, "Spam detected")
+    .optional()
+    .or(z.literal("")),
 
   requested_date: z
     .string()

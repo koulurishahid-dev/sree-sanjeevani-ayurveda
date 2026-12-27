@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/utils";
 export const metadata = {
   title: "Ayurvedic Health Education Blog | Sree Sanjeevani Ayurvedha Vaidyalayam Nellore",
   description:
-    "Educational guides and articles on classical Ayurvedic medicine, Kerala Panchakarma, Dinacharya daily routines, and spine care by Dr. Khaja Mastan in Nellore.",
+    "Educational guides and articles on classical Ayurvedic medicine, Keraliya Panchakarma, Dinacharya daily routines, and spine care by Dr. Khaja Mastan in Nellore.",
 };
 
 export default function BlogListingPage() {
@@ -15,14 +15,14 @@ export default function BlogListingPage() {
     <div className="bg-white min-h-screen pb-20">
       {/* Header */}
       <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-16 sm:py-24 border-b border-forest-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
+        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#C8921E_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-4 py-1.5 rounded-full inline-block mb-3 border border-emerald-400/40">
+            <span className="text-xs font-bold uppercase tracking-wider text-turmeric-300 bg-emerald-950 px-4 py-1.5 rounded-full inline-block mb-3 border border-brass/50">
               Ayurvedic Health Education • Nellore
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white">
+            <h1 className="text-3xl sm:text-5xl font-semibold font-heading text-white">
               Health Articles & Classical Insights
             </h1>
             <p className="text-base sm:text-lg text-emerald-100/90 mt-4 leading-relaxed">
@@ -33,17 +33,17 @@ export default function BlogListingPage() {
       </section>
 
       {/* Articles Grid: Clean White Cards with Emerald Details */}
-      <section className="py-16 bg-forest-50/30">
+      <section className="py-16 bg-mist">
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {initialBlogPosts.map((post) => (
               <article
                 key={post.id}
-                className="bg-white rounded-3xl p-8 border-2 border-emerald-100 shadow-card hover:shadow-card-hover hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between"
+                className="bg-white rounded-card p-8 border border-ivory-300 shadow-card hover:shadow-card-hover hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-center gap-3 text-xs text-emerald-800">
-                    <span className="px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 font-extrabold text-emerald-800">
+                    <span className="px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 font-semibold text-emerald-800">
                       {post.category}
                     </span>
                     <div className="flex items-center gap-1 font-semibold">
@@ -88,7 +88,7 @@ export default function BlogListingPage() {
                   </div>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 hover:text-emerald-900 group"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-900 group"
                   >
                     <span>Read Article</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

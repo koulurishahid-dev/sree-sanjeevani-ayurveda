@@ -68,19 +68,19 @@ export default function ServiceDetailPage({ params }: Props) {
 
       {/* Hero Header: Forest Green with Crisp White Text */}
       <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-14 sm:py-20 border-b border-forest-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
+        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#C8921E_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-4 py-1.5 rounded-full border border-emerald-400/40 inline-block">
+              <span className="text-xs font-bold uppercase tracking-wider text-turmeric-300 bg-emerald-950 px-4 py-1.5 rounded-full border border-brass/50 inline-block">
                 Classical Therapy • Nellore
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold font-heading text-white">
                 {service.title_en}
               </h1>
               {service.title_te && (
-                <div className="text-xl font-heading text-emerald-300 font-bold">
+                <div className="text-xl font-heading text-turmeric-300 font-bold">
                   {service.title_te}
                 </div>
               )}
@@ -107,8 +107,8 @@ export default function ServiceDetailPage({ params }: Props) {
 
             {/* Quick Action Card (Clean White on Dark Green) */}
             <div className="lg:col-span-4">
-              <div className="bg-white text-forest-950 rounded-3xl p-6 border-2 border-emerald-100 shadow-2xl space-y-4">
-                <div className="text-xs text-emerald-800 font-extrabold uppercase tracking-wider">
+              <div className="bg-white text-forest-950 rounded-card p-6 border border-ivory-300 shadow-2xl space-y-4">
+                <div className="text-xs text-emerald-800 font-semibold uppercase tracking-wider">
                   Reserve This Procedure
                 </div>
                 <div className="text-sm text-forest-800 font-normal">
@@ -117,7 +117,7 @@ export default function ServiceDetailPage({ params }: Props) {
                 <div className="space-y-2 pt-2">
                   <Link
                     href={`/book?service=${service.id}`}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-emerald transition-all hover:scale-102"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-forest-900 hover:bg-forest-950 text-white font-semibold text-sm shadow-emerald transition-all hover:scale-102"
                   >
                     <Calendar className="w-4 h-4 text-emerald-200" />
                     <span>Book Appointment</span>
@@ -144,7 +144,7 @@ export default function ServiceDetailPage({ params }: Props) {
             {/* Left Column: Description & Indications */}
             <div className="lg:col-span-8 space-y-10">
               {service.image_url && (
-                <div className="relative h-72 sm:h-96 w-full rounded-3xl overflow-hidden shadow-card border-2 border-emerald-100">
+                <div className="relative h-72 sm:h-96 w-full rounded-card overflow-hidden shadow-card border border-ivory-300">
                   <Image
                     src={service.image_url}
                     alt={service.title_en}
@@ -155,8 +155,8 @@ export default function ServiceDetailPage({ params }: Props) {
               )}
 
               {/* In-depth Description */}
-              <div className="bg-white p-8 rounded-3xl border-2 border-emerald-100 shadow-card space-y-4">
-                <h2 className="text-2xl font-extrabold font-heading text-forest-950">
+              <div className="bg-white p-8 rounded-card border border-ivory-300 shadow-card space-y-4">
+                <h2 className="text-2xl font-semibold font-heading text-forest-950">
                   Therapeutic Overview & Classical Procedure
                 </h2>
                 <p className="text-sm sm:text-base text-forest-900 leading-relaxed font-normal">
@@ -170,8 +170,8 @@ export default function ServiceDetailPage({ params }: Props) {
               </div>
 
               {/* Indications */}
-              <div className="bg-white p-8 rounded-3xl border-2 border-emerald-100 shadow-card space-y-4">
-                <h3 className="text-xl font-extrabold font-heading text-forest-950 flex items-center gap-2">
+              <div className="bg-white p-8 rounded-card border border-ivory-300 shadow-card space-y-4">
+                <h3 className="text-xl font-semibold font-heading text-forest-950 flex items-center gap-2">
                   <HeartPulse className="w-6 h-6 text-emerald-600" />
                   <span>Clinical Indications</span>
                 </h3>
@@ -192,8 +192,8 @@ export default function ServiceDetailPage({ params }: Props) {
               </div>
 
               {/* Classical Protocol Stages */}
-              <div className="bg-white p-8 rounded-3xl border-2 border-emerald-100 shadow-card space-y-5">
-                <h3 className="text-xl font-extrabold font-heading text-forest-950 flex items-center gap-2">
+              <div className="bg-white p-8 rounded-card border border-ivory-300 shadow-card space-y-5">
+                <h3 className="text-xl font-semibold font-heading text-forest-950 flex items-center gap-2">
                   <Sparkles className="w-6 h-6 text-emerald-600" />
                   <span>The Three Classical Stages</span>
                 </h3>
@@ -232,7 +232,7 @@ export default function ServiceDetailPage({ params }: Props) {
             {/* Right Column Sidebar */}
             <div className="lg:col-span-4 space-y-6">
               {/* Clinic info card */}
-              <div className="bg-white p-6 rounded-3xl border-2 border-emerald-100 shadow-card space-y-4">
+              <div className="bg-white p-6 rounded-card border border-ivory-300 shadow-card space-y-4">
                 <h4 className="text-sm font-bold uppercase tracking-wider text-forest-950">
                   Clinic Consultation
                 </h4>
@@ -253,7 +253,7 @@ export default function ServiceDetailPage({ params }: Props) {
 
                 <Link
                   href={`/book?service=${service.id}`}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-emerald transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-forest-900 hover:bg-forest-950 text-white font-semibold text-xs shadow-emerald transition-all"
                 >
                   <Calendar className="w-4 h-4 text-emerald-200" />
                   <span>Book This Therapy</span>
@@ -261,7 +261,7 @@ export default function ServiceDetailPage({ params }: Props) {
               </div>
 
               {/* Other therapies list */}
-              <div className="bg-white p-6 rounded-3xl border border-emerald-100 shadow-card space-y-3">
+              <div className="bg-white p-6 rounded-card border border-emerald-100 shadow-card space-y-3">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-forest-950">
                   Other Classical Therapies
                 </h4>

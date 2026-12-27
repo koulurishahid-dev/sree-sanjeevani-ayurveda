@@ -33,7 +33,7 @@ export default function DoctorProfilePage() {
               Dr. Khaja Mastan, B.A.M.S.
             </h1>
             <p className="text-base sm:text-lg text-ivory-200/90">
-              Authorized physician at Sree Sanjeevani Ayurvedha Vaidyalayam, delivering classical Ayurvedic &amp; Kerala Panchakarma care. Jamal Khan&apos;s treatments are also available in this hospital.
+              Authorized physician at Sree Sanjeevani Ayurvedha Vaidyalayam, delivering classical Ayurvedic &amp; Keraliya Panchakarma care. Jamal Khan&apos;s treatments are also available in this hospital.
             </p>
           </div>
 
@@ -93,13 +93,13 @@ export default function DoctorProfilePage() {
       <section className="py-16 sm:py-20 border-b border-emerald-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Clinical Background */}
-          <div className="bg-white p-8 sm:p-12 rounded-3xl border-2 border-emerald-100 shadow-card space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-forest-950 flex items-center gap-3">
+          <div className="bg-white p-8 sm:p-12 rounded-card border border-ivory-300 shadow-card space-y-5">
+            <h2 className="text-2xl sm:text-3xl font-semibold font-heading text-forest-950 flex items-center gap-3">
               <Stethoscope className="w-7 h-7 text-emerald-600" />
               <span>Clinical Lineage & Specialization</span>
             </h2>
             <p className="text-sm sm:text-base text-forest-900 leading-relaxed font-normal">
-              Dr. Khaja Mastan is an Ayurvedic physician committed to practicing classical Ayurveda with scientific discipline and therapeutic rigor. Having completed formal institutional B.A.M.S. education and clinical training in the traditions of Kerala Panchakarma, the clinic guides patients through systemic bio-cleansing, chronic pain rehabilitation, and constitutional health restoration.
+              Dr. Khaja Mastan is an Ayurvedic physician committed to practicing classical Ayurveda with scientific discipline and therapeutic rigor. Having completed formal institutional B.A.M.S. education and clinical training in the traditions of Keraliya Panchakarma, the clinic guides patients through systemic bio-cleansing, chronic pain rehabilitation, and constitutional health restoration.
             </p>
             <p className="text-sm sm:text-base text-forest-900 leading-relaxed font-normal">
               At Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, we maintain that true Ayurvedic healing demands time, precision, and adherence to foundational principles (Jamal Khan&apos;s treatments are also available in this hospital):
@@ -117,7 +117,7 @@ export default function DoctorProfilePage() {
 
               <div className="p-5 rounded-2xl bg-forest-50/70 border border-emerald-100">
                 <div className="font-bold text-sm text-forest-950 mb-1">
-                  2. Authentic Kerala Formulations
+                  2. Authentic Keraliya Formulations
                 </div>
                 <p className="text-xs text-forest-800 leading-relaxed">
                   Utilizing traditional decoctions, fermented arishtams, and cold-pressed medicated oils processed strictly according to ancient pharmacopeia.
@@ -145,7 +145,7 @@ export default function DoctorProfilePage() {
           </div>
 
           {/* Ethical Commitment Notice */}
-          <div className="bg-forest-50 border-2 border-emerald-200 rounded-3xl p-6 sm:p-8 space-y-3">
+          <div className="bg-forest-50 border border-brass/30 rounded-card p-6 sm:p-8 space-y-3">
             <h3 className="text-lg font-bold font-heading text-forest-950 flex items-center gap-2">
               <ShieldCheck className="w-6 h-6 text-emerald-600" />
               <span>Ethical Statement & Medical Integrity</span>
@@ -156,7 +156,7 @@ export default function DoctorProfilePage() {
           </div>
 
           {/* Consultation Schedule Box */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-emerald-100 shadow-card flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="bg-white p-6 sm:p-8 rounded-card border border-ivory-300 shadow-card flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
               <h3 className="text-lg font-bold font-heading text-forest-950">
                 Consultation Timings in Nellore
@@ -170,7 +170,7 @@ export default function DoctorProfilePage() {
             </div>
             <Link
               href="/book"
-              className="shrink-0 px-7 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-emerald transition-all"
+              className="shrink-0 px-7 py-3.5 rounded-full bg-forest-900 hover:bg-forest-950 text-white font-semibold text-sm shadow-emerald transition-all"
             >
               Book an Appointment
             </Link>

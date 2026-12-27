@@ -1,6 +1,23 @@
-export type AppointmentStatus = 'pending' | 'confirmed' | 'rescheduled' | 'cancelled';
+export type AppointmentStatus =
+  | 'booked'
+  | 'pending'
+  | 'confirmed'
+  | 'arrived'
+  | 'completed'
+  | 'no_show'
+  | 'rescheduled'
+  | 'cancelled';
 export type ConsultationMode = 'in_clinic' | 'online_video';
 export type OnlinePlatform = 'Google Meet' | 'Zoom';
+export type BookingSource = 'online' | 'walk_in' | 'phone';
+export type ProblemChip = 'Back pain' | 'Knee pain' | 'Paralysis' | 'Stress/Sleep' | 'Other';
+
+export interface ClinicHoliday {
+  id: string;
+  holiday_date: string; // YYYY-MM-DD
+  title: string;
+  created_at: string;
+}
 
 export interface Service {
   id: string;
@@ -32,6 +49,9 @@ export interface AppointmentRequest {
   requested_time_slot: string; // e.g. "09:30 AM - 10:00 AM"
   consultation_mode?: ConsultationMode;
   online_platform?: OnlinePlatform;
+  problem_chip?: ProblemChip;
+  source?: BookingSource;
+  manage_token?: string;
   non_sensitive_message?: string;
   status: AppointmentStatus;
   admin_notes?: string;

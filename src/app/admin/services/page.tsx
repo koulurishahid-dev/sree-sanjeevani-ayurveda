@@ -81,7 +81,7 @@ export default function AdminServicesPage() {
       </div>
 
       {/* Services Table */}
-      <div className="bg-white rounded-3xl border border-ivory-300 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-card border border-ivory-300 shadow-sm overflow-hidden">
         <table className="w-full text-left text-xs text-forest-900">
           <thead className="bg-ivory-100 border-b border-ivory-300 uppercase tracking-wider text-[11px] text-forest-800 font-bold">
             <tr>
@@ -157,7 +157,7 @@ export default function AdminServicesPage() {
       {/* Edit / Add Modal */}
       {editingService && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-ivory-300 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto animate-fadeIn">
+          <div className="bg-white rounded-card max-w-xl w-full p-6 sm:p-8 border border-ivory-300 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto animate-fadeIn">
             <div className="flex items-center justify-between pb-3 border-b border-ivory-200">
               <h3 className="text-lg font-bold font-heading text-forest-900">
                 {isNew ? "Add New Ayurvedic Service" : `Edit Service: ${editingService.title_en}`}

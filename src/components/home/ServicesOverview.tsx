@@ -31,7 +31,7 @@ const coreSpecialties = [
   {
     icon: Leaf,
     title: "Panchakarma & Detox",
-    description: "Traditional Kerala Panchakarma therapies and full-body detoxification programs.",
+    description: "Traditional Keraliya Panchakarma therapies and full-body detoxification programs.",
   },
   {
     icon: Activity,

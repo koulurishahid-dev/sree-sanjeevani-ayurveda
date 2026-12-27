@@ -39,14 +39,14 @@ export default function ContactPage() {
     <div className="bg-white min-h-screen pb-20">
       {/* Header Banner */}
       <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-16 sm:py-24 border-b border-forest-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
+        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#C8921E_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-4 py-1.5 rounded-full inline-block mb-3 border border-emerald-400/40">
+            <span className="text-xs font-bold uppercase tracking-wider text-turmeric-300 bg-emerald-950 px-4 py-1.5 rounded-full inline-block mb-3 border border-brass/50">
               Clinic Location & Reach • Nellore
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white">
+            <h1 className="text-3xl sm:text-5xl font-semibold font-heading text-white">
               Contact & Location Details
             </h1>
             <p className="text-base sm:text-lg text-emerald-100/90 mt-4 leading-relaxed">
@@ -57,12 +57,12 @@ export default function ContactPage() {
       </section>
 
       {/* Main Grid: Clean Green & White Layout */}
-      <section className="py-16 bg-forest-50/30">
+      <section className="py-16 bg-mist">
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left Column: Clinic Contact Details & Map */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="bg-white p-8 rounded-3xl border-2 border-emerald-100 shadow-card space-y-6">
+              <div className="bg-white p-8 rounded-card border border-ivory-300 shadow-card space-y-6">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
                     Physical Clinic Address
@@ -103,7 +103,7 @@ export default function ContactPage() {
                     href={whatsappGeneralUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all shadow-emerald"
+                    className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-forest-900 hover:bg-forest-950 text-white font-bold text-sm transition-all shadow-emerald"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>WhatsApp Inquiry</span>
@@ -142,7 +142,7 @@ export default function ContactPage() {
                     href="https://www.google.com/maps/search/?api=1&query=Sree+Sanjeevani+Ayurveda+Vaidyalayam+Beside+Navata+Transport+James+Garden+Nellore"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-4 rounded-2xl border-2 border-emerald-200 text-forest-950 hover:bg-forest-50 transition-colors text-xs font-bold"
+                    className="flex items-center justify-between p-4 rounded-2xl border border-brass/30 text-forest-950 hover:bg-forest-50 transition-colors text-xs font-bold"
                   >
                     <div className="flex items-center gap-2">
                       <Navigation className="w-4 h-4 text-emerald-600" />
@@ -173,7 +173,7 @@ export default function ContactPage() {
 
             {/* Right Column: General Inquiry Form */}
             <div className="lg:col-span-6">
-              <div className="bg-white p-8 rounded-3xl border-2 border-emerald-100 shadow-card">
+              <div className="bg-white p-8 rounded-card border border-ivory-300 shadow-card">
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-200 px-3.5 py-1.5 rounded-full">
                   General Inquiries
                 </span>
@@ -243,7 +243,7 @@ export default function ContactPage() {
                         className="w-full px-4 py-3 rounded-xl border border-emerald-200 bg-white text-sm text-forest-950 focus:ring-2 focus:ring-emerald-500"
                       >
                         <option value="General Consultation Enquiry">General Consultation Enquiry</option>
-                        <option value="Kerala Panchakarma Packages">Kerala Panchakarma Packages</option>
+                        <option value="Keraliya Panchakarma Packages">Keraliya Panchakarma Packages</option>
                         <option value="Joint & Spine Pain Relief">Joint & Spine Pain Relief</option>
                         <option value="Clinic Directions / Timing">Clinic Directions / Timing</option>
                       </select>
@@ -268,7 +268,7 @@ export default function ContactPage() {
 
                     <button
                       type="submit"
-                      className="w-full py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-emerald hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                      className="w-full py-4 rounded-full bg-forest-900 hover:bg-forest-950 text-white font-semibold text-sm shadow-emerald hover:shadow-lg transition-all flex items-center justify-center gap-2"
                     >
                       <Send className="w-4 h-4 text-emerald-200" />
                       <span>Send Inquiry</span>

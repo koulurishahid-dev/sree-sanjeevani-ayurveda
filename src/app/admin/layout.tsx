@@ -58,7 +58,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         </p>
         <Link
           href="/admin/login"
-          className="px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-emerald transition-colors"
+          className="px-6 py-3 rounded-full bg-forest-900 hover:bg-forest-950 text-white font-semibold text-sm shadow-emerald transition-colors"
         >
           Go to Admin Sign In
         </Link>
@@ -137,7 +137,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
                   onClick={() => setMobileSidebarOpen(false)}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                     active
-                      ? "bg-emerald-600 text-white font-extrabold shadow-emerald"
+                      ? "bg-emerald-600 text-white font-semibold shadow-emerald"
                       : "text-emerald-100/80 hover:bg-forest-900 hover:text-white"
                   }`}
                 >
@@ -185,7 +185,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         {/* Admin Header Bar */}
         <header className="bg-white border-b border-emerald-100 px-6 py-4 flex items-center justify-between shadow-xs">
           <div>
-            <h1 className="text-lg font-extrabold font-heading text-forest-950">
+            <h1 className="text-lg font-semibold font-heading text-forest-950">
               Sree Sanjeevani Administration
             </h1>
             <p className="text-xs text-emerald-700 font-semibold">
@@ -200,7 +200,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
             </div>
             <Link
               href="/admin/appointments"
-              className="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-emerald transition-all"
+              className="px-4 py-2 rounded-full bg-forest-900 hover:bg-forest-950 text-white text-xs font-semibold shadow-emerald transition-all"
             >
               View Bookings
             </Link>

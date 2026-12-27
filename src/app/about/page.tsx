@@ -6,7 +6,7 @@ import { ShieldCheck, HeartPulse, Sparkles, Award, MapPin, CheckCircle2, Calenda
 export const metadata = {
   title: "About the Clinic | Sree Sanjeevani Ayurvedha Vaidyalayam Nellore",
   description:
-    "Learn about Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, Andhra Pradesh. Dedicated to classical Ayurvedic healing, Kerala Panchakarma Chikitsa, and ethical patient care.",
+    "Learn about Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, Andhra Pradesh. Dedicated to classical Ayurvedic healing, Keraliya Panchakarma Chikitsa, and ethical patient care.",
 };
 
 export default function AboutPage() {
@@ -14,18 +14,18 @@ export default function AboutPage() {
     <div className="bg-white min-h-screen">
       {/* Hero Banner: Deep Forest Green with Crisp White & Emerald */}
       <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-12 sm:py-16 border-b border-forest-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
+        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#C8921E_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950/80 px-4 py-1.5 rounded-full inline-block mb-3 border border-emerald-400/40">
+            <span className="text-xs font-bold uppercase tracking-wider text-turmeric-300 bg-forest-900/90 px-4 py-1.5 rounded-full inline-block mb-3 border border-brass/50">
               Heritage of Healing • Nellore
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-semibold font-heading text-white leading-tight">
               Sree Sanjeevani Ayurvedha Vaidyalayam
             </h1>
             <p className="text-base sm:text-lg text-emerald-100/90 mt-4 leading-relaxed">
-              Rooted in the timeless wisdom of classical Ayurveda, our clinic in Nellore, Andhra Pradesh delivers authentic Kerala Panchakarma Chikitsa under the clinical direction of Dr. Khaja Mastan, B.A.M.S. Jamal Khan&apos;s treatments are also available in this hospital.
+              Rooted in the timeless wisdom of classical Ayurveda, our clinic in Nellore, Andhra Pradesh delivers authentic Keraliya Panchakarma Chikitsa under the clinical direction of Dr. Khaja Mastan, B.A.M.S. Jamal Khan&apos;s treatments are also available in this hospital.
             </p>
           </div>
         </div>
@@ -41,13 +41,13 @@ export default function AboutPage() {
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-200 px-3.5 py-1.5 rounded-full">
                   Our Foundational Ethos
                 </span>
-                <h2 className="text-2xl sm:text-4xl font-extrabold font-heading text-forest-950 mt-3">
+                <h2 className="text-2xl sm:text-4xl font-semibold font-heading text-forest-950 mt-3">
                   Classical Healing Without Commercial Compromise
                 </h2>
               </div>
 
               <p className="text-sm sm:text-base text-forest-900 leading-relaxed font-normal">
-                At Sree Sanjeevani Ayurvedha Vaidyalayam, Ayurveda is practiced not as an ordinary wellness trend, but as a rigorous, individualized clinical science (*Shastra*). Founded with the vision of bringing classical Kerala therapeutic standards to Nellore, we focus on treating the underlying causes of chronic imbalances rather than masking transient symptoms.
+                At Sree Sanjeevani Ayurvedha Vaidyalayam, Ayurveda is practiced not as an ordinary wellness trend, but as a rigorous, individualized clinical science (*Shastra*). Founded with the vision of bringing classical Keraliya therapeutic standards to Nellore, we focus on treating the underlying causes of chronic imbalances rather than masking transient symptoms.
               </p>
 
               <p className="text-sm sm:text-base text-forest-900 leading-relaxed font-normal">
@@ -66,7 +66,7 @@ export default function AboutPage() {
                   <Sparkles className="w-6 h-6 text-emerald-600 mb-2" />
                   <h3 className="text-sm font-bold text-forest-950">GMP Certified Medicinals</h3>
                   <p className="text-xs text-forest-800 mt-1 leading-relaxed">
-                    All herbal oils, tailams, and arishtams are sourced from time-tested Kerala Ayurvedic pharmacies.
+                    All herbal oils, tailams, and arishtams are sourced from time-tested Keraliya Ayurvedic pharmacies.
                   </p>
                 </div>
               </div>
@@ -74,7 +74,7 @@ export default function AboutPage() {
 
             {/* Visual Image Card with Green & White Accents */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-emerald-100">
+              <div className="relative rounded-card overflow-hidden shadow-2xl border border-ivory-300">
                 <div className="relative h-80 sm:h-96 w-full">
                   <Image
                     src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1000&q=80"
@@ -84,11 +84,11 @@ export default function AboutPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent" />
                   <div className="absolute bottom-6 left-6 right-6 text-white">
-                    <span className="text-xs text-emerald-300 font-bold uppercase tracking-wider block">
+                    <span className="text-xs text-turmeric-300 font-bold uppercase tracking-wider block">
                       Nellore Therapy Facility
                     </span>
                     <p className="text-sm font-semibold mt-1">
-                      Hygienic, serene treatment rooms designed for traditional Kerala therapies.
+                      Hygienic, serene treatment rooms designed for traditional Keraliya therapies.
                     </p>
                   </div>
                 </div>
@@ -99,10 +99,10 @@ export default function AboutPage() {
       </section>
 
       {/* Pillars of Integrity */}
-      <section className="py-16 bg-forest-50/30 border-b border-emerald-100">
+      <section className="py-16 bg-mist border-b border-emerald-100">
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-forest-950">
+            <h2 className="text-2xl sm:text-3xl font-semibold font-heading text-forest-950">
               Our Clinical Standards & Patient Safety
             </h2>
             <p className="text-sm text-forest-800 mt-2">
@@ -111,7 +111,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-3xl bg-white border border-emerald-100 shadow-card space-y-3">
+            <div className="p-6 rounded-card bg-white border border-emerald-100 shadow-card space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-emerald">
                 01
               </div>
@@ -123,7 +123,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-white border border-emerald-100 shadow-card space-y-3">
+            <div className="p-6 rounded-card bg-white border border-emerald-100 shadow-card space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-emerald">
                 02
               </div>
@@ -135,7 +135,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-white border border-emerald-100 shadow-card space-y-3">
+            <div className="p-6 rounded-card bg-white border border-emerald-100 shadow-card space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-emerald">
                 03
               </div>
@@ -152,14 +152,14 @@ export default function AboutPage() {
           <div className="mt-12 text-center flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/book"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-emerald hover:shadow-lg transition-all"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-forest-900 hover:bg-forest-950 text-white font-semibold text-sm shadow-emerald hover:shadow-lg transition-all"
             >
               <Calendar className="w-4 h-4 text-emerald-200" />
               <span>Schedule Consultation</span>
             </Link>
             <Link
               href="/doctor"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-emerald-50 text-forest-900 border-2 border-emerald-200 font-bold text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-emerald-50 text-forest-900 border border-brass/30 font-bold text-sm transition-colors"
             >
               <span>Learn About Dr. Khaja Mastan</span>
             </Link>

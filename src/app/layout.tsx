@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./ayurveda-theme.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -14,11 +15,11 @@ export const metadata: Metadata = {
     template: "%s | Sree Sanjeevani Ayurvedha Vaidyalayam",
   },
   description:
-    "Authentic Kerala Panchakarma, pulse diagnosis (Nadi Pariksha), and classical Ayurvedic therapies by Dr. Khaja Mastan, B.A.M.S. in Nellore, Andhra Pradesh. Jamal Khan's treatments are also available.",
+    "Authentic Keraliya Panchakarma, pulse diagnosis (Nadi Pariksha), and classical Ayurvedic therapies by Dr. Khaja Mastan, B.A.M.S. in Nellore, Andhra Pradesh. Jamal Khan's treatments are also available.",
   keywords: [
     "Ayurvedic clinic in Nellore",
     "Dr. Khaja Mastan Nellore",
-    "Kerala Panchakarma Chikitsa Nellore",
+    "Keraliya Panchakarma Chikitsa Nellore",
     "Sree Sanjeevani Ayurvedha Vaidyalayam",
     "Shirodhara Nellore",
     "Ayurveda spine and joint care Andhra Pradesh",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     apple: "/icon.png",
   },
   openGraph: {
-    title: "Sree Sanjeevani Ayurvedha Vaidyalayam — Kerala Panchakarma in Nellore",
+    title: "Sree Sanjeevani Ayurvedha Vaidyalayam — Keraliya Panchakarma in Nellore",
     description:
       "Pulse-based diagnosis and classical Ayurvedic therapies by Dr. Khaja Mastan, B.A.M.S. in Nellore, Andhra Pradesh.",
     url: SITE_URL,
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
         url: "/images/og-cover.svg",
         width: 1200,
         height: 630,
-        alt: "Sree Sanjeevani Ayurvedha Vaidyalayam — Kerala Panchakarma in Nellore",
+        alt: "Sree Sanjeevani Ayurvedha Vaidyalayam — Keraliya Panchakarma in Nellore",
       },
     ],
   },
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sree Sanjeevani Ayurvedha Vaidyalayam | Nellore",
     description:
-      "Authentic Kerala Panchakarma and Nadi Pariksha by Dr. Khaja Mastan, B.A.M.S.",
+      "Authentic Keraliya Panchakarma and Nadi Pariksha by Dr. Khaja Mastan, B.A.M.S.",
     images: ["/images/og-cover.svg"],
   },
   robots: {
@@ -97,10 +98,11 @@ export default function RootLayout({
     ],
     "sameAs": [
       "https://www.instagram.com/sreesanjveevaniayurveda/",
+      "https://www.youtube.com/@khajamastan966",
       "https://www.justdial.com/Nellore/Sree-Sanjeevani-Ayurveda-Vaidyalayam-Beside-Navatha-Transport-Nellore-Bazar/9999PX861-X861-220415115613-L3C2_BZDET"
     ],
     "medicalSpecialty": "Ayurvedic",
-    "description": "Established in 2008, Sree Sanjeevani Ayurveda Vaidyasala (also listed as Sree Sanjeevani Ayurveda Vaidyalayam) is an Ayurvedic hospital and Kerala Panchakarma treatment center in James Garden, Nellore, Andhra Pradesh.",
+    "description": "Established in 2008, Sree Sanjeevani Ayurveda Vaidyasala (also listed as Sree Sanjeevani Ayurveda Vaidyalayam) is an Ayurvedic hospital and Keraliya Panchakarma treatment center in James Garden, Nellore, Andhra Pradesh.",
     "telephone": "+91-70756-49399",
     "email": "care@sreesanjeevani.in",
     "address": {
@@ -139,7 +141,7 @@ export default function RootLayout({
     "physician": {
       "@type": "Physician",
       "name": "Dr. Khaja Mastan",
-      "medicalSpecialty": "Ayurveda & Kerala Panchakarma"
+      "medicalSpecialty": "Ayurveda & Keraliya Panchakarma"
     }
   };
 

@@ -31,19 +31,30 @@ export default function VideosPage() {
     <div className="bg-white min-h-screen pb-20">
       {/* Header */}
       <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-16 sm:py-24 border-b border-forest-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
+        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#C8921E_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-4 py-1.5 rounded-full inline-block mb-3 border border-emerald-400/40">
+            <span className="text-xs font-bold uppercase tracking-wider text-turmeric-300 bg-emerald-950 px-4 py-1.5 rounded-full inline-block mb-3 border border-brass/50">
               Visual Health Library • Nellore
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white">
+            <h1 className="text-3xl sm:text-5xl font-semibold font-heading text-white">
               Videos & Ayurvedic Health Tips
             </h1>
             <p className="text-base sm:text-lg text-emerald-100/90 mt-4 leading-relaxed">
-              Educational visual guides, therapeutic demonstrations, and lifestyle advice from Dr. Khaja Mastan.
+              Educational visual guides, therapeutic demonstrations, and lifestyle advice from Dr. K. Khaja Mastan.
             </p>
+            <div className="mt-6">
+              <a
+                href="https://www.youtube.com/@khajamastan966"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-lift inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-turmeric-500 hover:bg-turmeric-400 text-forest-950 font-semibold text-sm shadow-turmeric"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                <span>Visit Official YouTube Channel (@khajamastan966)</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -82,7 +93,7 @@ export default function VideosPage() {
                 return (
                   <div
                     key={video.id}
-                    className="bg-white rounded-3xl overflow-hidden border-2 border-emerald-100 shadow-card hover:shadow-card-hover hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between"
+                    className="bg-white rounded-card overflow-hidden border border-ivory-300 shadow-card hover:shadow-card-hover hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
                       {/* Responsive iframe */}
@@ -102,7 +113,7 @@ export default function VideosPage() {
                             {video.category}
                           </span>
                           {video.is_featured && (
-                            <span className="text-[11px] font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full flex items-center gap-1">
                               <Sparkles className="w-3.5 h-3.5" />
                               <span>Featured</span>
                             </span>

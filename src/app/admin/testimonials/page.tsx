@@ -33,7 +33,7 @@ export default function AdminTestimonialsPage() {
         </p>
       </div>
 
-      <div className="bg-white rounded-3xl border border-ivory-300 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-card border border-ivory-300 shadow-sm overflow-hidden">
         <table className="w-full text-left text-xs text-forest-900">
           <thead className="bg-ivory-100 border-b border-ivory-300 uppercase tracking-wider text-[11px] text-forest-800 font-bold">
             <tr>

@@ -2,12 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Phone, MessageCircle, Calendar } from "lucide-react";
 import { buildWhatsAppLink } from "@/lib/utils";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function StickyContactBar() {
   const { t } = useLanguage();
+  const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
 
   const phone = "+91 70756 49399";
@@ -49,6 +51,10 @@ export default function StickyContactBar() {
       observer?.disconnect();
     };
   }, []);
+
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
 
   if (hidden) return null;
 

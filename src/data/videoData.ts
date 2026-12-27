@@ -3,7 +3,7 @@ import { VideoResource } from "@/lib/types";
 export const initialVideoResources: VideoResource[] = [
   {
     id: "vid-1",
-    title: "Understanding Classical Kerala Panchakarma & Pulse Assessment",
+    title: "Understanding Classical Keraliya Panchakarma & Pulse Assessment",
     title_te: "కేరళ పంచకర్మ చికిత్స విధానం మరియు నాడీ పరీక్ష",
     youtube_id: "dQw4w9WgXcQ", // Safe placeholder embedded ID; easy to update in admin
     description: "An informative walkthrough of how Nadi Pariksha (Pulse Examination) guides Panchakarma therapy planning for individual constitutional balance.",

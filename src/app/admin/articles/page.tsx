@@ -118,7 +118,7 @@ export default function AdminArticlesPage() {
 
       {/* Tab 1: Articles */}
       {activeTab === "articles" && (
-        <div className="bg-white rounded-3xl border border-ivory-300 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-card border border-ivory-300 shadow-sm overflow-hidden">
           <table className="w-full text-left text-xs text-forest-900">
             <thead className="bg-ivory-100 border-b border-ivory-300 uppercase tracking-wider text-[11px] text-forest-800 font-bold">
               <tr>
@@ -189,7 +189,7 @@ export default function AdminArticlesPage() {
           {videos.map((vid) => (
             <div
               key={vid.id}
-              className="bg-white p-5 rounded-3xl border border-ivory-300 shadow-sm space-y-3"
+              className="bg-white p-5 rounded-card border border-ivory-300 shadow-sm space-y-3"
             >
               <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-forest-950">
                 <iframe
@@ -222,7 +222,7 @@ export default function AdminArticlesPage() {
       {/* Add Video Modal */}
       {videoModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border border-ivory-300 shadow-2xl space-y-4 animate-fadeIn">
+          <div className="bg-white rounded-card max-w-md w-full p-6 sm:p-8 border border-ivory-300 shadow-2xl space-y-4 animate-fadeIn">
             <div className="flex items-center justify-between pb-3 border-b border-ivory-200">
               <h3 className="text-lg font-bold font-heading text-forest-900">
                 Add YouTube Video Resource

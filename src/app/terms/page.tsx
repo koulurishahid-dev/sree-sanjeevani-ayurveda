@@ -15,12 +15,12 @@ export default function TermsPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs text-emerald-300 hover:text-white mb-3"
+            className="inline-flex items-center gap-1.5 text-xs text-turmeric-300 hover:text-white mb-3"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
           </Link>
-          <h1 className="text-3xl sm:text-4xl font-extrabold font-heading text-ivory-50">
+          <h1 className="text-3xl sm:text-4xl font-semibold font-heading text-ivory-50">
             Terms & Conditions of Service
           </h1>
           <p className="text-xs sm:text-sm text-sage-200 mt-2">
@@ -30,7 +30,7 @@ export default function TermsPage() {
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-        <div className="bg-white rounded-3xl p-6 sm:p-12 border border-ivory-300 shadow-sm space-y-8 text-forest-900 text-xs sm:text-sm leading-relaxed">
+        <div className="bg-white rounded-card p-6 sm:p-12 border border-ivory-300 shadow-sm space-y-8 text-forest-900 text-xs sm:text-sm leading-relaxed">
           {/* Section 1 */}
           <div className="space-y-3">
             <h2 className="text-lg sm:text-xl font-bold font-heading text-forest-900 flex items-center gap-2">
@@ -52,7 +52,7 @@ export default function TermsPage() {
               <strong>2.1 Non-Substitute for Individual Clinical Examination:</strong> All educational content, articles, videos, and therapy overviews presented on this website are provided strictly for general public awareness regarding Ayurvedic traditions. They do not constitute an individualized medical diagnosis, clinical prescription, or doctor-patient contract.
             </p>
             <p>
-              <strong>2.2 Variable Clinical Prognosis:</strong> Ayurvedic therapies, including Kerala Panchakarma, produce individualized results that differ from person to person depending on constitutional factors (*Prakriti*), chronological age, chronicity of disorder, and disciplined adherence to dietary advice (*Ahara-Vihara*). In compliance with the Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954 and AYUSH regulatory frameworks, <strong>the clinic makes no claims of miraculous, overnight, or 100% guaranteed cures.</strong>
+              <strong>2.2 Variable Clinical Prognosis:</strong> Ayurvedic therapies, including Keraliya Panchakarma, produce individualized results that differ from person to person depending on constitutional factors (*Prakriti*), chronological age, chronicity of disorder, and disciplined adherence to dietary advice (*Ahara-Vihara*). In compliance with the Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954 and AYUSH regulatory frameworks, <strong>the clinic makes no claims of miraculous, overnight, or 100% guaranteed cures.</strong>
             </p>
           </div>
 

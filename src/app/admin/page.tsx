@@ -65,12 +65,12 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       {/* Top Welcome Card: Deep Green & White */}
-      <div className="bg-gradient-to-r from-forest-950 via-forest-900 to-forest-950 text-white p-6 sm:p-8 rounded-3xl border border-forest-800 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-forest-950 via-forest-900 to-forest-950 text-white p-6 sm:p-8 rounded-card border border-forest-800 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs uppercase font-extrabold text-emerald-300 tracking-wider">
+          <span className="text-xs uppercase font-semibold text-emerald-300 tracking-wider">
             Clinical Operations Dashboard
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-white mt-1">
+          <h2 className="text-2xl sm:text-3xl font-semibold font-heading text-white mt-1">
             Welcome, Dr. Khaja Mastan & Reception Desk
           </h2>
           <p className="text-xs sm:text-sm text-emerald-100/90 mt-1">
@@ -90,12 +90,12 @@ export default function AdminDashboardPage() {
       {/* Metric Cards Grid: Crisp White Cards with Green Highlights */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Bookings */}
-        <div className="bg-white p-5 rounded-3xl border-2 border-emerald-100 shadow-card flex items-center justify-between">
+        <div className="bg-white p-5 rounded-card border border-ivory-300 shadow-card flex items-center justify-between">
           <div>
             <span className="text-xs font-bold text-forest-700 uppercase">
               Total Requests
             </span>
-            <div className="text-2xl font-extrabold font-heading text-forest-950 mt-1">
+            <div className="text-2xl font-semibold font-heading text-forest-950 mt-1">
               {totalCount}
             </div>
             <div className="text-[11px] text-emerald-800 font-semibold mt-0.5">All-time bookings</div>
@@ -106,12 +106,12 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Pending Action Required */}
-        <div className="bg-white p-5 rounded-3xl border-2 border-amber-200 shadow-card flex items-center justify-between">
+        <div className="bg-white p-5 rounded-card border-2 border-amber-200 shadow-card flex items-center justify-between">
           <div>
             <span className="text-xs font-bold text-amber-800 uppercase">
               Pending Review
             </span>
-            <div className="text-2xl font-extrabold font-heading text-amber-950 mt-1">
+            <div className="text-2xl font-semibold font-heading text-amber-950 mt-1">
               {pendingCount}
             </div>
             <div className="text-[11px] text-amber-700 font-semibold mt-0.5">Requires confirmation</div>
@@ -122,12 +122,12 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Confirmed */}
-        <div className="bg-white p-5 rounded-3xl border-2 border-emerald-300 shadow-card flex items-center justify-between">
+        <div className="bg-white p-5 rounded-card border-2 border-emerald-300 shadow-card flex items-center justify-between">
           <div>
             <span className="text-xs font-bold text-emerald-800 uppercase">
               Confirmed Slots
             </span>
-            <div className="text-2xl font-extrabold font-heading text-emerald-950 mt-1">
+            <div className="text-2xl font-semibold font-heading text-emerald-950 mt-1">
               {confirmedCount}
             </div>
             <div className="text-[11px] text-emerald-700 font-semibold mt-0.5">Ready for consultation</div>
@@ -138,12 +138,12 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Cancelled */}
-        <div className="bg-white p-5 rounded-3xl border-2 border-emerald-100 shadow-card flex items-center justify-between">
+        <div className="bg-white p-5 rounded-card border border-ivory-300 shadow-card flex items-center justify-between">
           <div>
             <span className="text-xs font-bold text-rose-700 uppercase">
               Cancelled / Slot Freed
             </span>
-            <div className="text-2xl font-extrabold font-heading text-rose-950 mt-1">
+            <div className="text-2xl font-semibold font-heading text-rose-950 mt-1">
               {cancelledCount}
             </div>
             <div className="text-[11px] text-rose-600 font-semibold mt-0.5">Reopened capacity</div>
@@ -157,10 +157,10 @@ export default function AdminDashboardPage() {
       {/* Main Grid: Pending & Recent Appointments */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left: Pending Requests requiring attention */}
-        <div className="lg:col-span-8 bg-white rounded-3xl border-2 border-emerald-100 shadow-card p-6 space-y-4">
+        <div className="lg:col-span-8 bg-white rounded-card border border-ivory-300 shadow-card p-6 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-emerald-100">
             <div>
-              <h3 className="text-lg font-extrabold font-heading text-forest-950">
+              <h3 className="text-lg font-semibold font-heading text-forest-950">
                 Recent Appointment Requests
               </h3>
               <p className="text-xs text-forest-700">
@@ -169,7 +169,7 @@ export default function AdminDashboardPage() {
             </div>
             <Link
               href="/admin/appointments"
-              className="text-xs font-extrabold text-emerald-700 hover:text-emerald-900 flex items-center gap-1 bg-forest-50 px-3 py-1 rounded-full border border-emerald-200"
+              className="text-xs font-semibold text-emerald-700 hover:text-emerald-900 flex items-center gap-1 bg-forest-50 px-3 py-1 rounded-full border border-emerald-200"
             >
               <span>Manage All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -199,7 +199,7 @@ export default function AdminDashboardPage() {
                           {apt.patient_name}
                         </span>
                         <span
-                          className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${
+                          className={`text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-full ${
                             apt.status === "confirmed"
                               ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
                               : apt.status === "pending"
@@ -250,7 +250,7 @@ export default function AdminDashboardPage() {
                       {apt.status === "pending" && (
                         <button
                           onClick={() => handleQuickStatusChange(apt.id, "confirmed")}
-                          className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-emerald transition-all"
+                          className="px-3.5 py-1.5 rounded-xl bg-forest-900 hover:bg-forest-950 text-white text-xs font-bold shadow-emerald transition-all"
                         >
                           Confirm
                         </button>
@@ -275,7 +275,7 @@ export default function AdminDashboardPage() {
         {/* Right: Quick Stats & Recent Audit timeline */}
         <div className="lg:col-span-4 space-y-6">
           {/* Quick CMS stats */}
-          <div className="bg-white rounded-3xl border-2 border-emerald-100 shadow-card p-6 space-y-4">
+          <div className="bg-white rounded-card border border-ivory-300 shadow-card p-6 space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-800">
               Clinic Catalog Status
             </h3>
@@ -283,23 +283,23 @@ export default function AdminDashboardPage() {
             <div className="space-y-3 text-xs">
               <div className="flex items-center justify-between p-3.5 rounded-2xl bg-forest-50 border border-emerald-100">
                 <span className="font-bold text-forest-950">Active Services:</span>
-                <span className="font-extrabold text-emerald-800 bg-white px-2.5 py-0.5 rounded-md border border-emerald-200">
+                <span className="font-semibold text-emerald-800 bg-white px-2.5 py-0.5 rounded-md border border-emerald-200">
                   {services.filter((s) => s.is_active).length} therapies
                 </span>
               </div>
               <div className="flex items-center justify-between p-3.5 rounded-2xl bg-forest-50 border border-emerald-100">
                 <span className="font-bold text-forest-950">Clinic City:</span>
-                <span className="font-extrabold text-emerald-800">Nellore, AP</span>
+                <span className="font-semibold text-emerald-800">Nellore, AP</span>
               </div>
               <div className="flex items-center justify-between p-3.5 rounded-2xl bg-forest-50 border border-emerald-100">
                 <span className="font-bold text-forest-950">Consultation Schedule:</span>
-                <span className="font-extrabold text-emerald-800">6 Days + Sun AM</span>
+                <span className="font-semibold text-emerald-800">6 Days + Sun AM</span>
               </div>
             </div>
           </div>
 
           {/* Recent Audit Events preview */}
-          <div className="bg-white rounded-3xl border-2 border-emerald-100 shadow-card p-6 space-y-4">
+          <div className="bg-white rounded-card border border-ivory-300 shadow-card p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-800">
                 Recent Audit Events

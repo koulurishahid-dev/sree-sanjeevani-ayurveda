@@ -78,14 +78,10 @@ export async function POST(request: NextRequest) {
   }
 }
 
-export async function GET(request: NextRequest) {
-  try {
-    const appointments = await clinicStore.getAppointments();
-    return NextResponse.json({ success: true, appointments });
-  } catch (error: any) {
-    return NextResponse.json(
-      { success: false, message: "Failed to fetch appointments" },
-      { status: 500 }
-    );
-  }
+export async function GET() {
+  // Patient data is restricted to the password-protected Staff Dashboard.
+  return NextResponse.json(
+    { success: false, message: "Unauthorized. Use the Staff Dashboard to view bookings." },
+    { status: 401 }
+  );
 }

@@ -57,28 +57,36 @@ CREATE TABLE IF NOT EXISTS clinic_holidays (
 );
 
 -- 4. Appointment Requests Table
-CREATE TYPE appointment_status AS ENUM ('pending', 'confirmed', 'rescheduled', 'cancelled');
+CREATE TYPE appointment_status AS ENUM ('booked', 'pending', 'confirmed', 'arrived', 'completed', 'no_show', 'rescheduled', 'cancelled');
 
 CREATE TABLE IF NOT EXISTS appointment_requests (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     reference_no VARCHAR(30) UNIQUE NOT NULL,
+    manage_token VARCHAR(64) UNIQUE,
     patient_name VARCHAR(150) NOT NULL,
     phone VARCHAR(20) NOT NULL,
     email VARCHAR(150),
     service_id UUID REFERENCES services(id) ON DELETE SET NULL,
     service_name VARCHAR(200),
+    problem_chip VARCHAR(40),
+    source VARCHAR(20) DEFAULT 'online',
     requested_date DATE NOT NULL,
     requested_time_slot VARCHAR(50) NOT NULL,
     consultation_mode VARCHAR(20) DEFAULT 'in_clinic',
     online_platform VARCHAR(30),
     non_sensitive_message TEXT,
-    status appointment_status DEFAULT 'pending',
+    status appointment_status DEFAULT 'booked',
     admin_notes TEXT,
     consent_obtained BOOLEAN NOT NULL DEFAULT TRUE,
     patient_ip_hash VARCHAR(64),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
+
+-- Prevent double-booking on the same date + slot; cancelled slots reopen automatically
+CREATE UNIQUE INDEX IF NOT EXISTS idx_unique_active_slot
+  ON appointment_requests (requested_date, requested_time_slot)
+  WHERE status <> 'cancelled';
 
 -- Indexes for appointment queries
 CREATE INDEX IF NOT EXISTS idx_appointments_ref ON appointment_requests(reference_no);

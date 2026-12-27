@@ -71,12 +71,16 @@ export default function Navbar() {
     return false;
   };
 
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   return (
     <>
       {/* Slim Top Bar: Hours & Phone (hides smoothly on scroll) */}
       <div
-        className={`bg-forest-950 text-white text-sm transition-all duration-300 overflow-hidden ${
-          scrolled ? "max-h-0 py-0 opacity-0 border-b-0" : "max-h-20 py-2 px-4 opacity-100 border-b border-forest-900"
+        className={`ayur-topbar text-sm transition-all duration-300 overflow-hidden ${
+          scrolled ? "max-h-0 py-0 opacity-0 border-b-0" : "max-h-20 py-2 px-4 opacity-100"
         }`}
       >
         <div className="max-w-site mx-auto flex items-center justify-between gap-x-3 text-xs sm:text-sm">
@@ -124,19 +128,17 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Navigation Header: Transparent/soft on top, solid cream with shadow after 40px scroll */}
+      {/* Main Navigation Header: Warm sandalwood cream with thin gold border */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? "bg-ivory/95 backdrop-blur-md shadow-card border-b border-ivory-300"
-            : "bg-ivory/80 backdrop-blur-sm border-b border-ivory-200/70"
+        className={`ayur-header sticky top-0 z-40 backdrop-blur-md transition-all duration-300 ${
+          scrolled ? "shadow-md" : ""
         }`}
       >
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between py-2.5 gap-3">
             {/* Logo and Brand */}
             <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white p-0.5 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200 border border-ivory-300 shrink-0 overflow-hidden">
+              <div className="ayur-brand-logo w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl p-0.5 flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shrink-0 overflow-hidden">
                 <Image
                   src="/logo.png"
                   alt="Sree Sanjeevani Ayurveda Vaidyalayam Logo"
@@ -147,10 +149,10 @@ export default function Navbar() {
                 />
               </div>
               <div className="flex flex-col justify-center min-w-0">
-                <span className="text-base sm:text-lg font-semibold font-heading text-ink-heading leading-tight truncate">
+                <span className="ayur-brand-title text-base sm:text-xl font-semibold leading-tight truncate">
                   Sree Sanjeevani
                 </span>
-                <span className="text-xs text-forest-900 font-medium leading-tight truncate">
+                <span className="ayur-brand-sub text-xs font-medium leading-tight truncate">
                   Ayurvedha Vaidyalayam · Nellore
                 </span>
               </div>
@@ -162,10 +164,8 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${
-                    isActive(link.href)
-                      ? "text-forest-900 bg-ivory-200 font-semibold"
-                      : "text-ink-body hover:text-forest-900 hover:bg-ivory-200/60"
+                  className={`ayur-nav-link px-3.5 py-2 rounded-full text-sm font-medium ${
+                    isActive(link.href) ? "ayur-nav-link-active font-semibold" : ""
                   }`}
                 >
                   {link.label}
@@ -214,7 +214,7 @@ export default function Navbar() {
             <div className="hidden sm:flex items-center shrink-0">
               <Link
                 href="/book"
-                className="btn-lift inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest-900 hover:bg-terracotta-500 text-white text-sm font-semibold shadow-emerald"
+                className="ayur-header-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold"
               >
                 <Calendar className="w-4 h-4 text-turmeric-400 shrink-0" />
                 <span>{t.nav.book}</span>

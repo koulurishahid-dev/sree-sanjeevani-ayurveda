@@ -35,7 +35,7 @@ export const initialTestimonials: Testimonial[] = [
     id: "test-4",
     patient_initials: "N. Lakshmi",
     location: "Stonehousepet, Nellore",
-    feedback_text: "Very authentic Kerala Panchakarma therapies. The therapists are well-trained and adhere strictly to traditional Ayurvedic hygiene. Dr. Khan monitors every stage personally. Highly recommended for genuine Ayurvedic healing in Nellore.",
+    feedback_text: "Very authentic Keraliya Panchakarma therapies. The therapists are well-trained and adhere strictly to traditional Ayurvedic hygiene. Dr. Khan monitors every stage personally. Highly recommended for genuine Ayurvedic healing in Nellore.",
     treatment_received: "Abhyanga & Herb-Infused Swedana",
     rating: 5,
     is_verified: true,

@@ -61,7 +61,7 @@ export default function AdminLoginPage() {
           <div className="w-16 h-16 rounded-2xl bg-forest-800 text-gold-400 mx-auto flex items-center justify-center font-bold text-2xl border border-forest-700 shadow-xl">
             శ్రీ
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-ivory-50 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-semibold font-heading text-ivory-50 tracking-tight">
             Clinic Administrator Portal
           </h1>
           <p className="text-xs text-sage-300">
@@ -70,7 +70,7 @@ export default function AdminLoginPage() {
         </div>
 
         {/* Login Card */}
-        <div className="mt-8 bg-forest-900 py-8 px-6 sm:px-10 rounded-3xl border border-forest-700 shadow-2xl space-y-6">
+        <div className="mt-8 bg-forest-900 py-8 px-6 sm:px-10 rounded-card border border-forest-700 shadow-2xl space-y-6">
           {error && (
             <div className="p-4 rounded-2xl bg-rose-950/80 border border-rose-800 text-rose-200 text-xs flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />

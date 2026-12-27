@@ -1,27 +1,45 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ClinicOpeningHours, ClinicSettings } from "@/lib/types";
+import { ClinicOpeningHours, ClinicSettings, ClinicHoliday } from "@/lib/types";
 import { clinicStore } from "@/lib/store";
-import { Settings, Clock, Phone, MapPin, Save, CheckCircle2 } from "lucide-react";
+import { Settings, Clock, Phone, MapPin, Save, CheckCircle2, CalendarOff, Trash2, Plus } from "lucide-react";
 
 export default function AdminSettingsPage() {
   const [hours, setHours] = useState<ClinicOpeningHours[]>([]);
   const [settings, setSettings] = useState<ClinicSettings | null>(null);
+  const [holidays, setHolidays] = useState<ClinicHoliday[]>([]);
+  const [newHolidayDate, setNewHolidayDate] = useState("");
+  const [newHolidayTitle, setNewHolidayTitle] = useState("");
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     async function load() {
-      const [hData, sData] = await Promise.all([
+      const [hData, sData, holData] = await Promise.all([
         clinicStore.getOpeningHours(),
         clinicStore.getSettings(),
+        clinicStore.getHolidays(),
       ]);
       setHours(hData);
       setSettings(sData);
+      setHolidays(holData);
     }
     load();
   }, []);
+
+  const handleAddHoliday = async () => {
+    if (!newHolidayDate) return;
+    const updated = await clinicStore.addHoliday(newHolidayDate, newHolidayTitle || "Doctor Leave");
+    setHolidays(updated);
+    setNewHolidayDate("");
+    setNewHolidayTitle("");
+  };
+
+  const handleRemoveHoliday = async (id: string) => {
+    const updated = await clinicStore.removeHoliday(id);
+    setHolidays(updated);
+  };
 
   const handleHourChange = (index: number, field: keyof ClinicOpeningHours, value: any) => {
     const updated = [...hours];
@@ -70,7 +88,7 @@ export default function AdminSettingsPage() {
 
       <form onSubmit={handleSaveAll} className="space-y-8">
         {/* Contact Information */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-sm space-y-6">
+        <div className="bg-white p-6 sm:p-8 rounded-card border border-ivory-300 shadow-sm space-y-6">
           <h3 className="text-base font-bold font-heading text-forest-900 flex items-center gap-2 pb-2 border-b border-ivory-200">
             <Phone className="w-4 h-4 text-forest-600" />
             <span>Public Contact Details</span>
@@ -152,7 +170,7 @@ export default function AdminSettingsPage() {
         </div>
 
         {/* Operating Hours by Day */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-sm space-y-6">
+        <div className="bg-white p-6 sm:p-8 rounded-card border border-ivory-300 shadow-sm space-y-6">
           <h3 className="text-base font-bold font-heading text-forest-900 flex items-center gap-2 pb-2 border-b border-ivory-200">
             <Clock className="w-4 h-4 text-forest-600" />
             <span>Weekly Consulting Schedule</span>
@@ -225,6 +243,87 @@ export default function AdminSettingsPage() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Holidays & Doctor Leave */}
+        <div className="bg-white p-6 sm:p-8 rounded-card border border-ivory-300 shadow-sm space-y-5">
+          <h3 className="text-base font-bold font-heading text-forest-900 flex items-center gap-2 pb-2 border-b border-ivory-200">
+            <CalendarOff className="w-4 h-4 text-forest-600" />
+            <span>Block Holidays &amp; Doctor Leave</span>
+          </h3>
+          <p className="text-xs text-forest-700">
+            Blocked dates are hidden immediately from the patient booking screen.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="date"
+              value={newHolidayDate}
+              onChange={(e) => setNewHolidayDate(e.target.value)}
+              className="px-3 py-2 rounded-xl border border-ivory-300 bg-ivory-50/50 text-xs text-forest-900"
+            />
+            <input
+              type="text"
+              placeholder="Reason (e.g. Festival, Doctor Leave)"
+              value={newHolidayTitle}
+              onChange={(e) => setNewHolidayTitle(e.target.value)}
+              className="flex-1 px-3 py-2 rounded-xl border border-ivory-300 bg-ivory-50/50 text-xs text-forest-900"
+            />
+            <button
+              type="button"
+              onClick={handleAddHoliday}
+              disabled={!newHolidayDate}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-forest-900 text-white text-xs font-semibold disabled:opacity-50"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Block Date</span>
+            </button>
+          </div>
+
+          {holidays.length === 0 ? (
+            <p className="text-xs text-forest-600 italic">No blocked dates scheduled.</p>
+          ) : (
+            <div className="divide-y divide-ivory-200 border border-ivory-200 rounded-2xl overflow-hidden">
+              {holidays.map((h) => (
+                <div key={h.id} className="flex items-center justify-between px-4 py-2.5 text-xs bg-ivory-50/50">
+                  <div>
+                    <span className="font-bold text-forest-900">{h.holiday_date}</span>
+                    <span className="text-forest-700 ml-2">— {h.title}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveHoliday(h.id)}
+                    className="p-1.5 rounded-lg text-rose-700 hover:bg-rose-50"
+                    title="Remove blocked date"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Slot Length */}
+        <div className="bg-white p-6 rounded-card border border-ivory-300 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 className="text-sm font-bold text-forest-900">Default Slot Length</h3>
+            <p className="text-xs text-forest-600">Applies live to all days on the patient booking screen.</p>
+          </div>
+          <select
+            value={hours[0]?.slot_interval_minutes || 30}
+            onChange={(e) => {
+              const val = Number(e.target.value);
+              setHours(hours.map((h) => ({ ...h, slot_interval_minutes: val })));
+            }}
+            className="px-4 py-2 rounded-xl border border-ivory-300 bg-ivory-50 text-xs font-bold text-forest-900"
+          >
+            {[15, 20, 30, 45, 60].map((m) => (
+              <option key={m} value={m}>
+                {m} minutes per slot
+              </option>
+            ))}
+          </select>
         </div>
 
         {/* Submit */}

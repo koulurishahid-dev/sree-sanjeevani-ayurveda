@@ -84,28 +84,77 @@ function minutesTo12Hour(totalMinutes: number): string {
   return `${String(h12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${ampm}`;
 }
 
+function parseTimeToMinutes(timeStr: string | null | undefined, fallback: number): number {
+  if (!timeStr) return fallback;
+  const parts = timeStr.split(":");
+  const h = parseInt(parts[0], 10);
+  const m = parseInt(parts[1] || "0", 10);
+  if (Number.isNaN(h) || Number.isNaN(m)) return fallback;
+  return h * 60 + m;
+}
+
 /**
- * Generates OPD 30-minute time slots for a specific date:
- * Mon–Sat: 9:00 AM – 10:00 PM | Sunday: 9:00 AM – 10:30 PM
+ * Generates OPD time slots honoring daily hours & slot interval from Staff Settings.
+ * Defaults: Mon–Sat 9:00 AM – 10:00 PM | Sunday 9:00 AM – 10:30 PM, 30-min slots.
  */
-export function getTimeSlotsForDate(dateString?: string): TimeSlotOption[] {
+export function getTimeSlotsForDate(
+  dateString?: string,
+  schedule?: {
+    is_closed?: boolean;
+    morning_open?: string;
+    morning_close?: string;
+    evening_open?: string | null;
+    evening_close?: string | null;
+    slot_interval_minutes?: number;
+  } | null
+): TimeSlotOption[] {
+  if (schedule?.is_closed) return [];
   let dayOfWeek = 1;
   if (dateString) {
     const [y, m, d] = dateString.split("-").map(Number);
     if (y && m && d) dayOfWeek = new Date(y, m - 1, d).getDay();
   }
-  const endMinutes = dayOfWeek === 0 ? 22 * 60 + 30 : 22 * 60;
+  const interval = Math.max(15, Math.min(60, schedule?.slot_interval_minutes || 30));
+  const defaultEnd = dayOfWeek === 0 ? 22 * 60 + 30 : 22 * 60;
+  const windows: [number, number][] = [];
+
+  if (schedule?.morning_open && schedule?.morning_close) {
+    windows.push([
+      parseTimeToMinutes(schedule.morning_open, 9 * 60),
+      parseTimeToMinutes(schedule.morning_close, defaultEnd),
+    ]);
+    if (schedule.evening_open && schedule.evening_close) {
+      windows.push([
+        parseTimeToMinutes(schedule.evening_open, 17 * 60),
+        parseTimeToMinutes(schedule.evening_close, defaultEnd),
+      ]);
+    }
+  } else {
+    windows.push([9 * 60, defaultEnd]);
+  }
+
   const slots: TimeSlotOption[] = [];
-  for (let start = 9 * 60; start < endMinutes; start += 30) {
-    const period: TimeSlotOption["period"] =
-      start < 13 * 60 ? "morning" : start < 17 * 60 ? "afternoon" : "evening";
-    slots.push({
-      label: `${minutesTo12Hour(start)} - ${minutesTo12Hour(start + 30)}`,
-      startMinutes: start,
-      period,
-    });
+  for (const [startMin, endMin] of windows) {
+    for (let start = startMin; start + interval <= endMin; start += interval) {
+      const period: TimeSlotOption["period"] =
+        start < 13 * 60 ? "morning" : start < 17 * 60 ? "afternoon" : "evening";
+      slots.push({
+        label: `${minutesTo12Hour(start)} - ${minutesTo12Hour(start + interval)}`,
+        startMinutes: start,
+        period,
+      });
+    }
   }
   return slots;
+}
+
+export function generateManageToken(): string {
+  const bytes = new Uint8Array(12);
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  return Math.random().toString(36).slice(2) + Date.now().toString(36);
 }
 
 /**

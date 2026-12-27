@@ -49,7 +49,7 @@ export default function AdminAuditPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-3xl border border-ivory-300 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-card border border-ivory-300 shadow-sm overflow-hidden">
         {filtered.length === 0 ? (
           <div className="text-center py-16 text-forest-700 text-xs">
             No audit records found.

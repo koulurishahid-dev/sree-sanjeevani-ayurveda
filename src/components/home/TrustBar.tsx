@@ -16,7 +16,7 @@ const trustItems = [
   },
   {
     icon: Sparkles,
-    title: "Kerala Panchakarma",
+    title: "Keraliya Panchakarma",
     subtitle: "Ortho, Neuro & Detox Care",
   },
   {

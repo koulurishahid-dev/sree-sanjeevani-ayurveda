@@ -53,11 +53,11 @@ export default function BlogPostDetailPage({ params }: Props) {
 
       {/* Article Header */}
       <header className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-14 sm:py-20 border-b border-forest-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
+        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#C8921E_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-4 relative z-10">
-          <div className="flex flex-wrap items-center gap-3 text-xs text-emerald-300 font-semibold">
-            <span className="px-3.5 py-1 rounded-full bg-forest-900 border border-emerald-400/40">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-turmeric-300 font-semibold">
+            <span className="px-3.5 py-1 rounded-full bg-forest-900 border border-brass/50">
               {post.category}
             </span>
             <span>•</span>
@@ -69,12 +69,12 @@ export default function BlogPostDetailPage({ params }: Props) {
             <span>{formatDate(post.published_at)}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white leading-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold font-heading text-white leading-tight">
             {post.title}
           </h1>
 
           {post.title_te && (
-            <p className="text-lg sm:text-xl font-heading text-emerald-300 font-bold">
+            <p className="text-lg sm:text-xl font-heading text-turmeric-300 font-bold">
               {post.title_te}
             </p>
           )}
@@ -100,7 +100,7 @@ export default function BlogPostDetailPage({ params }: Props) {
 
       {/* Article Body */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-        <div className="bg-white rounded-3xl p-6 sm:p-12 border-2 border-emerald-100 shadow-card space-y-8">
+        <div className="bg-white rounded-card p-6 sm:p-12 border border-ivory-300 shadow-card space-y-8">
           {/* Excerpt callout */}
           <div className="p-5 rounded-2xl bg-forest-50 border-l-4 border-emerald-500 text-sm sm:text-base text-forest-950 italic leading-relaxed font-medium">
             &ldquo;{post.excerpt}&rdquo;
@@ -112,9 +112,9 @@ export default function BlogPostDetailPage({ params }: Props) {
               className="whitespace-pre-line leading-relaxed"
               dangerouslySetInnerHTML={{
                 __html: post.content
-                  .replace(/### (.*?)\n/g, '<h3 class="text-xl font-extrabold font-heading text-forest-950 mt-6 mb-2">$1</h3>')
+                  .replace(/### (.*?)\n/g, '<h3 class="text-xl font-semibold font-heading text-forest-950 mt-6 mb-2">$1</h3>')
                   .replace(/#### (.*?)\n/g, '<h4 class="text-lg font-bold font-heading text-emerald-900 mt-4 mb-2">$1</h4>')
-                  .replace(/\*\*(.*?)\*\*/g, '<strong class="font-extrabold text-forest-950">$1</strong>')
+                  .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-forest-950">$1</strong>')
                   .replace(/\*(.*?)\*/g, '<em class="italic text-emerald-800">$1</em>'),
               }}
             />
@@ -157,7 +157,7 @@ export default function BlogPostDetailPage({ params }: Props) {
             </div>
             <Link
               href="/book"
-              className="shrink-0 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-emerald transition-all flex items-center gap-2"
+              className="shrink-0 px-6 py-3 rounded-full bg-forest-900 hover:bg-forest-950 text-white font-semibold text-xs shadow-emerald transition-all flex items-center gap-2"
             >
               <Calendar className="w-4 h-4 text-emerald-200" />
               <span>Book Appointment</span>

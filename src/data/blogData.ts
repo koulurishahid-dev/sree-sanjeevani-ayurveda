@@ -4,9 +4,9 @@ export const initialBlogPosts: BlogPost[] = [
   {
     id: "post-1",
     slug: "science-of-kerala-panchakarma",
-    title: "The Classical Science of Kerala Panchakarma: How Cellular Cleansing Works",
+    title: "The Classical Science of Keraliya Panchakarma: How Cellular Cleansing Works",
     title_te: "కేరళ పంచకర్మ యొక్క విశిష్టత: శరీర అంతర్గత శుద్ధి ఎలా జరుగుతుంది?",
-    excerpt: "Explore the systematic three-stage logic behind authentic Kerala Panchakarma: Purvakarma, Pradhanakarma, and Paschatkarma, and why it must be medically supervised.",
+    excerpt: "Explore the systematic three-stage logic behind authentic Keraliya Panchakarma: Purvakarma, Pradhanakarma, and Paschatkarma, and why it must be medically supervised.",
     excerpt_te: "పూర్వకర్మ, ప్రధానకర్మ, మరియు పశ్చాత్కర్మ అనే మూడు దశల ద్వారా శరీర విషాలను ఎలా శుద్ధి చేస్తారో వివరంగా తెలుసుకోండి.",
     content: `
 ### Understanding Classical Panchakarma
@@ -19,7 +19,7 @@ When metabolic waste (*Ama*) accumulates due to improper digestion, stress, or s
 
 ### The Three Sacred Phases
 
-Authentic Kerala Panchakarma is never a single-day spa treatment. It is a carefully calibrated medical cycle divided into three distinct phases:
+Authentic Keraliya Panchakarma is never a single-day spa treatment. It is a carefully calibrated medical cycle divided into three distinct phases:
 
 #### 1. Purvakarma (Preparation)
 Before cellular toxins can be eliminated, they must be softened and guided back into the gastrointestinal tract:
@@ -43,7 +43,7 @@ The body's digestive fire (*Agni*) is tender following bio-purification. A gradu
     author_name: "Dr. Khaja Mastan",
     author_title: "Chief Ayurvedic Physician, Sree Sanjeevani Ayurvedha Vaidyalayam",
     read_time: "6 min read",
-    tags: ["Panchakarma", "Detoxification", "Ayurvedic Medicine", "Wellness", "Kerala Therapy"],
+    tags: ["Panchakarma", "Detoxification", "Ayurvedic Medicine", "Wellness", "Keraliya Therapy"],
     is_published: true,
     published_at: "2026-03-15T10:00:00Z",
   },

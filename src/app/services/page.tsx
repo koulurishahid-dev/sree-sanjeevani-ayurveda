@@ -52,18 +52,18 @@ export default function ServicesPage() {
     <div className="bg-white min-h-screen">
       {/* Header Banner: Deep Forest Green with Crisp White & Emerald */}
       <section className="bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white py-16 sm:py-24 border-b border-forest-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#34D399_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
+        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#C8921E_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950 px-4 py-1.5 rounded-full inline-block mb-3 border border-emerald-400/40">
+            <span className="text-xs font-bold uppercase tracking-wider text-turmeric-300 bg-emerald-950 px-4 py-1.5 rounded-full inline-block mb-3 border border-brass/50">
               Therapeutic Portfolio • Nellore
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-white">
+            <h1 className="text-3xl sm:text-5xl font-semibold font-heading text-white">
               Ayurvedic Treatments & Panchakarma
             </h1>
             <p className="text-base sm:text-lg text-emerald-100/90 mt-4 leading-relaxed">
-              Explore classical Kerala Panchakarma therapies, pain relief protocols, and specialized consultations administered under Dr. Khaja Mastan.
+              Explore classical Keraliya Panchakarma therapies, pain relief protocols, and specialized consultations administered under Dr. Khaja Mastan.
             </p>
           </div>
         </div>
@@ -111,7 +111,7 @@ export default function ServicesPage() {
           {loading ? (
             <div className="text-center py-20 text-forest-700 font-bold">Loading therapies...</div>
           ) : filtered.length === 0 ? (
-            <div className="text-center py-20 bg-forest-50 rounded-3xl border border-emerald-200 p-8">
+            <div className="text-center py-20 bg-forest-50 rounded-card border border-emerald-200 p-8">
               <p className="text-base text-forest-950 font-bold">
                 No treatments match your search criteria.
               </p>
@@ -120,7 +120,7 @@ export default function ServicesPage() {
                   setSelectedCategory("All");
                   setSearchQuery("");
                 }}
-                className="mt-4 px-6 py-2 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow-emerald"
+                className="mt-4 px-6 py-2 rounded-full bg-emerald-600 text-white text-xs font-semibold shadow-emerald"
               >
                 Reset Filters
               </button>
@@ -134,7 +134,7 @@ export default function ServicesPage() {
                 return (
                   <div
                     key={service.id}
-                    className="bg-white rounded-3xl overflow-hidden border border-emerald-100 shadow-card hover:shadow-card-hover hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between"
+                    className="bg-white rounded-card overflow-hidden border border-emerald-100 shadow-card hover:shadow-card-hover hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
                       {/* Image */}
@@ -152,7 +152,7 @@ export default function ServicesPage() {
                           </div>
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-forest-950/70 via-transparent to-transparent" />
-                        <span className="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-forest-900/90 text-white text-xs font-bold backdrop-blur-md border border-emerald-400/40">
+                        <span className="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-forest-900/90 text-white text-xs font-bold backdrop-blur-md border border-brass/50">
                           {service.category}
                         </span>
                       </div>
@@ -201,7 +201,7 @@ export default function ServicesPage() {
                         </div>
                         <div className="font-semibold text-forest-800">
                           Starting from{" "}
-                          <span className="font-extrabold text-emerald-700 text-sm">
+                          <span className="font-semibold text-emerald-700 text-sm">
                             {formatCurrency(service.price_starting)}
                           </span>
                         </div>
@@ -216,7 +216,7 @@ export default function ServicesPage() {
                         </Link>
                         <Link
                           href={`/book?service=${service.id}`}
-                          className="inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-emerald"
+                          className="inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-forest-900 hover:bg-forest-950 text-white text-xs font-bold transition-all shadow-emerald"
                         >
                           Book Therapy
                         </Link>
