@@ -30,8 +30,8 @@ const categoryIcons: Record<string, React.ElementType> = {
 const coreSpecialties = [
   {
     icon: Leaf,
-    title: "Panchakarma & Detox",
-    description: "Traditional Keraliya Panchakarma therapies and full-body detoxification programs.",
+    title: "Keraliya Panchakarma & Detox",
+    description: "Traditional Keraliya Panchakarma therapies, general body massage, and relaxation massage.",
   },
   {
     icon: Activity,
@@ -45,8 +45,8 @@ const coreSpecialties = [
   },
   {
     icon: Sparkles,
-    title: "Women's Health & Pediatrics",
-    description: "Specialized therapies for infertility, menstrual issues, and pediatric wellness programs such as Swarnamrutha Prashana.",
+    title: "Infertility, Women's & Pediatrics",
+    description: "Special Ayurvedic care for infertility, menstrual issues, and Swarnamrutha Prashana.",
   },
 ];
 

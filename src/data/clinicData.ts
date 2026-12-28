@@ -2,8 +2,8 @@ import { ClinicOpeningHours, ClinicSettings } from "@/lib/types";
 
 export const defaultClinicSettings: ClinicSettings = {
   clinic_name: "Sree Sanjeevani Ayurveda Vaidyasala",
-  doctor_name: "Dr. Khaja Mastan",
-  doctor_qualifications: "B.A.M.S. (Bachelor of Ayurvedic Medicine & Surgery)",
+  doctor_name: "Dr. K. Khaja Mastan",
+  doctor_qualifications: "B.A.M.S. · 3rd Generation Herbal Practitioner (Special Care: Infertility)",
   doctor_registration: "Reg. No. [AP-AYU-XXXX] | Board of Indian Medicine, Andhra Pradesh",
   phone: "+91 70756 49399",
   whatsapp_number: "917075649399",

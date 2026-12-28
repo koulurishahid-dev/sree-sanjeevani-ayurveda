@@ -181,16 +181,16 @@ export default function HeroSection() {
                   <div className="relative bg-gradient-to-b from-[#F8F1E3] to-[#EFE2C6] px-4 py-3.5 text-center border-t border-[#C8901E]/60">
                     <div className="flex items-center justify-center gap-2 mb-0.5">
                       <span className="h-px w-5 bg-[#C8901E]/60" />
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8502F]">
-                        {isTe ? "ఆయుర్వేద వైద్యులు" : "Ayurvedic Physician"}
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A8502F]">
+                        {isTe ? "3వ తరం మూలికా వైద్యులు" : "3rd Generation Herbal Practitioner"}
                       </span>
                       <span className="h-px w-5 bg-[#C8901E]/60" />
                     </div>
                     <p className="ayur-heading text-lg sm:text-xl font-semibold text-[#1F3D2B] leading-tight">
-                      Dr. Khaja Mastan
+                      Dr. K. Khaja Mastan
                     </p>
                     <p className="text-xs font-semibold text-[#8C6A2F] mt-0.5">
-                      B.A.M.S.
+                      B.A.M.S. · Special Care: Infertility
                     </p>
                   </div>
                 </div>
@@ -242,8 +242,8 @@ export default function HeroSection() {
               className="ayur-hero-subtitle text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed"
             >
               {isTe
-                ? "నెల్లూరులో శాస్త్రీయ కేరళ పంచకర్మ, నాడీ పరీక్ష & సాంప్రదాయ ఆయుర్వేద చికిత్స."
-                : "Calm, clinical Keraliya Panchakarma, Nadi Pariksha & traditional Ayurvedic care for lasting relief."}
+                ? "నెల్లూరులో శాస్త్రీయ కేరళీయ పంచకర్మ చికిత్సలు, జనరల్ బాడీ & రిలాక్స్ మసాజ్."
+                : "Keraliya Panchakarma, General Body & Relaxation Massage, and special care for Infertility."}
             </motion.p>
 
             {/* Primary Actions */}

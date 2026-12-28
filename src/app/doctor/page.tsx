@@ -52,13 +52,13 @@ export default function DoctorProfilePage() {
               <div className="p-6 sm:p-8 flex flex-col justify-between space-y-3">
                 <div>
                   <span className="text-xs font-semibold text-ink-heading bg-turmeric-50 px-2.5 py-0.5 rounded-full border border-turmeric-300">
-                    Authorized Clinic Physician
+                    3rd Generation Herbal Practitioner
                   </span>
                   <h2 className="text-2xl font-heading font-semibold text-ink-heading mt-2">
-                    Dr. Khaja Mastan
+                    Dr. K. Khaja Mastan
                   </h2>
                   <p className="text-sm font-semibold text-turmeric-700 mt-0.5">
-                    B.A.M.S. (Bachelor of Ayurvedic Medicine &amp; Surgery)
+                    B.A.M.S. · Special Treatment: Infertility
                   </p>
                 </div>
                 <div className="text-sm text-ink-body space-y-1.5 pt-2 border-t border-ivory-200">
