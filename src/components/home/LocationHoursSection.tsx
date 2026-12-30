@@ -5,7 +5,7 @@ import Link from "next/link";
 import { MapPin, Phone, Clock, MessageCircle, Navigation, ExternalLink, Calendar } from "lucide-react";
 import { clinicStore } from "@/lib/store";
 import { ClinicOpeningHours, ClinicSettings } from "@/lib/types";
-import { buildWhatsAppLink } from "@/lib/utils";
+import { buildWhatsAppLink, getKolkataNow } from "@/lib/utils";
 import Reveal from "@/components/ui/Reveal";
 
 export default function LocationHoursSection() {
@@ -22,11 +22,7 @@ export default function LocationHoursSection() {
       setHours(hoursData);
       setSettings(settingsData);
 
-      const now = new Date();
-      const utcTime = now.getTime() + now.getTimezoneOffset() * 60000;
-      const istTime = new Date(utcTime + 3600000 * 5.5);
-      const currentDay = istTime.getDay();
-      const currentTotalMin = istTime.getHours() * 60 + istTime.getMinutes();
+      const { dayOfWeek: currentDay, minutesSinceMidnight: currentTotalMin } = getKolkataNow();
 
       const todaySchedule = hoursData.find((h) => h.day_of_week === currentDay);
       if (todaySchedule && !todaySchedule.is_closed) {
@@ -57,7 +53,7 @@ export default function LocationHoursSection() {
                 Opening Hours in Nellore
               </h2>
               <p className="text-sm text-ink-body mt-1">
-                Listed as <strong className="text-ink-heading">Open 24 Hours</strong> on Google Maps · Please call ahead to confirm doctor availability.
+                Please call ahead to confirm doctor availability.
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 {isOpenNow ? (
@@ -87,13 +83,9 @@ export default function LocationHoursSection() {
                   <span className="font-semibold text-ink-heading">Sunday</span>
                   <span className="text-right text-ink-body font-medium">9:00 AM – 10:30 PM (OPD)</span>
                 </div>
-                <div className="p-4 sm:px-6 flex items-center justify-between text-sm bg-ivory-100/60">
-                  <span className="font-semibold text-ink-heading">Google Maps Listing</span>
-                  <span className="text-right text-forest-900 font-semibold">Open 24 Hours</span>
-                </div>
                 <div className="p-4 sm:px-6 flex items-center justify-between text-sm bg-ivory-100/40">
-                  <span className="font-semibold text-ink-heading">Amenities &amp; Payment</span>
-                  <span className="text-right text-ink-body font-medium">On-site parking · Cash accepted</span>
+                  <span className="font-semibold text-ink-heading">Payment</span>
+                  <span className="text-right text-ink-body font-medium">Cash accepted</span>
                 </div>
               </div>
             </div>

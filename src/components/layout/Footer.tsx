@@ -271,7 +271,7 @@ export default function Footer() {
             </div>
 
             <p className="text-sm text-[#F4EBD9]/85 leading-relaxed max-w-sm">
-              Authentic Keraliya Panchakarma and classical Ayurvedic care in Nellore under Dr. K. Khaja Mastan, B.A.M.S. Jamal Khan&apos;s treatments are also available in this hospital.
+              Authentic Keraliya Panchakarma and classical Ayurvedic care in Nellore under Dr. K. Khaja Mastan, B.A.M.S.
             </p>
 
             <div className="flex flex-col gap-1.5 text-sm text-[#F4EBD9]/90">
@@ -478,7 +478,7 @@ export default function Footer() {
                   <div>Mon – Sat: 9:00 AM – 10:00 PM</div>
                   <div>Sunday: 9:00 AM – 10:30 PM</div>
                   <div className="text-[#E5B94C]/90 text-xs">
-                    Open 24 Hours on Google Maps · Parking &amp; Cash
+                    Cash accepted
                   </div>
                 </div>
               </div>

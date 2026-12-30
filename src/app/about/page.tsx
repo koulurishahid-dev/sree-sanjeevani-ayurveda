@@ -4,9 +4,11 @@ import Image from "next/image";
 import { ShieldCheck, HeartPulse, Sparkles, Award, MapPin, CheckCircle2, Calendar, Phone } from "lucide-react";
 
 export const metadata = {
-  title: "About the Clinic | Sree Sanjeevani Ayurvedha Vaidyalayam Nellore",
+  title: "About the Clinic",
   description:
-    "Learn about Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, Andhra Pradesh. Dedicated to classical Ayurvedic healing, Keraliya Panchakarma Chikitsa, and ethical patient care.",
+    "Learn about our classical Ayurvedic healing practice, Keraliya Panchakarma standards, and ethical patient care in Nellore, Andhra Pradesh.",
+  alternates: { canonical: "/about" },
+  openGraph: { url: "/about" },
 };
 
 export default function AboutPage() {
@@ -25,7 +27,7 @@ export default function AboutPage() {
               Sree Sanjeevani Ayurvedha Vaidyalayam
             </h1>
             <p className="text-base sm:text-lg text-emerald-100/90 mt-4 leading-relaxed">
-              Rooted in the timeless wisdom of classical Ayurveda, our clinic in Nellore, Andhra Pradesh delivers authentic Keraliya Panchakarma Chikitsa under the clinical direction of Dr. Khaja Mastan, B.A.M.S. Jamal Khan&apos;s treatments are also available in this hospital.
+              Rooted in the timeless wisdom of classical Ayurveda, our clinic in Nellore, Andhra Pradesh delivers authentic Keraliya Panchakarma Chikitsa under the clinical direction of Dr. K. Khaja Mastan, B.A.M.S.
             </p>
           </div>
         </div>

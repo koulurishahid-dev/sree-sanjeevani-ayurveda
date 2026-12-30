@@ -3,9 +3,11 @@ import Link from "next/link";
 import { ShieldCheck, Lock, Eye, FileText, ArrowLeft } from "lucide-react";
 
 export const metadata = {
-  title: "Privacy Policy | Sree Sanjeevani Ayurvedha Vaidyalayam Nellore",
+  title: "Privacy Policy",
   description:
-    "Privacy Policy and Patient Data Protection guidelines for Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, Andhra Pradesh.",
+    "Privacy Policy and patient data protection practices for our Ayurvedic clinic in Nellore, Andhra Pradesh.",
+  alternates: { canonical: "/privacy-policy" },
+  openGraph: { url: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {
@@ -56,7 +58,7 @@ export default function PrivacyPolicyPage() {
               <li><strong>Patient Identity:</strong> Full Name.</li>
               <li><strong>Contact Information:</strong> Active phone number (for appointment slot confirmation and SMS/WhatsApp reminders) and optional email address.</li>
               <li><strong>Appointment Preference:</strong> Requested therapy/service, preferred date, and preferred time window.</li>
-              <li><strong>Non-Sensitive Note:</strong> Any general non-confidential preference you choose to share (e.g. &ldquo;cervical neck stiffness&rdquo;).</li>
+              <li><strong>Non-Sensitive Note:</strong> Any general non-confidential preference you choose to share (no diagnostic reports or confidential medical history).</li>
             </ul>
           </div>
 
@@ -97,7 +99,7 @@ export default function PrivacyPolicyPage() {
               5. Data Security and Retention
             </h2>
             <p>
-              All appointment records are stored within secure database environments utilizing Row Level Security (RLS) policies and industry-standard encryption protocols. Administrative access is restricted solely to authorized clinic reception staff and Dr. Khaja Mastan with multi-factor authentication.
+              Administrative access to the clinic dashboard is password-protected for authorized clinic staff. Online appointment submissions are minimized to name, mobile number, and preferred slot. When a dedicated Supabase database is connected, Row Level Security (RLS) policies defined in our database schema restrict record access to authorized administrators.
             </p>
             <p>
               Appointment booking requests are retained only for the duration necessary to satisfy operational follow-up and statutory clinical audit requirements, following which digital identifiers are securely purged or anonymized.

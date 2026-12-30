@@ -22,7 +22,7 @@ export const translations = {
     hero: {
       badge: "Authentic Keraliya Panchakarma in Nellore",
       title: "Authentic Keraliya Panchakarma in Nellore",
-      subtitle: "Pulse-based diagnosis and classical Ayurvedic therapies by Dr. Khaja Mastan, B.A.M.S. Jamal Khan's treatments are also available in this hospital.",
+      subtitle: "Pulse-based diagnosis and classical Ayurvedic therapies by Dr. K. Khaja Mastan, B.A.M.S.",
       bookButton: "Book Consultation",
       servicesButton: "Explore Treatments",
       callNow: "Call Clinic",
@@ -50,7 +50,7 @@ export const translations = {
       title: "Meet Dr. Khaja Mastan",
       qualifications: "B.A.M.S. (Bachelor of Ayurvedic Medicine & Surgery)",
       registrationNotice: "Registered Ayurvedic Medical Practitioner with Andhra Pradesh Medical Board",
-      bio: "Dr. Khaja Mastan is a dedicated Ayurvedic physician providing authentic Keraliya Panchakarma Chikitsa in Nellore. The clinic emphasizes accurate Nadi Pariksha (Pulse Assessment), personalized dosha balancing, and classical care for chronic musculoskeletal, metabolic, and lifestyle conditions. Jamal Khan's treatments are also available in this hospital.",
+      bio: "Dr. K. Khaja Mastan is a dedicated Ayurvedic physician providing authentic Keraliya Panchakarma Chikitsa in Nellore. The clinic emphasizes accurate Nadi Pariksha (Pulse Assessment), personalized dosha balancing, and classical wellness care.",
       principles: [
         "Classical Ayurvedic Diagnostics (Nadi, Mutra, Mala, Jihwa Pariksha)",
         "Authentic Keraliya Panchakarma execution without commercial dilution",
@@ -125,7 +125,7 @@ export const translations = {
     hero: {
       badge: "నెల్లూరులో ప్రామాణిక కేరళ పంచకర్మ చికిత్స",
       title: "నెల్లూరులో ప్రామాణిక కేరళ పంచకర్మ",
-      subtitle: "డాక్టర్ ఖాజా మస్తాన్ (B.A.M.S.) ఆధ్వర్యంలో శాస్త్రీయ ఆయుర్వేద & కేరళ పంచకర్మ చికిత్సలు. జమాల్ ఖాన్ చికిత్సలు కూడా ఈ ఆసుపత్రిలో అందుబాటులో ఉన్నాయి.",
+      subtitle: "డాక్టర్ ఖాజా మస్తాన్ (B.A.M.S.) ఆధ్వర్యంలో శాస్త్రీయ ఆయుర్వేద & కేరళీయ పంచకర్మ చికిత్సలు.",
       bookButton: "అపాయింట్‌మెంట్ బుక్ చేయండి",
       servicesButton: "చికిత్సలను చూడండి",
       callNow: "కాల్ చేయండి",
@@ -153,7 +153,7 @@ export const translations = {
       title: "డాక్టర్ ఖాజా మస్తాన్ గారి గురించి",
       qualifications: "B.A.M.S. (బ్యాచిలర్ ఆఫ్ ఆయుర్వేదిక్ మెడిసిన్ అండ్ సర్జరీ)",
       registrationNotice: "ఆంధ్రప్రదేశ్ ఆయుర్వేద వైద్య మండలిలో నమోదైన ప్రాక్టీషనర్",
-      bio: "డాక్టర్ ఖాజా మస్తాన్ గారు నెల్లూరులో ప్రామాణిక కేరళ పంచకర్మ చికిత్సలను అందిస్తున్నారు. నాడీ పరీక్ష ద్వారా రోగి శరీర తత్వాన్ని గుర్తించి, కీళ్ల నొప్పులు, వెన్ను సమస్యలు మరియు దీర్ఘకాలిక సమస్యలకు శాస్త్రీయ చికిత్సలు అందిస్తారు. జమాల్ ఖాన్ చికిత్సలు కూడా ఈ ఆసుపత్రిలో అందుబాటులో ఉన్నాయి.",
+      bio: "డాక్టర్ ఖాజా మస్తాన్ గారు నెల్లూరులో ప్రామాణిక కేరళీయ పంచకర్మ చికిత్సలను అందిస్తున్నారు. నాడీ పరీక్ష ద్వారా రోగి శరీర తత్వాన్ని గుర్తించి, శాస్త్రీయ ఆయుర్వేద మార్గదర్శకత్వం అందిస్తారు.",
       principles: [
         "శాస్త్రీయ ఆయుర్వేద నిర్ధారణ (నాడీ, మూత్ర, మల, జిహ్వ పరీక్షలు)",
         "కేరళ పంచకర్మ చికిత్సల ప్రామాణిక అమలు",

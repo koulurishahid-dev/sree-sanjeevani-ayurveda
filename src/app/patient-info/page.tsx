@@ -3,9 +3,11 @@ import Link from "next/link";
 import { Shield, Clock, HeartPulse, FileText, Calendar, Phone, Car } from "lucide-react";
 
 export const metadata = {
-  title: "Patient Information & Visit Guide | Sree Sanjeevani Ayurveda Vaidyasala Nellore",
+  title: "Patient Information & Visit Guide",
   description:
-    "Everything you need to know before visiting Dr. Khaja Mastan in Nellore. Preparation for Nadi Pariksha, clinic policies, OPD timings, and parking details.",
+    "Preparation for Nadi Pariksha, clinic policies, OPD timings, and payment details before visiting our Nellore clinic.",
+  alternates: { canonical: "/patient-info" },
+  openGraph: { url: "/patient-info" },
 };
 
 export default function PatientInfoPage() {
@@ -38,7 +40,7 @@ export default function PatientInfoPage() {
                 OPD Timings
               </h2>
               <p className="text-sm text-ink-body leading-relaxed">
-                Mon–Sat: 9:00 AM – 10:00 PM · Sunday: 9:00 AM – 10:30 PM. Listed as Open 24 Hours on Google Maps. Please call ahead to confirm doctor availability.
+                Mon–Sat: 9:00 AM – 10:00 PM · Sunday: 9:00 AM – 10:30 PM. Please call ahead to confirm doctor availability.
               </p>
             </div>
 
@@ -83,10 +85,10 @@ export default function PatientInfoPage() {
                 <Car className="w-5 h-5 text-forest-900" />
               </div>
               <h2 className="text-xl font-heading font-semibold text-ink-heading">
-                Parking &amp; Payment
+                Payment
               </h2>
               <p className="text-sm text-ink-body leading-relaxed">
-                On-site customer parking is available at James Garden, beside Navata Transport. Cash payments are accepted.
+                Located at James Garden, beside Navata Transport, Nellore. Cash payments are accepted.
               </p>
             </div>
 

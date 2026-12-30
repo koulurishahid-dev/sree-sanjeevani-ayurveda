@@ -1,17 +1,17 @@
 import { ClinicOpeningHours, ClinicSettings } from "@/lib/types";
 
 export const defaultClinicSettings: ClinicSettings = {
-  clinic_name: "Sree Sanjeevani Ayurveda Vaidyasala",
+  clinic_name: "Sree Sanjeevani Ayurveda Vaidyalayam",
   doctor_name: "Dr. K. Khaja Mastan",
-  doctor_qualifications: "B.A.M.S. · 3rd Generation Herbal Practitioner (Special Care: Infertility)",
-  doctor_registration: "Reg. No. [AP-AYU-XXXX] | Board of Indian Medicine, Andhra Pradesh",
+  doctor_qualifications: "B.A.M.S. · 3rd Generation Herbal Practitioner",
+  doctor_registration: "",
   phone: "+91 70756 49399",
   whatsapp_number: "917075649399",
   email: "care@sreesanjeevani.in",
   address_line: "Door No. 15/02/12, Beside Navata Transport, Opposite Ward Sachivalayam, Near Atmakur Bus Stand, James Garden, Ramamurthy Nagar, Nellore, Andhra Pradesh 524001",
   google_maps_url: "https://www.google.com/maps/search/?api=1&query=Sree+Sanjeevani+Ayurveda+Vaidyalayam+Beside+Navata+Transport+James+Garden+Nellore",
-  consultation_fee_note: "Listed as Open 24 Hours on Google Maps. OPD Hours: Mon–Sat 9:00 AM–10:00 PM, Sun 9:00 AM–10:30 PM. Patients are advised to call ahead to confirm doctor availability. On-site parking available; cash payments accepted.",
-  notice_banner: "Ayurvedic Hospital & Keraliya Panchakarma Center in Nellore (Est. 2008) · 4.9★ on Google & Justdial. Jamal Khan's treatments are also available in this hospital.",
+  consultation_fee_note: "OPD Hours: Mon–Sat 9:00 AM–10:00 PM, Sun 9:00 AM–10:30 PM. Patients are advised to call ahead to confirm doctor availability. Cash payments accepted.",
+  notice_banner: "Ayurvedic Hospital & Keraliya Panchakarma Center in Nellore (Est. 2008) · 4.9★ on Justdial.",
   updated_at: new Date().toISOString(),
 };
 

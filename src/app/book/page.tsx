@@ -3,9 +3,11 @@ import AppointmentForm from "@/components/booking/AppointmentForm";
 import { HeartPulse } from "lucide-react";
 
 export const metadata = {
-  title: "Book Appointment | Sree Sanjeevani Ayurveda Nellore",
+  title: "Book Appointment",
   description:
-    "Book an appointment at Sree Sanjeevani Ayurveda, Nellore in under 30 seconds. Only free slots shown, no login or payment required.",
+    "Book a consultation slot in Nellore in under 30 seconds. Only free OPD slots shown, no login or payment required.",
+  alternates: { canonical: "/book" },
+  openGraph: { url: "/book" },
 };
 
 export default function BookAppointmentPage() {

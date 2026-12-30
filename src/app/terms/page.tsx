@@ -3,9 +3,11 @@ import Link from "next/link";
 import { FileText, AlertTriangle, ShieldCheck, ArrowLeft } from "lucide-react";
 
 export const metadata = {
-  title: "Terms and Conditions | Sree Sanjeevani Ayurvedha Vaidyalayam Nellore",
+  title: "Terms and Conditions",
   description:
-    "Terms and Conditions governing clinic appointments and website usage for Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore.",
+    "Terms and Conditions governing clinic appointments and website usage in Nellore, Andhra Pradesh.",
+  alternates: { canonical: "/terms" },
+  openGraph: { url: "/terms" },
 };
 
 export default function TermsPage() {

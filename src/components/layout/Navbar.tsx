@@ -87,7 +87,7 @@ export default function Navbar() {
           <div className="hidden sm:flex items-center gap-2">
             <Clock className="w-3.5 h-3.5 text-turmeric-400 shrink-0" />
             <span className="font-medium text-ivory-200">
-              <strong className="text-white">OPD:</strong> Mon–Sat 9 AM–10 PM | Sun 9 AM–10:30 PM · Open 24 Hours on Google Maps
+              <strong className="text-white">OPD:</strong> Mon–Sat 9 AM–10 PM | Sun 9 AM–10:30 PM
             </span>
           </div>
 

@@ -21,7 +21,7 @@ const trustItems = [
   },
   {
     icon: Video,
-    title: "Parking & Cash",
+    title: "Cash Accepted",
     subtitle: "OPD 9 AM–10 PM · Call Ahead",
   },
 ];

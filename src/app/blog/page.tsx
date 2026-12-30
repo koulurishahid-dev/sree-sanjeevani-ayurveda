@@ -5,9 +5,11 @@ import { BookOpen, Clock, User, ArrowRight, Tag } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 
 export const metadata = {
-  title: "Ayurvedic Health Education Blog | Sree Sanjeevani Ayurvedha Vaidyalayam Nellore",
+  title: "Ayurvedic Health Education Blog",
   description:
-    "Educational guides and articles on classical Ayurvedic medicine, Keraliya Panchakarma, Dinacharya daily routines, and spine care by Dr. Khaja Mastan in Nellore.",
+    "Educational guides and articles on classical Ayurvedic medicine, Keraliya Panchakarma, Dinacharya daily routines, and wellness in Nellore.",
+  alternates: { canonical: "/blog" },
+  openGraph: { url: "/blog" },
 };
 
 export default function BlogListingPage() {

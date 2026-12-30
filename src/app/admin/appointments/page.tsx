@@ -29,7 +29,7 @@ import { formatDate, toLocalDateString, getTimeSlotsForDate } from "@/lib/utils"
 const PROBLEM_OPTIONS: ProblemChip[] = [
   "Back pain",
   "Knee pain",
-  "Paralysis",
+  "Neck stiffness",
   "Stress/Sleep",
   "Other",
 ];

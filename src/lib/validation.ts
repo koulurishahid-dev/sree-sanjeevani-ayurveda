@@ -33,7 +33,7 @@ export const appointmentBookingSchema = z.object({
     .optional(),
 
   problem_chip: z
-    .enum(["Back pain", "Knee pain", "Paralysis", "Stress/Sleep", "Other"])
+    .enum(["Back pain", "Knee pain", "Neck stiffness", "Stress/Sleep", "Other"])
     .optional(),
 
   source: z

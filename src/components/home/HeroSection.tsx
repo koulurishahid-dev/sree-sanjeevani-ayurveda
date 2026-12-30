@@ -6,7 +6,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Calendar, MessageCircle, MapPin, Star, Sparkles, Clock } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { buildWhatsAppLink } from "@/lib/utils";
+import { buildWhatsAppLink, getKolkataNow } from "@/lib/utils";
 import { BLUR_DATA_URL } from "@/lib/imagePlaceholder";
 
 export default function HeroSection() {
@@ -16,11 +16,7 @@ export default function HeroSection() {
   const [statusText, setStatusText] = useState<{ open: boolean; label: string } | null>(null);
 
   useEffect(() => {
-    const now = new Date();
-    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-    const ist = new Date(utc + 3600000 * 5.5);
-    const day = ist.getDay();
-    const mins = ist.getHours() * 60 + ist.getMinutes();
+    const { dayOfWeek: day, minutesSinceMidnight: mins } = getKolkataNow();
     const closeMin = day === 0 ? 22 * 60 + 30 : 22 * 60;
     const open = mins >= 9 * 60 && mins < closeMin;
     const closeLabel = day === 0 ? "10:30 PM" : "10:00 PM";
@@ -129,70 +125,55 @@ export default function HeroSection() {
 
       <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Right: Doctor Portrait in Temple-Arch Frame with Pedestal Nameplate */}
+          {/* Right: Borderless Doctor Portrait with Soft Arch & Clean Pedestal Nameplate */}
           <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end">
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, scale: 0.95, y: 12 }}
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: prefersReduced ? 0 : 0.8, delay: prefersReduced ? 0 : 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-[250px] sm:max-w-[295px] lg:max-w-[335px]"
+              className="relative w-full max-w-[260px] sm:max-w-[305px] lg:max-w-[345px]"
             >
-              {/* Soft Breathing Golden Halo behind arch */}
+              {/* Soft Breathing Golden Halo behind portrait */}
               <div
                 aria-hidden="true"
-                className="ayur-aura-pulse absolute -inset-5 rounded-t-full rounded-b-3xl bg-gradient-to-b from-[#C8901E]/32 via-[#C8901E]/10 to-transparent blur-2xl pointer-events-none"
+                className="ayur-aura-pulse absolute -inset-6 rounded-t-full rounded-b-3xl bg-gradient-to-b from-[#C8901E]/24 via-[#C8901E]/8 to-transparent blur-2xl pointer-events-none"
               />
 
-              {/* Tiny Keraliya temple-arch gold finial dot at apex */}
-              <div
-                aria-hidden="true"
-                className="relative z-20 flex flex-col items-center -mb-2"
-              >
-                <span className="w-2.5 h-2.5 rounded-full bg-[#E5B94C] shadow-[0_0_12px_rgba(200,144,30,0.85)] ring-2 ring-[#173021]" />
-              </div>
+              {/* Borderless Arch Portrait + Seamless Pedestal Card */}
+              <div className="relative rounded-t-full rounded-b-2xl overflow-hidden shadow-[0_24px_56px_rgba(8,20,13,0.5)]">
+                {/* Portrait area — clean transparent cutout over warm deep-forest glow */}
+                <div className="relative aspect-[4/4.6] w-full overflow-hidden bg-[radial-gradient(ellipse_at_50%_38%,#2B563A_0%,#1D3B28_55%,#14291C_100%)]">
+                  {/* Subtle warm golden ambient rim light behind doctor's head */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-[8%] left-1/2 -translate-x-1/2 w-[76%] aspect-square rounded-full bg-[radial-gradient(circle,rgba(200,144,30,0.22)_0%,transparent_68%)] pointer-events-none"
+                  />
+                  <Image
+                    src="/images/dr-khaja-mastan-cutout.png"
+                    alt="Dr. K. Khaja Mastan, B.A.M.S., Sree Sanjeevani Ayurveda Vaidyalayam, Nellore"
+                    fill
+                    sizes="(max-width: 640px) 260px, (max-width: 1024px) 305px, 345px"
+                    className="object-contain object-bottom drop-shadow-[0_12px_28px_rgba(8,20,13,0.45)]"
+                    priority
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#14291C]/90 via-[#14291C]/25 to-transparent pointer-events-none"
+                  />
+                </div>
 
-              {/* Unified Arch + Pedestal Card */}
-              <div className="relative rounded-t-full rounded-b-2xl p-[5px] bg-gradient-to-b from-[#D4A32E] via-[#C8901E]/75 to-[#8C6A2F]/65 shadow-[0_22px_48px_rgba(8,20,13,0.55),0_0_30px_rgba(200,144,30,0.18)]">
-                <div className="rounded-t-full rounded-b-[13px] overflow-hidden bg-[#162C1F] border border-[#F4EBD9]/25">
-                  {/* Portrait area — clean headroom, warm harmonized tone, zero covering box */}
-                  <div className="relative aspect-[4/4.35] w-full overflow-hidden bg-[#1C3B28]">
-                    <Image
-                      src="/images/dr-khaja-mastan.png"
-                      alt="Dr. Khaja Mastan, B.A.M.S., Sree Sanjeevani Ayurvedha Vaidyalayam, Nellore"
-                      fill
-                      sizes="(max-width: 768px) 250px, 335px"
-                      placeholder="blur"
-                      blurDataURL={BLUR_DATA_URL}
-                      className="object-cover object-[50%_10%] scale-[1.01] brightness-[0.94] contrast-[1.03] saturate-[0.78]"
-                      priority
-                    />
-                    {/* Soft warm vignette blending edges seamlessly into the deep forest arch */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,transparent_48%,rgba(21,42,29,0.58)_100%)]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#162C1F] via-[#162C1F]/12 to-transparent"
-                    />
-                  </div>
-
-                  {/* Attached Sandalwood Pedestal Nameplate (nothing blocks the photo) */}
-                  <div className="relative bg-gradient-to-b from-[#F8F1E3] to-[#EFE2C6] px-4 py-3.5 text-center border-t border-[#C8901E]/60">
-                    <div className="flex items-center justify-center gap-2 mb-0.5">
-                      <span className="h-px w-5 bg-[#C8901E]/60" />
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A8502F]">
-                        {isTe ? "3వ తరం మూలికా వైద్యులు" : "3rd Generation Herbal Practitioner"}
-                      </span>
-                      <span className="h-px w-5 bg-[#C8901E]/60" />
-                    </div>
-                    <p className="ayur-heading text-lg sm:text-xl font-semibold text-[#1F3D2B] leading-tight">
-                      Dr. K. Khaja Mastan
-                    </p>
-                    <p className="text-xs font-semibold text-[#8C6A2F] mt-0.5">
-                      B.A.M.S. · Special Care: Infertility
-                    </p>
-                  </div>
+                {/* Seamless Borderless Sandalwood Nameplate */}
+                <div className="relative bg-gradient-to-b from-[#F8F1E3] to-[#EFE2C6] px-5 py-4 text-center">
+                  <span className="block w-10 h-[1.5px] bg-[#C8901E]/65 mx-auto mb-2.5 rounded-full" />
+                  <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A8502F] whitespace-nowrap">
+                    {isTe ? "3వ తరం మూలికా వైద్యులు" : "3rd Generation Herbal Practitioner"}
+                  </p>
+                  <p className="ayur-heading text-xl sm:text-[1.45rem] font-semibold text-[#1F3D2B] leading-tight mt-1">
+                    Dr. K. Khaja Mastan
+                  </p>
+                  <p className="text-xs font-semibold tracking-[0.12em] text-[#8C6A2F] mt-1">
+                    B.A.M.S.
+                  </p>
                 </div>
               </div>
             </motion.div>
@@ -232,7 +213,7 @@ export default function HeroSection() {
               ) : (
                 <>
                   Sree Sanjeevani
-                  <span className="block text-[#F4EBD9]/95">Ayurvedha Vaidyalayam</span>
+                  <span className="block text-[#F4EBD9]/95">Ayurveda Vaidyalayam</span>
                 </>
               )}
             </motion.h1>
@@ -243,7 +224,7 @@ export default function HeroSection() {
             >
               {isTe
                 ? "నెల్లూరులో శాస్త్రీయ కేరళీయ పంచకర్మ చికిత్సలు, జనరల్ బాడీ & రిలాక్స్ మసాజ్."
-                : "Keraliya Panchakarma, General Body & Relaxation Massage, and special care for Infertility."}
+                : "Keraliya Panchakarma, Nadi Pariksha, General Body & Relaxation Massage in Nellore."}
             </motion.p>
 
             {/* Primary Actions */}
@@ -297,7 +278,7 @@ export default function HeroSection() {
               <span>
                 {isTe
                   ? "నవత ట్రాన్స్‌పోర్ట్ పక్కన, జేమ్స్ గార్డెన్, నెల్లూరు"
-                  : "Beside Navata Transport, James Garden, Nellore · On-site parking"}
+                  : "Beside Navata Transport, James Garden, Nellore"}
               </span>
             </motion.p>
           </div>

@@ -23,15 +23,17 @@ export default function ContactPage() {
     phone: "",
     subject: "General Consultation Enquiry",
     message: "",
+    consent: false,
   });
 
   const whatsappGeneralUrl = buildWhatsAppLink(
     "917075649399",
-    "Namaste Dr. Khaja Mastan, I am reaching out through the website to inquire about clinic timings and consultation appointments in Nellore."
+    "Namaste Dr. K. Khaja Mastan, I am reaching out through the website to inquire about clinic timings and consultation appointments in Nellore."
   );
 
   const handleInquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!inquiry.consent) return;
     setFormSent(true);
   };
 
@@ -121,16 +123,13 @@ export default function ContactPage() {
                     <Clock className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <div className="space-y-0.5 text-xs">
                       <div>
-                        <strong>Google Maps:</strong> Open 24 Hours
-                      </div>
-                      <div>
                         <strong>OPD (Mon – Sat):</strong> 9:00 AM – 10:00 PM
                       </div>
                       <div>
                         <strong>OPD (Sunday):</strong> 9:00 AM – 10:30 PM
                       </div>
                       <div className="text-emerald-800 pt-1">
-                        Call ahead to confirm doctor availability. On-site customer parking available; cash payments accepted.
+                        Call ahead to confirm doctor availability. Cash payments accepted.
                       </div>
                     </div>
                   </div>
@@ -264,6 +263,25 @@ export default function ContactPage() {
                       <div className="text-[11px] text-emerald-800 mt-1 font-medium">
                         🔒 Medical confidentiality: Sensitive medical files should be brought to in-person consultation only.
                       </div>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-ivory-100 border border-ivory-300">
+                      <label className="flex items-start gap-2.5 cursor-pointer text-xs text-forest-900">
+                        <input
+                          type="checkbox"
+                          required
+                          checked={inquiry.consent}
+                          onChange={(e) => setInquiry({ ...inquiry, consent: e.target.checked })}
+                          className="mt-0.5 w-4 h-4 rounded accent-forest-900 cursor-pointer"
+                        />
+                        <span>
+                          I agree to the{" "}
+                          <Link href="/privacy-policy" className="underline font-semibold text-forest-900">
+                            Privacy Policy
+                          </Link>{" "}
+                          and consent to the clinic contacting me regarding this inquiry.
+                        </span>
+                      </label>
                     </div>
 
                     <button

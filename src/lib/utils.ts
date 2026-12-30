@@ -41,13 +41,55 @@ export function formatDate(dateString: string): string {
 }
 
 /**
+ * Returns local YYYY-MM-DD string in Asia/Kolkata timezone (IST, UTC+5:30).
+ */
+export function getKolkataNow(): {
+  dateStr: string;
+  dayOfWeek: number;
+  minutesSinceMidnight: number;
+  tomorrowDateStr: string;
+} {
+  const now = new Date();
+  const dateFmt = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  const timeFmt = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  const dayFmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    weekday: "short",
+  });
+  const dayMap: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const dateStr = dateFmt.format(now);
+  const [hStr, mStr] = timeFmt.format(now).split(":");
+  const h = parseInt(hStr, 10) % 24;
+  const m = parseInt(mStr, 10);
+  const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+  return {
+    dateStr,
+    dayOfWeek: dayMap[dayFmt.format(now)] ?? 1,
+    minutesSinceMidnight: h * 60 + m,
+    tomorrowDateStr: dateFmt.format(tomorrow),
+  };
+}
+
+/**
  * Returns local YYYY-MM-DD string for a given Date object.
  */
 export function toLocalDateString(date: Date = new Date()): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
 }
 
 /**

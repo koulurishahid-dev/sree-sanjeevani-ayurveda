@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Service } from "@/lib/types";
+import { initialServices } from "@/data/servicesData";
 import { clinicStore } from "@/lib/store";
 import { BLUR_DATA_URL } from "@/lib/imagePlaceholder";
 import Reveal from "@/components/ui/Reveal";
@@ -36,24 +37,26 @@ const coreSpecialties = [
   {
     icon: Activity,
     title: "Orthopedic & Spine Care",
-    description: "Treatments for spondylitis, arthritis, knee pain, and spine misalignment.",
+    description: "Supportive Ayurvedic care for neck stiffness, back discomfort, and joint mobility.",
   },
   {
     icon: Stethoscope,
-    title: "Neurological & Chronic Conditions",
-    description: "Management for paralysis, high blood pressure, diabetes, ulcers, and cholesterol.",
+    title: "Classical Wellness Consultations",
+    description: "Individualized Nadi Pariksha, dosha assessment, and traditional lifestyle guidance.",
   },
   {
     icon: Sparkles,
-    title: "Infertility, Women's & Pediatrics",
-    description: "Special Ayurvedic care for infertility, menstrual issues, and Swarnamrutha Prashana.",
+    title: "Rejuvenation & Pediatric Wellness",
+    description: "Traditional Rasayana care, relaxation therapies, and seasonal Swarnamrutha Prashana.",
   },
 ];
 
 export default function ServicesOverview() {
   const { language, t } = useLanguage();
-  const [services, setServices] = useState<Service[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [services, setServices] = useState<Service[]>(() =>
+    initialServices.filter((s) => s.is_active)
+  );
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     async function load() {

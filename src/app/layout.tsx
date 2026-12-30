@@ -11,24 +11,24 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   title: {
-    default: "Sree Sanjeevani Ayurvedha Vaidyalayam | Dr. Khaja Mastan | Nellore",
-    template: "%s | Sree Sanjeevani Ayurvedha Vaidyalayam",
+    default: "Sree Sanjeevani Ayurveda Vaidyalayam | Nellore",
+    template: "%s | Sree Sanjeevani Ayurveda Vaidyalayam",
   },
   description:
-    "Authentic Keraliya Panchakarma, pulse diagnosis (Nadi Pariksha), and classical Ayurvedic therapies by Dr. Khaja Mastan, B.A.M.S. in Nellore, Andhra Pradesh. Jamal Khan's treatments are also available.",
+    "Authentic Keraliya Panchakarma, pulse diagnosis (Nadi Pariksha), and classical Ayurvedic care by Dr. K. Khaja Mastan, B.A.M.S. in Nellore, Andhra Pradesh.",
   keywords: [
     "Ayurvedic clinic in Nellore",
-    "Dr. Khaja Mastan Nellore",
+    "Dr. K. Khaja Mastan Nellore",
     "Keraliya Panchakarma Chikitsa Nellore",
-    "Sree Sanjeevani Ayurvedha Vaidyalayam",
+    "Sree Sanjeevani Ayurveda Vaidyalayam",
     "Shirodhara Nellore",
     "Ayurveda spine and joint care Andhra Pradesh",
     "Nadi Pariksha Nellore",
     "Elakizhi Kati Vasti Nellore",
   ],
-  authors: [{ name: "Dr. Khaja Mastan, B.A.M.S." }],
-  creator: "Sree Sanjeevani Ayurvedha Vaidyalayam",
-  publisher: "Sree Sanjeevani Ayurvedha Vaidyalayam",
+  authors: [{ name: "Dr. K. Khaja Mastan, B.A.M.S." }],
+  creator: "Sree Sanjeevani Ayurveda Vaidyalayam",
+  publisher: "Sree Sanjeevani Ayurveda Vaidyalayam",
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: SITE_URL,
@@ -38,28 +38,28 @@ export const metadata: Metadata = {
     apple: "/icon.png",
   },
   openGraph: {
-    title: "Sree Sanjeevani Ayurvedha Vaidyalayam — Keraliya Panchakarma in Nellore",
+    title: "Sree Sanjeevani Ayurveda Vaidyalayam — Keraliya Panchakarma in Nellore",
     description:
-      "Pulse-based diagnosis and classical Ayurvedic therapies by Dr. Khaja Mastan, B.A.M.S. in Nellore, Andhra Pradesh.",
+      "Pulse-based diagnosis and classical Ayurvedic care by Dr. K. Khaja Mastan, B.A.M.S. in Nellore, Andhra Pradesh.",
     url: SITE_URL,
-    siteName: "Sree Sanjeevani Ayurvedha Vaidyalayam",
+    siteName: "Sree Sanjeevani Ayurveda Vaidyalayam",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "/images/og-cover.svg",
+        url: "/images/og-cover.png",
         width: 1200,
         height: 630,
-        alt: "Sree Sanjeevani Ayurvedha Vaidyalayam — Keraliya Panchakarma in Nellore",
+        alt: "Sree Sanjeevani Ayurveda Vaidyalayam — Keraliya Panchakarma in Nellore",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sree Sanjeevani Ayurvedha Vaidyalayam | Nellore",
+    title: "Sree Sanjeevani Ayurveda Vaidyalayam | Nellore",
     description:
-      "Authentic Keraliya Panchakarma and Nadi Pariksha by Dr. Khaja Mastan, B.A.M.S.",
-    images: ["/images/og-cover.svg"],
+      "Authentic Keraliya Panchakarma and Nadi Pariksha by Dr. K. Khaja Mastan, B.A.M.S.",
+    images: ["/images/og-cover.png"],
   },
   robots: {
     index: true,
@@ -86,16 +86,9 @@ export default function RootLayout({
     "name": "Sree Sanjeevani Ayurveda Vaidyasala",
     "alternateName": "Sree Sanjeevani Ayurveda Vaidyalayam",
     "url": SITE_URL,
-    "image": `${SITE_URL}/images/og-cover.svg`,
+    "image": `${SITE_URL}/images/og-cover.png`,
     "foundingDate": "2008",
     "paymentAccepted": "Cash",
-    "amenityFeature": [
-      {
-        "@type": "LocationFeatureSpecification",
-        "name": "On-site customer parking",
-        "value": true
-      }
-    ],
     "sameAs": [
       "https://www.instagram.com/sreesanjveevaniayurveda/",
       "https://www.youtube.com/@khajamastan966",

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import BrassLampSuccess from "@/components/booking/BrassLampSuccess";
 import {
@@ -30,7 +31,7 @@ import {
 import { clinicStore } from "@/lib/store";
 import {
   formatDate,
-  toLocalDateString,
+  getKolkataNow,
   getTimeSlotsForDate,
   buildWhatsAppLink,
   buildGoogleCalendarLink,
@@ -49,7 +50,7 @@ const PROFILE_KEY = "ssav_returning_patient_v1";
 const PROBLEM_CHIPS: { value: ProblemChip; en: string; te: string }[] = [
   { value: "Back pain", en: "Back pain", te: "నడుము నొప్పి" },
   { value: "Knee pain", en: "Knee pain", te: "మోకాలి నొప్పి" },
-  { value: "Paralysis", en: "Paralysis", te: "పక్షవాతం" },
+  { value: "Neck stiffness", en: "Neck stiffness", te: "మెడ నొప్పి" },
   { value: "Stress/Sleep", en: "Stress / Sleep", te: "ఒత్తిడి / నిద్ర" },
   { value: "Other", en: "Other", te: "ఇతర సమస్య" },
 ];
@@ -58,13 +59,10 @@ export default function AppointmentForm() {
   const { language, setLanguage } = useLanguage();
   const isTe = language === "te";
   const prefersReduced = useReducedMotion();
+  const searchParams = useSearchParams();
+  const preselectedServiceParam = searchParams.get("service");
 
-  const todayStr = useMemo(() => toLocalDateString(new Date()), []);
-  const tomorrowStr = useMemo(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + 1);
-    return toLocalDateString(d);
-  }, []);
+  const { dateStr: todayStr, tomorrowDateStr: tomorrowStr } = useMemo(() => getKolkataNow(), []);
 
   const [appointments, setAppointments] = useState<AppointmentRequest[]>([]);
   const [openingHours, setOpeningHours] = useState<ClinicOpeningHours[]>([]);
@@ -146,9 +144,9 @@ export default function AppointmentForm() {
     const schedule = openingHours.find((h) => h.day_of_week === dow) || null;
     const allSlots = getTimeSlotsForDate(selectedDate, schedule);
 
-    const now = new Date();
+    const { minutesSinceMidnight } = getKolkataNow();
     const isToday = selectedDate === todayStr;
-    const nowMin = now.getHours() * 60 + now.getMinutes() + 10;
+    const nowMin = minutesSinceMidnight + 10;
 
     const free = allSlots.filter((slot) => {
       if (isToday && slot.startMinutes <= nowMin) return false;
@@ -194,8 +192,8 @@ export default function AppointmentForm() {
       phone: phone.trim(),
       requested_date: selectedDate,
       requested_time_slot: selectedSlot,
-      service_id: "consultation",
-      service_name: problemChip || "Ayurvedic Consultation",
+      service_id: preselectedServiceParam || "consultation",
+      service_name: preselectedServiceParam || problemChip || "Ayurvedic Consultation",
       problem_chip: problemChip,
       consultation_mode: "in_clinic" as const,
       source: "online" as const,
@@ -741,7 +739,7 @@ export default function AppointmentForm() {
 
       <p className="text-center text-xs text-ink-body flex items-center justify-center gap-1.5">
         <MapPin className="w-3.5 h-3.5 text-forest-900 shrink-0" />
-        <span>James Garden, Beside Navata Transport, Nellore · On-site parking</span>
+        <span>James Garden, Beside Navata Transport, Nellore</span>
       </p>
     </div>
   );

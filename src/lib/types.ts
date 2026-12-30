@@ -10,7 +10,7 @@ export type AppointmentStatus =
 export type ConsultationMode = 'in_clinic' | 'online_video';
 export type OnlinePlatform = 'Google Meet' | 'Zoom';
 export type BookingSource = 'online' | 'walk_in' | 'phone';
-export type ProblemChip = 'Back pain' | 'Knee pain' | 'Paralysis' | 'Stress/Sleep' | 'Other';
+export type ProblemChip = 'Back pain' | 'Knee pain' | 'Neck stiffness' | 'Stress/Sleep' | 'Other';
 
 export interface ClinicHoliday {
   id: string;

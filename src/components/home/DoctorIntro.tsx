@@ -26,7 +26,7 @@ export default function DoctorIntro() {
               Dr. Khaja Mastan, B.A.M.S.
             </h2>
             <p className="text-base text-ink-body mt-2">
-              Authorized physician in Nellore providing classical Ayurvedic &amp; Keraliya Panchakarma care. <span className="text-ink-heading font-medium">Jamal Khan&apos;s treatments are also available in this hospital.</span>
+              Authorized physician in Nellore providing classical Ayurvedic &amp; Keraliya Panchakarma care.
             </p>
           </div>
         </Reveal>
@@ -65,11 +65,11 @@ export default function DoctorIntro() {
                 <div className="space-y-2.5 text-sm text-ink-body pt-3 border-t border-ivory-200">
                   <div className="flex items-start gap-2">
                     <ShieldCheck className="w-4 h-4 text-turmeric-600 shrink-0 mt-1" />
-                    <span>Authorized Practitioner · Reg. No. [AP-AYU-XXXX], Board of Indian Medicine, AP</span>
+                    <span>Board of Indian Medicine, Andhra Pradesh</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <Award className="w-4 h-4 text-turmeric-600 shrink-0 mt-1" />
-                    <span>Consultations, Nadi Pariksha &amp; Keraliya Panchakarma care. Jamal Khan&apos;s treatments are also available in this hospital.</span>
+                    <span>Consultations, Nadi Pariksha &amp; Keraliya Panchakarma care.</span>
                   </div>
                 </div>
               </div>

@@ -6,16 +6,18 @@ import Image from "next/image";
 import { Clock, Tag, ArrowRight, Search, CheckCircle2, Filter } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Service } from "@/lib/types";
+import { initialServices } from "@/data/servicesData";
 import { clinicStore } from "@/lib/store";
 import { formatCurrency } from "@/lib/utils";
 
 export default function ServicesPage() {
   const { language, t } = useLanguage();
-  const [services, setServices] = useState<Service[]>([]);
-  const [filtered, setFiltered] = useState<Service[]>([]);
+  const initialActive = initialServices.filter((s) => s.is_active);
+  const [services, setServices] = useState<Service[]>(initialActive);
+  const [filtered, setFiltered] = useState<Service[]>(initialActive);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     async function load() {

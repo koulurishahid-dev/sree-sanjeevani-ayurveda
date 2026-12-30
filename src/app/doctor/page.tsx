@@ -14,9 +14,11 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Dr. Khaja Mastan, B.A.M.S. | Sree Sanjeevani Ayurvedha Vaidyalayam | Nellore",
+  title: "Dr. K. Khaja Mastan, B.A.M.S.",
   description:
-    "Dr. Khaja Mastan, B.A.M.S. is the authorized Ayurvedic physician at Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore. Jamal Khan's treatments are also available in this hospital.",
+    "Dr. K. Khaja Mastan, B.A.M.S. is an Ayurvedic physician in Nellore offering classical Ayurvedic consultations and Keraliya Panchakarma care.",
+  alternates: { canonical: "/doctor" },
+  openGraph: { url: "/doctor" },
 };
 
 export default function DoctorProfilePage() {
@@ -33,7 +35,7 @@ export default function DoctorProfilePage() {
               Dr. Khaja Mastan, B.A.M.S.
             </h1>
             <p className="text-base sm:text-lg text-ivory-200/90">
-              Authorized physician at Sree Sanjeevani Ayurvedha Vaidyalayam, delivering classical Ayurvedic &amp; Keraliya Panchakarma care. Jamal Khan&apos;s treatments are also available in this hospital.
+              Authorized physician delivering classical Ayurvedic &amp; Keraliya Panchakarma care in Nellore.
             </p>
           </div>
 
@@ -58,13 +60,12 @@ export default function DoctorProfilePage() {
                     Dr. K. Khaja Mastan
                   </h2>
                   <p className="text-sm font-semibold text-turmeric-700 mt-0.5">
-                    B.A.M.S. · Special Treatment: Infertility
+                    B.A.M.S.
                   </p>
                 </div>
                 <div className="text-sm text-ink-body space-y-1.5 pt-2 border-t border-ivory-200">
-                  <p>• Reg. No. [AP-AYU-XXXX] · Board of Indian Medicine, AP</p>
+                  <p>• Board of Indian Medicine, Andhra Pradesh</p>
                   <p>• Authorized Physician in Nellore Clinic</p>
-                  <p>• Jamal Khan&apos;s treatments are also available in this hospital</p>
                 </div>
               </div>
             </div>
@@ -102,7 +103,7 @@ export default function DoctorProfilePage() {
               Dr. Khaja Mastan is an Ayurvedic physician committed to practicing classical Ayurveda with scientific discipline and therapeutic rigor. Having completed formal institutional B.A.M.S. education and clinical training in the traditions of Keraliya Panchakarma, the clinic guides patients through systemic bio-cleansing, chronic pain rehabilitation, and constitutional health restoration.
             </p>
             <p className="text-sm sm:text-base text-forest-900 leading-relaxed font-normal">
-              At Sree Sanjeevani Ayurvedha Vaidyalayam in Nellore, we maintain that true Ayurvedic healing demands time, precision, and adherence to foundational principles (Jamal Khan&apos;s treatments are also available in this hospital):
+              At Sree Sanjeevani Ayurveda Vaidyalayam in Nellore, we maintain that true Ayurvedic healing demands time, precision, and adherence to foundational principles:
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
@@ -162,7 +163,7 @@ export default function DoctorProfilePage() {
                 Consultation Timings in Nellore
               </h3>
               <p className="text-xs sm:text-sm text-forest-800 mt-1">
-                OPD: Mon – Sat 9:00 AM – 10:00 PM | Sun 9:00 AM – 10:30 PM (Open 24 Hours on Google Maps · Call ahead to confirm)
+                OPD: Mon – Sat 9:00 AM – 10:00 PM | Sun 9:00 AM – 10:30 PM (Call ahead to confirm)
               </p>
               <p className="text-xs text-emerald-800 font-bold mt-1">
                 15/02/12, James Garden, Beside Navata Transport, Near Atmakur Bus Stand, Nellore Bazar, AP 524001

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { AppointmentRequest, ClinicHoliday, ClinicOpeningHours } from "@/lib/types";
 import { clinicStore } from "@/lib/store";
-import { formatDate, toLocalDateString, getTimeSlotsForDate } from "@/lib/utils";
+import { formatDate, getKolkataNow, getTimeSlotsForDate } from "@/lib/utils";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function ManageBookingPage() {
@@ -24,12 +24,7 @@ export default function ManageBookingPage() {
   const { language } = useLanguage();
   const isTe = language === "te";
 
-  const todayStr = useMemo(() => toLocalDateString(new Date()), []);
-  const tomorrowStr = useMemo(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + 1);
-    return toLocalDateString(d);
-  }, []);
+  const { dateStr: todayStr, tomorrowDateStr: tomorrowStr } = useMemo(() => getKolkataNow(), []);
 
   const [booking, setBooking] = useState<AppointmentRequest | null>(null);
   const [allBookings, setAllBookings] = useState<AppointmentRequest[]>([]);
@@ -69,9 +64,9 @@ export default function ManageBookingPage() {
     const dow = y && m && d ? new Date(y, m - 1, d).getDay() : 1;
     const schedule = openingHours.find((h) => h.day_of_week === dow) || null;
     const slots = getTimeSlotsForDate(newDate, schedule);
-    const now = new Date();
+    const { minutesSinceMidnight } = getKolkataNow();
     const isToday = newDate === todayStr;
-    const nowMin = now.getHours() * 60 + now.getMinutes() + 10;
+    const nowMin = minutesSinceMidnight + 10;
 
     return slots.filter((s) => {
       if (isToday && s.startMinutes <= nowMin) return false;
