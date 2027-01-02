@@ -16,6 +16,7 @@ import {
   Clock,
 } from "lucide-react";
 import {
+  AppointmentKind,
   AppointmentRequest,
   AppointmentStatus,
   BookingSource,
@@ -69,6 +70,7 @@ export default function AdminAppointmentsPage() {
   const [quickPhone, setQuickPhone] = useState("");
   const [quickProblem, setQuickProblem] = useState<ProblemChip | undefined>(undefined);
   const [quickSource, setQuickSource] = useState<BookingSource>("walk_in");
+  const [quickKind, setQuickKind] = useState<AppointmentKind>("doctor_op");
   const [quickError, setQuickError] = useState<string | null>(null);
   const [quickSaving, setQuickSaving] = useState(false);
 
@@ -181,11 +183,18 @@ export default function AdminAppointmentsPage() {
       phone: quickPhone.trim(),
       requested_date: quickDate,
       requested_time_slot: quickSlot,
-      service_id: "consultation",
-      service_name: quickProblem || "Ayurvedic Consultation",
+      service_id: quickKind === "video_call" ? "video-consultation" : quickKind === "treatment" ? "treatment" : "doctor-op",
+      service_name:
+        quickKind === "video_call"
+          ? "Video Call (Google Meet)"
+          : quickKind === "treatment"
+          ? quickProblem || "Treatment / Therapy"
+          : "Doctor OP Consultation",
       problem_chip: quickProblem,
       source: quickSource,
-      consultation_mode: "in_clinic",
+      appointment_kind: quickKind,
+      consultation_mode: quickKind === "video_call" ? "online_video" : "in_clinic",
+      online_platform: quickKind === "video_call" ? "Google Meet" : undefined,
       consent_obtained: true,
     });
     setQuickSaving(false);
@@ -324,6 +333,13 @@ export default function AdminAppointmentsPage() {
                       <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border capitalize ${statusClass}`}>
                         {apt.status.replace("_", " ")}
                       </span>
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-turmeric-50 border border-turmeric-300 text-forest-950">
+                        {apt.appointment_kind === "video_call" || apt.consultation_mode === "online_video"
+                          ? `Video Call${apt.online_platform ? ` (${apt.online_platform})` : ""}`
+                          : apt.appointment_kind === "treatment"
+                          ? "Treatment"
+                          : "Doctor OP"}
+                      </span>
                       {apt.source && apt.source !== "online" && (
                         <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-ivory-100 border border-ivory-300 text-ink-body capitalize">
                           {apt.source.replace("_", "-")}
@@ -415,6 +431,29 @@ export default function AdminAppointmentsPage() {
             )}
 
             <form onSubmit={handleQuickAdd} className="space-y-3.5">
+              <div className="grid grid-cols-3 gap-1.5">
+                {(
+                  [
+                    { id: "doctor_op" as AppointmentKind, label: "Doctor OP" },
+                    { id: "treatment" as AppointmentKind, label: "Treatment" },
+                    { id: "video_call" as AppointmentKind, label: "Video Call" },
+                  ]
+                ).map((k) => (
+                  <button
+                    key={k.id}
+                    type="button"
+                    onClick={() => setQuickKind(k.id)}
+                    className={`min-h-[38px] rounded-xl border text-xs font-semibold ${
+                      quickKind === k.id
+                        ? "bg-turmeric-500 text-forest-950 border-turmeric-600"
+                        : "bg-white text-ink-body border-ivory-300"
+                    }`}
+                  >
+                    {k.label}
+                  </button>
+                ))}
+              </div>
+
               <div className="grid grid-cols-2 gap-2">
                 {(["walk_in", "phone"] as BookingSource[]).map((src) => (
                   <button

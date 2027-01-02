@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Lock, Mail, Key, ShieldCheck, AlertCircle, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { useAdminAuth } from "@/context/AdminAuthContext";
 
@@ -56,10 +57,17 @@ export default function AdminLoginPage() {
           <span>Return to Public Website</span>
         </Link>
 
-        {/* Brand Icon */}
+        {/* Brand Logo */}
         <div className="text-center space-y-2">
-          <div className="w-16 h-16 rounded-2xl bg-forest-800 text-gold-400 mx-auto flex items-center justify-center font-bold text-2xl border border-forest-700 shadow-xl">
-            శ్రీ
+          <div className="w-16 h-16 rounded-2xl bg-white p-1 mx-auto flex items-center justify-center border border-[#C8901E]/65 shadow-xl overflow-hidden">
+            <Image
+              src="/logo.png"
+              alt="Sree Sanjeevani Ayurveda Vaidyalayam Logo"
+              width={64}
+              height={64}
+              className="w-full h-full object-contain"
+              priority
+            />
           </div>
           <h1 className="text-2xl sm:text-3xl font-semibold font-heading text-ivory-50 tracking-tight">
             Clinic Administrator Portal

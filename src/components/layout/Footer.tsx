@@ -502,7 +502,7 @@ export default function Footer() {
 
         {/* Bottom Copyright Bar */}
         <div className="pt-5 flex flex-col sm:flex-row items-center justify-between text-xs sm:text-sm text-[#F4EBD9]/75 gap-3">
-          <p>© {new Date().getFullYear()} {t.footer.copyright}</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} {t.footer.copyright}</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy-policy" className="hover:text-[#E5B94C] transition-colors">
               {t.footer.privacyPolicy}

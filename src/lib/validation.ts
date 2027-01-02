@@ -69,6 +69,11 @@ export const appointmentBookingSchema = z.object({
     .enum(["in_clinic", "online_video"])
     .default("in_clinic"),
 
+  appointment_kind: z
+    .enum(["doctor_op", "treatment", "video_call"])
+    .optional()
+    .default("doctor_op"),
+
   online_platform: z
     .enum(["Google Meet", "Zoom"])
     .optional(),

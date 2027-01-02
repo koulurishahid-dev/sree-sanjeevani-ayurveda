@@ -156,7 +156,7 @@ export default function LocationHoursSection() {
                 className="flex items-center justify-between p-4 rounded-2xl border border-turmeric-300 bg-turmeric-50/60 text-ink-heading hover:bg-turmeric-50 transition-colors text-sm font-semibold"
               >
                 <span className="flex items-center gap-2.5">
-                  <span>⭐ 4.9/5 Rated on Justdial (97+ Reviews)</span>
+                  <span>★ 4.9 / 5 Rated on Justdial (97+ Ratings)</span>
                 </span>
                 <ExternalLink className="w-4 h-4 text-turmeric-700" />
               </a>

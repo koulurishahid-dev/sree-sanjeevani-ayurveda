@@ -33,7 +33,14 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
       try {
         const stored = localStorage.getItem(ADMIN_STORAGE_KEY);
         if (stored) {
-          setUser(JSON.parse(stored));
+          const parsed = JSON.parse(stored) as AdminUserSession;
+          // Auto-migrate stale demo session name & role
+          if (parsed.email?.toLowerCase() === "admin@sreesanjeevani.com") {
+            parsed.name = "Dr. K. Khaja Mastan (Admin)";
+            parsed.role = "super_admin";
+            localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(parsed));
+          }
+          setUser(parsed);
         }
       } catch (err) {
         console.warn("Failed to read admin session:", err);
@@ -67,6 +74,47 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
+    // Check added staff accounts (local store)
+    if (typeof window !== "undefined") {
+      try {
+        const rawStaff = localStorage.getItem("ssav_staff_accounts_v1");
+        if (rawStaff) {
+          const staffList = JSON.parse(rawStaff) as Array<{
+            id: string;
+            full_name: string;
+            email: string;
+            password: string;
+            role: string;
+            is_active: boolean;
+          }>;
+          const match = staffList.find(
+            (s) =>
+              s.email.toLowerCase().trim() === email.toLowerCase().trim() &&
+              s.password === pass
+          );
+          if (match) {
+            if (!match.is_active) {
+              return {
+                success: false,
+                error: "This staff account is disabled. Contact the administrator.",
+              };
+            }
+            const sessionUser: AdminUserSession = {
+              email: match.email,
+              role: match.role,
+              name: match.full_name,
+              loginTime: new Date().toISOString(),
+            };
+            setUser(sessionUser);
+            localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(sessionUser));
+            return { success: true };
+          }
+        }
+      } catch (err) {
+        console.warn("Failed reading staff accounts:", err);
+      }
+    }
+
     // Default Demo Administrator Credentials for immediate testing
     const demoEmail = process.env.ADMIN_DEMO_EMAIL || "admin@sreesanjeevani.com";
     const demoPassword = process.env.ADMIN_DEMO_PASSWORD || "Ayurveda@Nellore2026";
@@ -77,8 +125,8 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
     ) {
       const sessionUser: AdminUserSession = {
         email: demoEmail,
-        role: "clinic_manager",
-        name: "Dr. Khaja Mastan & Reception",
+        role: "super_admin",
+        name: "Dr. K. Khaja Mastan (Admin)",
         loginTime: new Date().toISOString(),
       };
       setUser(sessionUser);

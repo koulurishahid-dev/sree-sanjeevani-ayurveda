@@ -20,14 +20,20 @@ import {
   AlertCircle,
   ExternalLink,
   RefreshCw,
+  Stethoscope,
+  Sparkles,
+  Video,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
+  AppointmentKind,
   AppointmentRequest,
   ClinicHoliday,
   ClinicOpeningHours,
+  OnlinePlatform,
   ProblemChip,
 } from "@/lib/types";
+import { initialServices } from "@/data/servicesData";
 import { clinicStore } from "@/lib/store";
 import {
   formatDate,
@@ -68,6 +74,14 @@ export default function AppointmentForm() {
   const [openingHours, setOpeningHours] = useState<ClinicOpeningHours[]>([]);
   const [holidays, setHolidays] = useState<ClinicHoliday[]>([]);
   const [ready, setReady] = useState(false);
+
+  const [appointmentKind, setAppointmentKind] = useState<AppointmentKind>(
+    preselectedServiceParam ? "treatment" : "doctor_op"
+  );
+  const [selectedTreatment, setSelectedTreatment] = useState<string>(
+    preselectedServiceParam || initialServices[0]?.slug || ""
+  );
+  const [onlinePlatform, setOnlinePlatform] = useState<OnlinePlatform>("Google Meet");
 
   const [selectedDate, setSelectedDate] = useState(todayStr);
   const [selectedSlot, setSelectedSlot] = useState("");
@@ -187,15 +201,32 @@ export default function AppointmentForm() {
       return;
     }
 
+    const activeTreatment = initialServices.find(
+      (s) => s.slug === selectedTreatment || s.id === selectedTreatment
+    );
+    const kindLabel =
+      appointmentKind === "video_call"
+        ? `Video Call (${onlinePlatform})`
+        : appointmentKind === "treatment"
+        ? activeTreatment?.title_en || "Panchakarma / Treatment"
+        : "Doctor OP Consultation";
+
     const payload = {
       patient_name: patientName.trim(),
       phone: phone.trim(),
       requested_date: selectedDate,
       requested_time_slot: selectedSlot,
-      service_id: preselectedServiceParam || "consultation",
-      service_name: preselectedServiceParam || problemChip || "Ayurvedic Consultation",
+      service_id:
+        appointmentKind === "treatment"
+          ? activeTreatment?.id || selectedTreatment || "treatment"
+          : appointmentKind === "video_call"
+          ? "video-consultation"
+          : "doctor-op",
+      service_name: kindLabel,
       problem_chip: problemChip,
-      consultation_mode: "in_clinic" as const,
+      consultation_mode: appointmentKind === "video_call" ? ("online_video" as const) : ("in_clinic" as const),
+      appointment_kind: appointmentKind,
+      online_platform: appointmentKind === "video_call" ? onlinePlatform : undefined,
       source: "online" as const,
       honeypot,
       consent_obtained: true,
@@ -331,6 +362,19 @@ export default function AppointmentForm() {
             <div>
               <span className="text-xs text-ink-body block">{isTe ? "ఫోన్" : "Mobile"}</span>
               <span className="font-semibold text-ink-heading">{confirmed.phone}</span>
+            </div>
+            <div className="col-span-2">
+              <span className="text-xs text-ink-body block">{isTe ? "అపాయింట్‌మెంట్ రకం" : "Appointment Type"}</span>
+              <span className="inline-flex items-center gap-1.5 mt-0.5 px-3 py-0.5 rounded-full bg-turmeric-50 border border-turmeric-300 text-forest-950 font-semibold text-xs">
+                {confirmed.service_name || "Doctor OP Consultation"}
+              </span>
+              {confirmed.consultation_mode === "online_video" && (
+                <p className="text-xs text-ink-body mt-1">
+                  {isTe
+                    ? `${confirmed.online_platform || "Google Meet"} లింక్ మా సిబ్బంది ద్వారా పంపబడుతుంది.`
+                    : `Your ${confirmed.online_platform || "Google Meet"} link will be shared by clinic staff before the slot.`}
+                </p>
+              )}
             </div>
             {confirmed.problem_chip && (
               <div className="col-span-2">
@@ -500,6 +544,92 @@ export default function AppointmentForm() {
         )}
 
         <form onSubmit={handleConfirm} className="space-y-6">
+          {/* 0. APPOINTMENT TYPE: Doctor OP | Treatment | Video Call */}
+          <div className="space-y-2.5">
+            <label className="block text-sm font-semibold text-ink-heading">
+              {isTe ? "అపాయింట్‌మెంట్ రకం ఎంచుకోండి" : "Select appointment type"}
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              {(
+                [
+                  { id: "doctor_op" as AppointmentKind, label: isTe ? "డాక్టర్ OP" : "Doctor OP", sub: isTe ? "క్లినిక్ సంప్రదింపు" : "In-clinic", Icon: Stethoscope },
+                  { id: "treatment" as AppointmentKind, label: isTe ? "చికిత్స" : "Treatment", sub: isTe ? "పంచకర్మ / మసాజ్" : "Therapy", Icon: Sparkles },
+                  { id: "video_call" as AppointmentKind, label: isTe ? "వీడియో కాల్" : "Video Call", sub: isTe ? "ఆన్‌లైన్" : "Online", Icon: Video },
+                ]
+              ).map((opt) => {
+                const active = appointmentKind === opt.id;
+                const Icon = opt.Icon;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setAppointmentKind(opt.id)}
+                    className={`min-h-[60px] p-2 rounded-xl border text-center flex flex-col items-center justify-center gap-0.5 transition-all ${
+                      active
+                        ? "bg-forest-900 text-white border-forest-900 shadow-sm ring-2 ring-turmeric-400/50"
+                        : "bg-ivory-100/60 text-ink-heading border-ivory-300 hover:border-brass"
+                    }`}
+                  >
+                    <Icon className={`w-4 h-4 ${active ? "text-turmeric-400" : "text-forest-900"}`} />
+                    <span className="text-xs sm:text-sm font-semibold leading-tight">{opt.label}</span>
+                    <span className={`text-[10px] leading-tight ${active ? "text-ivory-200" : "text-ink-body"}`}>
+                      {opt.sub}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {appointmentKind === "treatment" && (
+              <div className="pt-1">
+                <select
+                  value={selectedTreatment}
+                  onChange={(e) => setSelectedTreatment(e.target.value)}
+                  aria-label="Select treatment"
+                  className="w-full min-h-[46px] px-3.5 rounded-xl border border-ivory-300 bg-ivory-100/50 text-sm font-medium text-ink-heading"
+                >
+                  {initialServices
+                    .filter((s) => s.is_active)
+                    .map((s) => (
+                      <option key={s.id} value={s.slug}>
+                        {isTe && s.title_te ? s.title_te : s.title_en}
+                      </option>
+                    ))}
+                </select>
+              </div>
+            )}
+
+            {appointmentKind === "video_call" && (
+              <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-turmeric-50/70 border border-turmeric-300">
+                <span className="text-xs font-semibold text-ink-heading">
+                  {isTe ? "వీడియో ప్లాట్‌ఫారమ్:" : "Video platform:"}
+                </span>
+                <div className="flex items-center gap-2">
+                  {(["Google Meet", "Zoom"] as OnlinePlatform[]).map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => setOnlinePlatform(p)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                        onlinePlatform === p
+                          ? "bg-forest-900 text-white border-forest-900"
+                          : "bg-white text-ink-heading border-ivory-300"
+                      }`}
+                    >
+                      {p}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <p className="text-[11px] text-ink-body">
+              {isTe
+                ? "డాక్టర్ OP, చికిత్స మరియు వీడియో కాల్ — మూడింటికీ ఒకే ఖాళీ టైమ్ స్లాట్లు వర్తిస్తాయి."
+                : "Doctor OP, Treatment, and Video Call all share the same live time slots to prevent double booking."}
+            </p>
+          </div>
+
           {/* 1. PICK A DAY */}
           <div className="space-y-2.5">
             <label className="block text-sm font-semibold text-ink-heading">

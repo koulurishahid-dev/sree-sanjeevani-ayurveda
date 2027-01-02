@@ -21,14 +21,21 @@ export default function AboutPage() {
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-wider text-turmeric-300 bg-forest-900/90 px-4 py-1.5 rounded-full inline-block mb-3 border border-brass/50">
-              Heritage of Healing • Nellore
+              Established 2008 · James Garden, Nellore
             </span>
             <h1 className="text-3xl sm:text-5xl font-semibold font-heading text-white leading-tight">
-              Sree Sanjeevani Ayurvedha Vaidyalayam
+              Sree Sanjeevani Ayurveda Vaidyalayam
             </h1>
             <p className="text-base sm:text-lg text-emerald-100/90 mt-4 leading-relaxed">
-              Rooted in the timeless wisdom of classical Ayurveda, our clinic in Nellore, Andhra Pradesh delivers authentic Keraliya Panchakarma Chikitsa under the clinical direction of Dr. K. Khaja Mastan, B.A.M.S.
+              Established in 2008 in Nellore (also listed as Sree Sanjeevani Ayurveda Vaidyasala), our clinic delivers Keraliya Panchakarma, traditional herbal formulations, spine &amp; joint care, and seasonal <em className="italic">Swarnamrutha Prashana</em> under Dr. K. Khaja Mastan, B.A.M.S.
             </p>
+            <div className="mt-5 inline-flex flex-wrap items-center gap-3 text-xs sm:text-sm text-turmeric-300 font-medium">
+              <span>★ 4.9 / 5 on Justdial (97+ Ratings)</span>
+              <span className="opacity-50">•</span>
+              <span>Beside Navata Transport, Nellore Bazar</span>
+              <span className="opacity-50">•</span>
+              <span>Cash Accepted</span>
+            </div>
           </div>
         </div>
       </section>

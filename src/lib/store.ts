@@ -9,6 +9,7 @@ import {
   AuditEvent,
   AppointmentStatus,
   ConsultationMode,
+  AppointmentKind,
   OnlinePlatform,
   BookingSource,
   ProblemChip,
@@ -152,6 +153,7 @@ export const clinicStore = {
     requested_date: string;
     requested_time_slot: string;
     consultation_mode?: ConsultationMode;
+    appointment_kind?: AppointmentKind;
     online_platform?: OnlinePlatform;
     problem_chip?: ProblemChip;
     source?: BookingSource;
@@ -214,8 +216,12 @@ export const clinicStore = {
       service_name: input.service_name || input.problem_chip || "Ayurvedic Consultation",
       requested_date: input.requested_date,
       requested_time_slot: input.requested_time_slot,
-      consultation_mode: input.consultation_mode || "in_clinic",
-      online_platform: input.consultation_mode === "online_video" ? (input.online_platform || "Google Meet") : undefined,
+      consultation_mode: input.consultation_mode || (input.appointment_kind === "video_call" ? "online_video" : "in_clinic"),
+      appointment_kind: input.appointment_kind || (input.consultation_mode === "online_video" ? "video_call" : "doctor_op"),
+      online_platform:
+        input.consultation_mode === "online_video" || input.appointment_kind === "video_call"
+          ? input.online_platform || "Google Meet"
+          : undefined,
       problem_chip: input.problem_chip,
       source: input.source || "online",
       non_sensitive_message: input.non_sensitive_message?.trim() || undefined,

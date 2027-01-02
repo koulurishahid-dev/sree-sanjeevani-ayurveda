@@ -8,6 +8,7 @@ export type AppointmentStatus =
   | 'rescheduled'
   | 'cancelled';
 export type ConsultationMode = 'in_clinic' | 'online_video';
+export type AppointmentKind = 'doctor_op' | 'treatment' | 'video_call';
 export type OnlinePlatform = 'Google Meet' | 'Zoom';
 export type BookingSource = 'online' | 'walk_in' | 'phone';
 export type ProblemChip = 'Back pain' | 'Knee pain' | 'Neck stiffness' | 'Stress/Sleep' | 'Other';
@@ -48,6 +49,7 @@ export interface AppointmentRequest {
   requested_date: string; // YYYY-MM-DD
   requested_time_slot: string; // e.g. "09:30 AM - 10:00 AM"
   consultation_mode?: ConsultationMode;
+  appointment_kind?: AppointmentKind;
   online_platform?: OnlinePlatform;
   problem_chip?: ProblemChip;
   source?: BookingSource;
